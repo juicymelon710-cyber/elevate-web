@@ -716,6 +716,10 @@ nav a:hover{
   color:#c7c7c7;
 }
 
+.split .btn{
+  margin-top:30px;
+}
+
 /* PRICING */
 
 .pricing-preview{
@@ -1298,6 +1302,13 @@ footer a{
 
 
 /* REVIEWS PAGE */
+
+.review-disclaimer{
+  color:#8a8f9a;
+  font-size:0.85rem;
+  font-style:italic;
+  margin-bottom:30px;
+}
 
 .reviews-grid{
   display:grid;
