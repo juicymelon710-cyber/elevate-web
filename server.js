@@ -30,6 +30,55 @@ app.use(
 
 app.use(express.json({ limit: "25kb" }));
 
+const TELEGRAM_BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+async function sendTelegramNotification(data) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+
+  const text = [
+    "🔔 <b>Cerere nouă de proiect</b>",
+    "",
+    `👤 Nume: ${escapeHtml(data.name)}`,
+    `📧 Email: ${escapeHtml(data.email)}`,
+    `📱 Telefon: ${escapeHtml(data.phone || "-")}`,
+    `🛠 Serviciu: ${escapeHtml(data.service)}`,
+    `💰 Buget: ${escapeHtml(data.budget)}`,
+    "",
+    "💬 Mesaj:",
+    escapeHtml(data.message),
+  ].join("\n");
+
+  try {
+    const response = await fetch(
+      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: TELEGRAM_CHAT_ID,
+          text,
+          parse_mode: "HTML",
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      const errorBody = await response.text().catch(() => "");
+      console.error("Telegram notification failed:", response.status, errorBody);
+    }
+  } catch (error) {
+    console.error("Telegram notification error:", error);
+  }
+}
+
 const db = mysql.createPool({
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
@@ -114,6 +163,8 @@ app.post("/api/contact", async (req, res) => {
       message: "Message sent successfully. We will contact you soon.",
       requestId: result.insertId,
     });
+
+    sendTelegramNotification({ name, email, phone, service, budget, message });
   } catch (error) {
     console.error("Contact form error:", error);
     res.status(500).json({

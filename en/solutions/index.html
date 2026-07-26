@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <link rel="shortcut icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Planning Tools | Elevate Web</title>
+  <meta name="description" content="Estimate your project, calculate ROI, get an AI website plan, preview a website score and compare before/after — all in one interactive page.">
+  <meta name="author" content="Elevate Web">
+  <link rel="canonical" href="https://elevateweb.md/en/solutions/" />
+  <link rel="alternate" hreflang="en" href="https://elevateweb.md/en/solutions/" />
+  <link rel="alternate" hreflang="ro" href="https://elevateweb.md/solutions/" />
+  <link rel="alternate" hreflang="x-default" href="https://elevateweb.md/solutions/" />
+  <meta property="og:site_name" content="Elevate Web">
+  <meta property="og:title" content="Website Planning Tools | Elevate Web">
+  <meta property="og:description" content="Estimate your project, calculate ROI, get an AI website plan, preview a website score and compare before/after — all in one interactive page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elevateweb.md/en/solutions/">
+  <meta property="og:image" content="https://elevateweb.md/images/elevateweb.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Website Planning Tools | Elevate Web">
+  <meta name="twitter:description" content="Estimate your project, calculate ROI, get an AI website plan, preview a website score and compare before/after — all in one interactive page.">
+  <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
+  <link rel="stylesheet" href="/style.css?v=20" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="brand-block">
+    <a href="/en/" class="logo">
+      <span>EW</span>
+      <div>
+        <strong>Elevate Web</strong>
+        <small>Premium Digital Studio</small>
+      </div>
+    </a>
+      <div class="brand-language" aria-label="Language selector">
+        <a href="/solutions/">RO</a>
+        <a href="/en/solutions/" class="active">EN</a>
+      </div>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+
+    <nav id="mainMenu">
+  <a href="/en/">Home</a>
+  <a href="/en/services/">Services</a>
+  <a href="/en/portfolio/">Portfolio</a>
+  <a href="/en/pricing/">Pricing</a>
+  <a href="/en/solutions/">Solutions</a>
+  <a href="/en/reviews/">Reviews</a>
+  <a href="/en/about/">About</a>
+  <a href="/en/contact/">Contact</a>
+</nav>
+
+    <div class="nav-actions">
+      <a href="/en/contact/" class="nav-btn">Start Project</a>
+    </div>
+  </header>
+
+  <div class="nav-spacer" aria-hidden="true"></div>
+
+  <main>
+
+    <section class="page-hero reveal">
+      <p class="label">Business Growth Suite</p>
+      <h1>Smart tools to plan your next website with confidence.</h1>
+      <p>
+        Estimate your project, calculate ROI, get an AI-generated plan, preview a website score and
+        see what a premium redesign could look like &mdash; all in one place.
+      </p>
+    </section>
+
+    <section class="section reveal">
+
+      <div class="tool-tabs" role="tablist">
+        <button class="tool-tab" data-tool="estimator" role="tab">Estimator</button>
+        <button class="tool-tab" data-tool="roi" role="tab">ROI Calculator</button>
+        <button class="tool-tab" data-tool="planner" role="tab">AI Planner</button>
+        <button class="tool-tab" data-tool="audit" role="tab">Score Preview</button>
+        <button class="tool-tab" data-tool="before-after" role="tab">Before / After</button>
+        <button class="tool-tab" data-tool="roadmap" role="tab">Growth Roadmap</button>
+      </div>
+
+      <div class="tool-panel" data-panel="estimator" hidden>
+        <p class="label">AI Website Estimator</p>
+        <h2>Estimate your website project instantly.</h2>
+        <p class="tool-intro">Answer a few simple questions and get an estimated price, timeline and recommended package.</p>
+
+        <div class="estimator-box">
+          <div class="estimator-form">
+            <label>Business Type</label>
+            <select id="businessType">
+              <option value="business">Business Website</option>
+              <option value="landing">Landing Page</option>
+              <option value="store">Online Store</option>
+              <option value="portfolio">Portfolio Website</option>
+              <option value="booking">Booking Website</option>
+            </select>
+
+            <label>Number of Pages</label>
+            <select id="pages">
+              <option value="1">1 page</option>
+              <option value="5">2-5 pages</option>
+              <option value="10">6-10 pages</option>
+              <option value="15">10+ pages</option>
+            </select>
+
+            <label>Extra Features</label>
+
+            <div class="check-row">
+              <input type="checkbox" id="seo">
+              <span>SEO Optimization</span>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="logo">
+              <span>Logo / Branding</span>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="shop">
+              <span>Online Payments / Store</span>
+            </div>
+
+            <div class="check-row">
+              <input type="checkbox" id="support">
+              <span>Monthly Support</span>
+            </div>
+
+            <button class="btn gold" onclick="calculateEstimate()">Calculate Estimate</button>
+          </div>
+
+          <div class="estimator-result">
+            <p class="label">Your Estimate</p>
+            <h2 id="price">&euro;300 - &euro;600</h2>
+            <p id="timeline">Estimated timeline: 7-14 days</p>
+            <p id="package">Recommended package: Premium Website</p>
+
+            <a href="/en/contact/" class="btn outline">Start This Project</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="roi" hidden>
+        <p class="label">Website ROI Calculator</p>
+        <h2>See how much a better website could bring your business.</h2>
+        <p class="tool-intro">Estimate your potential revenue growth by improving your website conversion rate, trust and user experience.</p>
+
+        <div class="roi-box">
+          <div class="roi-form">
+            <label>Monthly Website Visitors</label>
+            <input type="number" id="visitors" placeholder="Example: 1000">
+
+            <label>Average Client Value (&euro;)</label>
+            <input type="number" id="clientValue" placeholder="Example: 50">
+
+            <label>Current Conversion Rate (%)</label>
+            <input type="number" id="currentRate" placeholder="Example: 2">
+
+            <label>Improved Conversion Rate (%)</label>
+            <input type="number" id="improvedRate" placeholder="Example: 4">
+
+            <button class="btn gold" onclick="calculateROI()">Calculate ROI</button>
+          </div>
+
+          <div class="roi-result">
+            <p class="label">Potential Growth</p>
+            <h2 id="roiRevenue">&euro;0/year</h2>
+
+            <p id="monthlyRevenue">Additional monthly revenue: &euro;0</p>
+            <p id="extraClients">Extra clients per month: 0</p>
+
+            <div class="roi-highlight">
+              <strong id="roiMessage">Enter your numbers to estimate your growth.</strong>
+            </div>
+
+            <a href="/en/contact/" class="btn outline">Improve My Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="planner" hidden>
+        <p class="label">AI Website Planner</p>
+        <h2>Generate a smart website plan for your business.</h2>
+        <p class="tool-intro">Answer a few questions and receive a personalized website structure, recommended features and project direction.</p>
+
+        <div class="planner-box">
+          <div class="planner-form">
+            <label>Business Name</label>
+            <input type="text" id="plannerName" placeholder="Example: Bella Beauty Studio">
+
+            <label>Business Type</label>
+            <select id="plannerType">
+              <option value="restaurant">Restaurant / Cafe</option>
+              <option value="beauty">Beauty Salon</option>
+              <option value="medical">Medical Clinic</option>
+              <option value="store">Online Store</option>
+              <option value="realestate">Real Estate Agency</option>
+              <option value="construction">Construction Company</option>
+              <option value="personal">Personal Brand</option>
+              <option value="other">Other Business</option>
+            </select>
+
+            <label>Main Goal</label>
+            <select id="plannerGoal">
+              <option value="clients">Get more clients</option>
+              <option value="trust">Build trust</option>
+              <option value="sell">Sell products online</option>
+              <option value="booking">Get bookings</option>
+              <option value="premium">Look more premium</option>
+            </select>
+
+            <label>Budget</label>
+            <select id="plannerBudget">
+              <option value="small">&euro;150 - &euro;300</option>
+              <option value="medium">&euro;300 - &euro;700</option>
+              <option value="premium">&euro;800 - &euro;2000+</option>
+            </select>
+
+            <button class="btn gold" onclick="generateWebsitePlan()">Generate Plan</button>
+          </div>
+
+          <div class="planner-result">
+            <p class="label">Your Smart Plan</p>
+            <h2 id="plannerTitle">Your website strategy will appear here.</h2>
+
+            <div id="plannerContent">
+              <p>Complete the form and generate a personalized website plan for your business.</p>
+            </div>
+
+            <a href="/en/contact/" class="btn outline">Start This Project</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="audit" hidden>
+        <p class="label">Preview Tool</p>
+        <h2>See an example of what a real audit reveals.</h2>
+        <p class="tool-intro">This is an illustrative preview, not a live scan of your website &mdash; enter any URL to see the kind of scoring and feedback a real audit provides.</p>
+
+        <div class="audit-box">
+          <div class="audit-form">
+            <label>Your Website URL</label>
+            <input type="text" id="websiteUrl" placeholder="https://yourwebsite.com">
+
+            <button class="btn gold" onclick="runAudit()">Generate Example Score</button>
+
+            <p class="audit-note">
+              These scores are illustrative and do not reflect your actual website. For a real professional audit, contact Elevate Web.
+            </p>
+          </div>
+
+          <div class="audit-results" id="auditResults">
+            <p class="label">Example Score Preview</p>
+            <h2 id="totalScore">--/100</h2>
+
+            <div class="score-item">
+              <span>Design</span>
+              <div><strong id="designScore">--</strong>/100</div>
+            </div>
+
+            <div class="score-item">
+              <span>SEO</span>
+              <div><strong id="seoScore">--</strong>/100</div>
+            </div>
+
+            <div class="score-item">
+              <span>Mobile</span>
+              <div><strong id="mobileScore">--</strong>/100</div>
+            </div>
+
+            <div class="score-item">
+              <span>Speed</span>
+              <div><strong id="speedScore">--</strong>/100</div>
+            </div>
+
+            <p id="auditMessage">
+              Enter a website URL to generate an illustrative example score.
+            </p>
+
+            <a href="/en/contact/" class="btn outline">Get a Real Audit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="before-after" hidden>
+        <p class="label">Before / After</p>
+        <h2>See how a website can change your brand image.</h2>
+        <p class="tool-intro">Drag the slider and compare an outdated website concept with a premium Elevate Web redesign.</p>
+
+        <div class="comparison-wrapper">
+          <div class="comparison-card">
+            <div class="comparison-layer after-layer">
+              <div class="mockup premium-mockup">
+                <span class="mock-label">AFTER</span>
+                <h2>Modern Premium Website</h2>
+                <p>Elegant design, clear structure, strong branding and optimized user experience.</p>
+                <div class="mock-grid">
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </div>
+                <button>Start Project</button>
+              </div>
+            </div>
+
+            <div class="comparison-layer before-layer" id="beforeLayer">
+              <div class="mockup old-mockup">
+                <span class="mock-label">BEFORE</span>
+                <h2>Outdated Website</h2>
+                <p>Weak layout, poor visual hierarchy, unclear message and low trust.</p>
+                <div class="old-lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <button>Contact</button>
+              </div>
+            </div>
+
+            <input type="range" min="0" max="100" value="50" id="compareSlider" class="compare-slider">
+
+            <div class="slider-line" id="sliderLine">
+              <span></span>
+            </div>
+          </div>
+
+          <div class="comparison-text">
+            <p class="label">Transformation</p>
+            <h2>From invisible online to impossible to ignore.</h2>
+            <p>
+              A redesign is not only about making a website beautiful. It improves trust,
+              clarity, user experience and the way clients perceive your brand.
+            </p>
+
+            <div class="benefit-list">
+              <div>&#10003; Better first impression</div>
+              <div>&#10003; Stronger brand identity</div>
+              <div>&#10003; Improved mobile experience</div>
+              <div>&#10003; Clear conversion strategy</div>
+            </div>
+
+            <a href="/en/contact/" class="btn gold">Transform My Website</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-panel" data-panel="roadmap" hidden>
+        <p class="label">Business Growth Roadmap</p>
+        <h2>Discover your next digital growth opportunities.</h2>
+        <p class="tool-intro">Answer a few questions and receive a personalized roadmap for improving your online presence.</p>
+
+        <div class="roadmap-box">
+          <div class="roadmap-form">
+            <label>Business Name</label>
+            <input type="text" id="roadmapName" placeholder="Example: Bella Beauty Studio">
+
+            <label>Industry</label>
+            <select id="roadmapIndustry">
+              <option value="restaurant">Restaurant / Cafe</option>
+              <option value="beauty">Beauty Salon</option>
+              <option value="medical">Medical Clinic</option>
+              <option value="store">Online Store</option>
+              <option value="realestate">Real Estate</option>
+              <option value="construction">Construction</option>
+              <option value="other">Other</option>
+            </select>
+
+            <label>Do you already have a website?</label>
+            <select id="roadmapWebsite">
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+              <option value="old">Yes, but it looks outdated</option>
+            </select>
+
+            <label>Main Goal</label>
+            <select id="roadmapGoal">
+              <option value="clients">Get more clients</option>
+              <option value="trust">Build more trust</option>
+              <option value="sales">Increase sales</option>
+              <option value="premium">Look more premium</option>
+            </select>
+
+            <button class="btn gold" onclick="generateRoadmap()">Generate Roadmap</button>
+          </div>
+
+          <div class="roadmap-result">
+            <p class="label">Your Roadmap</p>
+            <h2 id="roadmapTitle">Your growth roadmap will appear here.</h2>
+
+            <div id="roadmapContent">
+              <p>Complete the form to generate your personalized roadmap.</p>
+            </div>
+
+            <a href="/en/contact/" class="btn outline">Start Growth Project</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      <h3>Elevate Web</h3>
+      <p>Premium websites for modern businesses.</p>
+    </div>
+
+    <div>
+      <p>Email: elevateweb26.1@gmail.com</p>
+      <p>Phone: +373 784 43 428</p>
+      <p>Location: Moldova / Worldwide</p>
+    </div>
+
+    <div>
+      <a href="/en/privacy/">Privacy Policy</a>
+      <a href="/en/terms/">Terms & Conditions</a>
+      <a href="/blog/">Blog</a>
+    </div>
+  </footer>
+
+  <script src="/script.en.js"></script>
+</body>
+</html>

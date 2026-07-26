@@ -1,10 +1,46 @@
 window.addEventListener("load", () => {
   const loader = document.querySelector(".loader");
 
-  setTimeout(() => {
-    loader.classList.add("hidden");
-  }, 1200);
+  if (loader) {
+    setTimeout(() => {
+      loader.classList.add("hidden");
+    }, 1200);
+  }
 });
+
+// Tween helper for animated number count-ups on the calculator tools
+function tweenNumbers(pairs, duration, onUpdate) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    onUpdate(pairs.map((p) => p.to), 1);
+    return;
+  }
+
+  const start = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    onUpdate(pairs.map((p) => p.from + (p.to - p.from) * eased), t);
+    if (t < 1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// Magnetic pull on primary gold buttons
+if (window.matchMedia("(hover: hover)").matches) {
+  document.querySelectorAll(".btn.gold").forEach((btn) => {
+    btn.addEventListener("mousemove", (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25 - 4}px)`;
+    });
+
+    btn.addEventListener("mouseleave", () => {
+      btn.style.transform = "";
+    });
+  });
+}
 
 // Ensure nav spacer matches navbar height to avoid overlap
 function setNavSpacer() {
@@ -54,6 +90,7 @@ if (heroCard && window.matchMedia("(hover: hover)").matches) {
 
 window.addEventListener("scroll", () => {
   const navbar = document.querySelector(".navbar");
+  if (!navbar) return;
 
   if (window.scrollY > 80) {
     navbar.style.background = "rgba(7,18,37,0.9)";
@@ -83,19 +120,19 @@ if (contactForm) {
     e.preventDefault();
 
     const data = {
-      name: contactForm.querySelector('input[placeholder="Your Name"]').value,
-      email: contactForm.querySelector('input[placeholder="Your Email"]').value,
-      phone: contactForm.querySelector('input[placeholder="Phone Number"]').value,
+      name: contactForm.querySelector('input[placeholder="Numele Tău"]').value,
+      email: contactForm.querySelector('input[placeholder="Emailul Tău"]').value,
+      phone: contactForm.querySelector('input[placeholder="Număr de Telefon"]').value,
       service: contactForm.querySelectorAll("select")[0].value,
       budget: contactForm.querySelectorAll("select")[1].value,
       message: contactForm.querySelector("textarea").value,
     };
 
     try {
-      showContactStatus("Sending your project request...", "loading");
+      showContactStatus("Se trimite cererea ta de proiect...", "loading");
       if (submitButton) {
         submitButton.disabled = true;
-        submitButton.textContent = "Sending...";
+        submitButton.textContent = "Se trimite...";
       }
 
       const response = await fetch(contactApiUrl, {
@@ -110,30 +147,72 @@ if (contactForm) {
 
       if (response.ok) {
         showContactStatus(
-          result.message || "Message sent successfully. We will contact you soon.",
+          result.message || "Mesaj trimis cu succes. Te vom contacta în curând.",
           "success"
         );
         contactForm.reset();
       } else {
         showContactStatus(
-          result.error || "Something went wrong. Please try again or contact us on Telegram.",
+          result.error || "Ceva nu a funcționat. Te rugăm să încerci din nou sau să ne scrii pe Telegram.",
           "error"
         );
       }
     } catch (error) {
       showContactStatus(
-        "Server connection error. Please try again later or contact us directly on Telegram.",
+        "Eroare de conexiune la server. Te rugăm să încerci mai târziu sau să ne scrii direct pe Telegram.",
         "error"
       );
       console.log(error);
     } finally {
       if (submitButton) {
         submitButton.disabled = false;
-        submitButton.textContent = "Send Message";
+        submitButton.textContent = "Trimite Mesajul";
       }
     }
   });
+
+  const WHATSAPP_NUMBER = "37378443428";
+  const TELEGRAM_USERNAME = "layraaao";
+
+  function buildFormMessage() {
+    const name = contactForm.querySelector('input[placeholder="Numele Tău"]').value.trim();
+    const email = contactForm.querySelector('input[placeholder="Emailul Tău"]').value.trim();
+    const phone = contactForm.querySelector('input[placeholder="Număr de Telefon"]').value.trim();
+    const service = contactForm.querySelectorAll("select")[0].value;
+    const budget = contactForm.querySelectorAll("select")[1].value;
+    const message = contactForm.querySelector("textarea").value.trim();
+
+    const lines = ["Salut! Vreau să încep un proiect."];
+    if (service) lines.push(`Serviciu: ${service}`);
+    if (budget) lines.push(`Buget: ${budget}`);
+    if (name) lines.push(`Nume: ${name}`);
+    if (email) lines.push(`Email: ${email}`);
+    if (phone) lines.push(`Telefon: ${phone}`);
+    if (message) lines.push(`Mesaj: ${message}`);
+
+    return lines.join("\n");
+  }
+
+  const whatsappBtn = document.getElementById("whatsappSend");
+  if (whatsappBtn) {
+    whatsappBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildFormMessage());
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    });
+  }
+
+  const telegramBtn = document.getElementById("telegramSend");
+  if (telegramBtn) {
+    telegramBtn.addEventListener("click", () => {
+      const text = encodeURIComponent(buildFormMessage());
+      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${text}`, "_blank");
+    });
+  }
 }
+
+let estMinDisplayed = 300;
+let estMaxDisplayed = 600;
+
 function calculateEstimate() {
   const businessType = document.getElementById("businessType").value;
   const pages = Number(document.getElementById("pages").value);
@@ -147,7 +226,7 @@ function calculateEstimate() {
   let maxPrice = 500;
   let daysMin = 7;
   let daysMax = 14;
-  let packageName = "Premium Website";
+  let packageName = "Site Premium";
 
   if (businessType === "landing") {
     minPrice = 150;
@@ -160,7 +239,7 @@ function calculateEstimate() {
     maxPrice = 1200;
     daysMin = 14;
     daysMax = 30;
-    packageName = "Online Store";
+    packageName = "Magazin Online";
   }
 
   if (businessType === "booking") {
@@ -168,7 +247,7 @@ function calculateEstimate() {
     maxPrice = 1000;
     daysMin = 12;
     daysMax = 25;
-    packageName = "Booking Website";
+    packageName = "Site cu Rezervări";
   }
 
   minPrice += pages * 40;
@@ -194,15 +273,34 @@ function calculateEstimate() {
     maxPrice += 150;
   }
 
-  document.getElementById("price").textContent = `€${minPrice} - €${maxPrice}`;
-  document.getElementById("timeline").textContent = `Estimated timeline: ${daysMin}-${daysMax} days`;
-  document.getElementById("package").textContent = `Recommended package: ${packageName}`;
+  tweenNumbers(
+    [
+      { from: estMinDisplayed, to: minPrice },
+      { from: estMaxDisplayed, to: maxPrice },
+    ],
+    600,
+    ([curMin, curMax]) => {
+      document.getElementById("price").textContent = `€${Math.round(curMin)} - €${Math.round(curMax)}`;
+    }
+  );
+  estMinDisplayed = minPrice;
+  estMaxDisplayed = maxPrice;
+
+  document.getElementById("timeline").textContent = `Termen estimat: ${daysMin}-${daysMax} zile`;
+  document.getElementById("package").textContent = `Pachet recomandat: ${packageName}`;
 }
+
+let auditDesignDisplayed = 0;
+let auditSeoDisplayed = 0;
+let auditMobileDisplayed = 0;
+let auditSpeedDisplayed = 0;
+let auditTotalDisplayed = 0;
+
 function runAudit() {
   const url = document.getElementById("websiteUrl").value.trim();
 
   if (url === "") {
-    alert("Please enter your website URL.");
+    alert("Te rugăm să introduci URL-ul site-ului tău.");
     return;
   }
 
@@ -213,24 +311,33 @@ function runAudit() {
 
   const total = Math.round((design + seo + mobile + speed) / 4);
 
-  document.getElementById("designScore").textContent = design;
-  document.getElementById("seoScore").textContent = seo;
-  document.getElementById("mobileScore").textContent = mobile;
-  document.getElementById("speedScore").textContent = speed;
-  document.getElementById("totalScore").textContent = total + "/100";
+  tweenNumbers(
+    [
+      { from: auditDesignDisplayed, to: design },
+      { from: auditSeoDisplayed, to: seo },
+      { from: auditMobileDisplayed, to: mobile },
+      { from: auditSpeedDisplayed, to: speed },
+      { from: auditTotalDisplayed, to: total },
+    ],
+    650,
+    ([d, s, m, sp, t]) => {
+      document.getElementById("designScore").textContent = Math.round(d);
+      document.getElementById("seoScore").textContent = Math.round(s);
+      document.getElementById("mobileScore").textContent = Math.round(m);
+      document.getElementById("speedScore").textContent = Math.round(sp);
+      document.getElementById("totalScore").textContent = Math.round(t) + "/100";
+    }
+  );
+  auditDesignDisplayed = design;
+  auditSeoDisplayed = seo;
+  auditMobileDisplayed = mobile;
+  auditSpeedDisplayed = speed;
+  auditTotalDisplayed = total;
 
-  let message = "";
-
-  if (total >= 80) {
-    message = "Your website has a strong foundation, but it can still be improved with better SEO, conversion strategy and premium design details.";
-  } else if (total >= 65) {
-    message = "Your website has potential, but it may need improvements in design, SEO structure, mobile optimization and loading speed.";
-  } else {
-    message = "Your website may be losing clients because of weak structure, poor SEO, slow speed or outdated design. A redesign could significantly improve results.";
-  }
-
-  document.getElementById("auditMessage").textContent = message;
+  document.getElementById("auditMessage").textContent =
+    "Acesta este un exemplu ilustrativ, nu o scanare reală a URL-ului introdus. Un audit real verifică design-ul, SEO-ul, experiența mobilă și viteza site-ului tău — cere unul mai jos.";
 }
+
 const compareSlider = document.getElementById("compareSlider");
 const beforeLayer = document.getElementById("beforeLayer");
 const sliderLine = document.getElementById("sliderLine");
@@ -242,6 +349,11 @@ if (compareSlider && beforeLayer && sliderLine) {
     sliderLine.style.left = value + "%";
   });
 }
+
+let roiYearlyDisplayed = 0;
+let roiMonthlyDisplayed = 0;
+let roiClientsDisplayed = 0;
+
 function calculateROI() {
   const visitors = Number(document.getElementById("visitors").value);
   const clientValue = Number(document.getElementById("clientValue").value);
@@ -249,7 +361,7 @@ function calculateROI() {
   const improvedRate = Number(document.getElementById("improvedRate").value);
 
   if (!visitors || !clientValue || !currentRate || !improvedRate) {
-    alert("Please complete all fields.");
+    alert("Te rugăm să completezi toate câmpurile.");
     return;
   }
 
@@ -260,160 +372,175 @@ function calculateROI() {
   const monthlyExtraRevenue = extraClients * clientValue;
   const yearlyExtraRevenue = monthlyExtraRevenue * 12;
 
-  document.getElementById("roiRevenue").textContent = `€${Math.round(yearlyExtraRevenue).toLocaleString()}/year`;
-  document.getElementById("monthlyRevenue").textContent = `Additional monthly revenue: €${Math.round(monthlyExtraRevenue).toLocaleString()}`;
-  document.getElementById("extraClients").textContent = `Extra clients per month: ${Math.round(extraClients)}`;
+  tweenNumbers(
+    [
+      { from: roiYearlyDisplayed, to: yearlyExtraRevenue },
+      { from: roiMonthlyDisplayed, to: monthlyExtraRevenue },
+      { from: roiClientsDisplayed, to: extraClients },
+    ],
+    700,
+    ([y, m, c]) => {
+      document.getElementById("roiRevenue").textContent = `€${Math.round(y).toLocaleString()}/an`;
+      document.getElementById("monthlyRevenue").textContent = `Venit lunar suplimentar: €${Math.round(m).toLocaleString()}`;
+      document.getElementById("extraClients").textContent = `Clienți suplimentari pe lună: ${Math.round(c)}`;
+    }
+  );
+  roiYearlyDisplayed = yearlyExtraRevenue;
+  roiMonthlyDisplayed = monthlyExtraRevenue;
+  roiClientsDisplayed = extraClients;
 
   document.getElementById("roiMessage").textContent =
-    "A better website can turn the same traffic into more clients without increasing your advertising budget.";
+    "Un site mai bun poate transforma același trafic în mai mulți clienți, fără să crești bugetul de publicitate.";
 }
+
 function generateWebsitePlan() {
-  const name = document.getElementById("plannerName").value.trim() || "Your Business";
+  const name = document.getElementById("plannerName").value.trim() || "Afacerea Ta";
   const type = document.getElementById("plannerType").value;
   const goal = document.getElementById("plannerGoal").value;
   const budget = document.getElementById("plannerBudget").value;
 
-  let pages = ["Home", "About", "Services", "Reviews", "Contact"];
-  let features = ["Responsive Design", "Contact Form", "SEO Structure", "Fast Loading Speed"];
-  let packageName = "Business Website";
+  let pages = ["Acasă", "Despre", "Servicii", "Recenzii", "Contact"];
+  let features = ["Design Responsive", "Formular de Contact", "Structură SEO", "Viteză Mare de Încărcare"];
+  let packageName = "Site de Business";
 
   if (type === "restaurant") {
-    pages = ["Home", "Menu", "Gallery", "Reservations", "Reviews", "Contact"];
-    features.push("Online Reservation", "Menu Section", "Location Map");
+    pages = ["Acasă", "Meniu", "Galerie", "Rezervări", "Recenzii", "Contact"];
+    features.push("Rezervare Online", "Secțiune Meniu", "Hartă Locație");
   }
 
   if (type === "beauty") {
-    pages = ["Home", "Services", "Prices", "Portfolio", "Booking", "Reviews", "Contact"];
-    features.push("Booking Form", "Gallery", "Instagram Integration");
+    pages = ["Acasă", "Servicii", "Prețuri", "Portofoliu", "Rezervări", "Recenzii", "Contact"];
+    features.push("Formular de Rezervare", "Galerie", "Integrare Instagram");
   }
 
   if (type === "medical") {
-    pages = ["Home", "Doctors", "Services", "Appointments", "FAQ", "Contact"];
-    features.push("Appointment Form", "Trust Section", "FAQ");
+    pages = ["Acasă", "Medici", "Servicii", "Programări", "Întrebări Frecvente", "Contact"];
+    features.push("Formular de Programare", "Secțiune de Încredere", "Întrebări Frecvente");
   }
 
   if (type === "store") {
-    pages = ["Home", "Shop", "Product Pages", "Cart", "Checkout", "Contact"];
-    features.push("Online Payments", "Product Catalog", "Order Management");
-    packageName = "Online Store";
+    pages = ["Acasă", "Magazin", "Pagini de Produs", "Coș", "Finalizare Comandă", "Contact"];
+    features.push("Plăți Online", "Catalog de Produse", "Gestionare Comenzi");
+    packageName = "Magazin Online";
   }
 
   if (type === "realestate") {
-    pages = ["Home", "Properties", "Property Details", "About", "Contact"];
-    features.push("Property Listings", "Lead Form", "Search Filters");
+    pages = ["Acasă", "Proprietăți", "Detalii Proprietate", "Despre", "Contact"];
+    features.push("Listări de Proprietăți", "Formular de Lead", "Filtre de Căutare");
   }
 
   if (type === "construction") {
-    pages = ["Home", "Projects", "Services", "Process", "Testimonials", "Contact"];
-    features.push("Project Gallery", "Before / After Section", "Lead Form");
+    pages = ["Acasă", "Proiecte", "Servicii", "Proces", "Testimoniale", "Contact"];
+    features.push("Galerie de Proiecte", "Secțiune Înainte / După", "Formular de Lead");
   }
 
   if (type === "personal") {
-    pages = ["Home", "About", "Portfolio", "Media", "Contact"];
-    features.push("Personal Branding", "Portfolio Showcase", "Social Links");
+    pages = ["Acasă", "Despre", "Portofoliu", "Media", "Contact"];
+    features.push("Branding Personal", "Prezentare Portofoliu", "Linkuri Social Media");
   }
 
   if (goal === "sell") {
-    features.push("Sales-Focused Layout");
+    features.push("Layout Orientat spre Vânzări");
   }
 
   if (goal === "booking") {
-    features.push("Booking Strategy");
+    features.push("Strategie de Rezervări");
   }
 
   if (goal === "premium") {
-    features.push("Luxury Visual Identity");
+    features.push("Identitate Vizuală de Lux");
   }
 
-  let timeline = "7 - 14 days";
+  let timeline = "7 - 14 zile";
 
   if (budget === "premium") {
-    timeline = "14 - 30 days";
-    features.push("Advanced UI/UX", "SEO Optimization", "Analytics Setup");
+    timeline = "14 - 30 zile";
+    features.push("UI/UX Avansat", "Optimizare SEO", "Configurare Analytics");
   }
 
-  document.getElementById("plannerTitle").textContent = `${name} Website Plan`;
+  document.getElementById("plannerTitle").textContent = `Planul de Site pentru ${name}`;
 
   document.getElementById("plannerContent").innerHTML = `
     <div class="plan-card">
-      <h3>Recommended Package</h3>
+      <h3>Pachet Recomandat</h3>
       <p>${packageName}</p>
     </div>
 
     <div class="plan-card">
-      <h3>Suggested Pages</h3>
+      <h3>Pagini Sugerate</h3>
       <ul>${pages.map(page => `<li>${page}</li>`).join("")}</ul>
     </div>
 
     <div class="plan-card">
-      <h3>Recommended Features</h3>
+      <h3>Funcționalități Recomandate</h3>
       <ul>${features.map(feature => `<li>${feature}</li>`).join("")}</ul>
     </div>
 
     <div class="plan-card">
-      <h3>Estimated Timeline</h3>
+      <h3>Termen Estimat</h3>
       <p>${timeline}</p>
     </div>
   `;
 }
+
 function generateRoadmap() {
-  const name = document.getElementById("roadmapName").value.trim() || "Your Business";
+  const name = document.getElementById("roadmapName").value.trim() || "Afacerea Ta";
   const industry = document.getElementById("roadmapIndustry").value;
   const website = document.getElementById("roadmapWebsite").value;
   const goal = document.getElementById("roadmapGoal").value;
 
   let score = 72;
-  let packageName = "Premium Business Website";
-  let growth = "+35% more leads";
-  let actions = ["Modern Website Structure", "SEO Setup", "Contact Form Optimization", "Google Search Console Setup"];
+  let packageName = "Site Business Premium";
+  let growth = "+35% mai mulți clienți potențiali";
+  let actions = ["Structură Modernă de Site", "Configurare SEO", "Optimizare Formular de Contact", "Configurare Google Search Console"];
 
   if (website === "no") {
     score = 48;
-    growth = "+60% stronger online presence";
-    actions.unshift("Create a Professional Website");
+    growth = "+60% prezență online mai puternică";
+    actions.unshift("Creează un Site Profesionist");
   }
 
   if (website === "old") {
     score = 58;
-    growth = "+45% better trust and conversions";
-    actions.unshift("Website Redesign");
+    growth = "+45% încredere și conversii mai bune";
+    actions.unshift("Redesign de Site");
   }
 
   if (goal === "sales") {
-    packageName = "Sales-Focused Website";
-    actions.push("Conversion Strategy", "Product / Offer Sections");
+    packageName = "Site Orientat spre Vânzări";
+    actions.push("Strategie de Conversie", "Secțiuni de Produse / Oferte");
   }
 
   if (goal === "premium") {
-    packageName = "Luxury Brand Website";
-    actions.push("Premium Visual Identity", "Brand Storytelling");
+    packageName = "Site de Brand de Lux";
+    actions.push("Identitate Vizuală Premium", "Storytelling de Brand");
   }
 
   if (industry === "store") {
-    packageName = "Online Store";
-    actions.push("Product Catalog", "Checkout Experience");
+    packageName = "Magazin Online";
+    actions.push("Catalog de Produse", "Experiență de Finalizare Comandă");
   }
 
-  document.getElementById("roadmapTitle").textContent = `${name} Digital Roadmap`;
+  document.getElementById("roadmapTitle").textContent = `Foaia de Parcurs Digitală pentru ${name}`;
 
   document.getElementById("roadmapContent").innerHTML = `
     <div class="roadmap-card">
-      <h3>Website Score</h3>
+      <h3>Scor de Site</h3>
       <p>${score}/100</p>
     </div>
 
     <div class="roadmap-card">
-      <h3>Recommended Package</h3>
+      <h3>Pachet Recomandat</h3>
       <p>${packageName}</p>
     </div>
 
     <div class="roadmap-card">
-      <h3>Growth Potential</h3>
+      <h3>Potențial de Creștere</h3>
       <p>${growth}</p>
     </div>
 
     <div class="roadmap-card">
-      <h3>Priority Actions</h3>
+      <h3>Acțiuni Prioritare</h3>
       <ul>${actions.map(action => `<li>${action}</li>`).join("")}</ul>
     </div>
   `;
@@ -431,7 +558,7 @@ window.addEventListener("pageshow", () => {
   }
 });
 
-// Solutions page: tabbed tools (Estimator / ROI / Planner / Audit / Before-After / Roadmap)
+// Solutions page: tabbed tools (Estimator / ROI / Planner / Score Preview / Before-After / Roadmap)
 const toolTabs = document.querySelectorAll(".tool-tab");
 const toolPanels = document.querySelectorAll(".tool-panel");
 
@@ -453,4 +580,22 @@ if (toolTabs.length) {
   const validTools = ["estimator", "roi", "planner", "audit", "before-after", "roadmap"];
   const requestedTool = location.hash.replace("#", "") || new URLSearchParams(location.search).get("tool");
   activateTool(validTools.includes(requestedTool) ? requestedTool : "estimator");
+}
+
+// Portfolio page: category filter tabs
+const portfolioTabs = document.querySelectorAll(".portfolio-tab");
+const portfolioCards = document.querySelectorAll("[data-category]");
+
+if (portfolioTabs.length) {
+  portfolioTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      portfolioTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      const filter = tab.dataset.filter;
+
+      portfolioCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.style.display = match ? "" : "none";
+      });
+    });
+  });
 }
