@@ -2,7 +2,6 @@ require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
-const mysql = require("mysql2/promise");
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -41,7 +40,9 @@ function escapeHtml(value) {
 }
 
 async function sendTelegramNotification(data) {
-  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+    throw new Error("Telegram is not configured (missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID).");
+  }
 
   const text = [
     "🔔 <b>Cerere nouă de proiect</b>",
@@ -56,39 +57,24 @@ async function sendTelegramNotification(data) {
     escapeHtml(data.message),
   ].join("\n");
 
-  try {
-    const response = await fetch(
-      `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: TELEGRAM_CHAT_ID,
-          text,
-          parse_mode: "HTML",
-        }),
-      }
-    );
-
-    if (!response.ok) {
-      const errorBody = await response.text().catch(() => "");
-      console.error("Telegram notification failed:", response.status, errorBody);
+  const response = await fetch(
+    `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text,
+        parse_mode: "HTML",
+      }),
     }
-  } catch (error) {
-    console.error("Telegram notification error:", error);
+  );
+
+  if (!response.ok) {
+    const errorBody = await response.text().catch(() => "");
+    throw new Error(`Telegram API error ${response.status}: ${errorBody}`);
   }
 }
-
-const db = mysql.createPool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT) || 3306,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  waitForConnections: true,
-  connectionLimit: Number(process.env.DB_CONNECTION_LIMIT) || 10,
-  queueLimit: 0,
-});
 
 function cleanString(value) {
   return typeof value === "string" ? value.trim() : "";
@@ -123,13 +109,8 @@ function validateContactPayload(payload) {
   return { data };
 }
 
-app.get("/health", async (req, res) => {
-  try {
-    await db.query("SELECT 1");
-    res.json({ ok: true, database: "connected" });
-  } catch (error) {
-    res.status(500).json({ ok: false, database: "unavailable" });
-  }
+app.get("/health", (req, res) => {
+  res.json({ ok: true });
 });
 
 app.post("/api/contact", async (req, res) => {
@@ -140,35 +121,16 @@ app.post("/api/contact", async (req, res) => {
     return;
   }
 
-  const { name, email, phone, service, budget, message } = validation.data;
-
   try {
-    const sql = `
-      INSERT INTO project_requests
-        (name, email, phone, service, budget, message, source)
-      VALUES (?, ?, ?, ?, ?, ?, ?)
-    `;
-
-    const [result] = await db.execute(sql, [
-      name,
-      email,
-      phone || null,
-      service,
-      budget,
-      message,
-      "website_contact_form",
-    ]);
+    await sendTelegramNotification(validation.data);
 
     res.status(201).json({
       message: "Message sent successfully. We will contact you soon.",
-      requestId: result.insertId,
     });
-
-    sendTelegramNotification({ name, email, phone, service, budget, message });
   } catch (error) {
     console.error("Contact form error:", error);
     res.status(500).json({
-      error: "We could not save your request right now. Please try again later.",
+      error: "We could not send your request right now. Please try again or use the WhatsApp/Telegram buttons below.",
     });
   }
 });
