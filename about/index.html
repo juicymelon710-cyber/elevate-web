@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ro">
 <head>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -6,7 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Despre Elevate Web | Studio de Web Design Premium</title>
-  <meta name="description" content="Cunoaste Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajuta brandurile moderne sa aiba o prezenta online eleganta si de incredere.">
+  <meta name="description" content="Cunoaște Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajută brandurile moderne să aibă o prezență online elegantă și de încredere.">
   <meta name="author" content="Elevate Web">
   <link rel="canonical" href="https://elevateweb.md/about/" />
   <link rel="alternate" hreflang="ro" href="https://elevateweb.md/about/" />
@@ -14,15 +14,15 @@
   <link rel="alternate" hreflang="x-default" href="https://elevateweb.md/about/" />
   <meta property="og:site_name" content="Elevate Web">
   <meta property="og:title" content="Despre Elevate Web | Studio de Web Design Premium">
-  <meta property="og:description" content="Cunoaste Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajuta brandurile moderne sa aiba o prezenta online eleganta si de incredere.">
+  <meta property="og:description" content="Cunoaște Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajută brandurile moderne să aibă o prezență online elegantă și de încredere.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://elevateweb.md/about/">
   <meta property="og:image" content="https://elevateweb.md/images/elevateweb.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Despre Elevate Web | Studio de Web Design Premium">
-  <meta name="twitter:description" content="Cunoaste Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajuta brandurile moderne sa aiba o prezenta online eleganta si de incredere.">
+  <meta name="twitter:description" content="Cunoaște Elevate Web, un studio de web design premium fondat de Laura Volcovschi, care ajută brandurile moderne să aibă o prezență online elegantă și de încredere.">
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
-  <link rel="stylesheet" href="/style.css?v=20" />
+  <link rel="stylesheet" href="/style.css?v=29" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -32,31 +32,30 @@
 
   <header class="navbar">
     <div class="brand-block">
-    <a href="/" class="logo">
-      <span>EW</span>
-      <div>
-        <strong>Elevate Web</strong>
-        <small>Studio Digital Premium</small>
-      </div>
-    </a>
+      <a href="/" class="logo">
+        <span>EW</span>
+        <div>
+          <strong>Elevate Web</strong>
+          <small>Studio Digital Premium</small>
+        </div>
+      </a>
       <div class="brand-language" aria-label="Selector limbă">
-        <a href="/" class="active">RO</a>
+        <a href="/about/" class="active">RO</a>
         <a href="/en/about/">EN</a>
       </div>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Deschide meniul">&#9776;</button>
 
     <nav id="mainMenu">
-  <a href="/">Acasă</a>
-  <a href="/services/">Servicii</a>
-  <a href="/portfolio/">Portofoliu</a>
-  <a href="/pricing/">Prețuri</a>
-  <a href="/solutions/">Unelte</a>
-  <a href="/reviews/">Recenzii</a>
-  <a href="/about/">Despre noi</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Acasă</a>
+      <a href="/services/">Servicii</a>
+<a href="/pricing/">Prețuri</a>
+      <a href="/solutions/">Unelte</a>
+      <a href="/reviews/">Recenzii</a>
+      <a href="/about/">Despre noi</a>
+      <a href="/contact/">Contact</a>
+    </nav>
 
     <div class="nav-actions">
       <a href="/contact/" class="nav-btn">Începe Proiectul</a>
@@ -67,27 +66,59 @@
 
   <main>
 
-    <section class="page-hero reveal">
-      <p class="label">Despre Elevate Web</p>
-      <h1>Construit ca brandurile moderne să arate premium online.</h1>
-      <p>
-        Elevate Web este un studio digital de lux, axat pe crearea de site-uri elegante,
-        moderne și profesioniste pentru afaceri care vor să iasă în evidență.
-      </p>
+    <section class="page-hero about-hero reveal">
+      <div class="about-hero-copy">
+        <p class="label">Despre Elevate Web</p>
+        <h1>Construim prezențe digitale care inspiră încredere din primul click.</h1>
+        <p>
+          Elevate Web este un studio digital premium pentru afaceri care vor un site elegant,
+          clar și strategic. Combinăm designul rafinat cu structură, conversie și o experiență
+          online pe care clienții o simt profesionistă imediat.
+        </p>
+        <div class="about-hero-actions">
+          <a href="/portfolio/" class="btn outline">Vezi Proiecte</a>
+          <a href="/contact/" class="btn gold">Discută cu Noi</a>
+        </div>
+      </div>
+
+      <div class="about-hero-panel" aria-label="Indicatori Elevate Web">
+        <div>
+          <span>Focus</span>
+          <strong>Design premium</strong>
+          <p>Interfețe elegante, coerente și adaptate brandului.</p>
+        </div>
+        <div>
+          <span>Proces</span>
+          <strong>Clar și ghidat</strong>
+          <p>De la strategie la lansare, fiecare etapă are scop.</p>
+        </div>
+        <div>
+          <span>Rezultat</span>
+          <strong>Imagine de încredere</strong>
+          <p>Site-uri care susțin vГўnzarea, reputația și creșterea.</p>
+        </div>
+      </div>
     </section>
 
     <section class="section founder-section reveal">
       <div class="founder-card">
-        <div class="founder-avatar">LV</div>
+        <div class="founder-visual">
+          <div class="founder-avatar">LV</div>
+          <p>Fondat în Moldova. Creat pentru branduri moderne.</p>
+        </div>
         <div>
           <p class="label">Fondator</p>
           <h2>Laura Volcovschi</h2>
           <p>
-            Fondat de Laura Volcovschi, Elevate Web creează experiențe digitale premium
-            pentru afaceri moderne. Studioul a fost construit cu o viziune clară: să ajute
-            brandurile să crească printr-un design elegant, o structură solidă și
-            o imagine online de încredere.
+            Elevate Web a fost fondat de Laura Volcovschi cu o viziune simplă: afacerile
+            bune merită o imagine online pe măsura calității lor. Studioul creează site-uri
+            premium cu estetică atentă, mesaj clar și fundație tehnică solidă.
           </p>
+          <div class="founder-meta">
+            <span>Strategie vizuală</span>
+            <span>Web design</span>
+            <span>SEO de bază</span>
+          </div>
         </div>
       </div>
     </section>
@@ -95,64 +126,58 @@
     <section class="section split reveal">
       <div>
         <p class="label">Misiunea Noastră</p>
-        <h2>Nu creăm doar site-uri. Creăm prezență digitală.</h2>
+        <h2>Nu livrăm doar pagini web. Construim percepția unui brand.</h2>
       </div>
 
       <p>
-        Misiunea noastră e să ajutăm afacerile să arate mai profesionist, mai încrezătoare
-        și mai valoroase online. Fiecare detaliu &mdash; de la tipografie la animație &mdash;
-        e gândit să comunice calitate, eleganță și încredere.
+        Misiunea noastră este să ajutăm afacerile să pară mai credibile, mai valoroase
+        și mai ușor de ales online. Fiecare detaliu, de la ierarhia textului pГўnă la ritmul
+        animațiilor, este gГўndit să transmită calitate și siguranță.
       </p>
     </section>
 
     <section class="section">
       <p class="label">Valorile Noastre</p>
-      <h2>Ce definește munca noastră.</h2>
+      <h2>Principiile care ne ghidează fiecare proiect.</h2>
 
       <div class="values-grid">
         <div class="value-card reveal">
           <span>01</span>
-          <h3>Lux</h3>
-          <p>Fiecare proiect e realizat cu detalii elegante și o direcție vizuală premium.</p>
+          <h3>Claritate</h3>
+          <p>Structurăm conținutul ca vizitatorul să înțeleagă rapid cine ești, ce oferi și de ce să te aleagă.</p>
         </div>
 
         <div class="value-card reveal">
           <span>02</span>
-          <h3>Profesionalism</h3>
-          <p>Structură curată, comunicare clară și atenție serioasă la fiecare detaliu.</p>
+          <h3>Eleganță</h3>
+          <p>Folosim spațiu, tipografie și detalii vizuale care fac brandul să arate premium fără exagerare.</p>
         </div>
 
         <div class="value-card reveal">
           <span>03</span>
           <h3>Încredere</h3>
-          <p>Un site puternic trebuie să facă vizitatorii să se simtă în siguranță, încrezători și interesați.</p>
+          <p>Un site bun reduce îndoiala. El arată stabil, curat și pregătit pentru clienți serioși.</p>
         </div>
 
         <div class="value-card reveal">
           <span>04</span>
-          <h3>Inovație</h3>
-          <p>Layout-uri moderne, animații și tehnologii care mențin brandul tău actual.</p>
+          <h3>Performanță</h3>
+          <p>Designul trebuie să arate bine, dar și să încarce rapid, să fie responsive și ușor de folosit.</p>
         </div>
       </div>
     </section>
 
-    <section class="section split reveal">
+    <section class="section split about-method reveal">
       <div>
-        <p class="label">Viziunea Noastră</p>
-        <h2>Să devenim un studio digital cunoscut pentru eleganță și excelență.</h2>
+        <p class="label">Cum Lucrăm</p>
+        <h2>Un proces atent, fără confuzie și fără design făcut la întГўmplare.</h2>
       </div>
 
-      <p>
-        Elevate Web a fost creat pentru branduri care vor mai mult decât un site de bază.
-        Credem că o experiență digitală trebuie să fie memorabilă, premium și aliniată
-        cu valoarea reală a afacerii din spatele ei.
-      </p>
-    </section>
-
-    <section class="cta reveal">
-      <h2>Hai să construim o prezență de brand care se simte ridicată.</h2>
-      <p>Site-ul tău trebuie să reflecte calitatea afacerii tale.</p>
-      <a href="/contact/" class="btn gold">Începe Proiectul Tău</a>
+      <div class="principle-list">
+        <p><strong>01.</strong> Înțelegem afacerea, publicul și obiectivul site-ului.</p>
+        <p><strong>02.</strong> Construim structura paginilor și mesajul principal.</p>
+        <p><strong>03.</strong> Designăm interfața, optimizăm experiența și pregătim lansarea.</p>
+      </div>
     </section>
 
   </main>
@@ -178,3 +203,12 @@
   <script src="/script.js"></script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+

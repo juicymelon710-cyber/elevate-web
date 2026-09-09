@@ -1,4 +1,4 @@
-window.addEventListener("load", () => {
+﻿window.addEventListener("load", () => {
   const loader = document.querySelector(".loader");
 
   if (loader) {
@@ -599,3 +599,4 @@ if (portfolioTabs.length) {
     });
   });
 }
+

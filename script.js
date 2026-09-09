@@ -1,4 +1,4 @@
-window.addEventListener("load", () => {
+﻿window.addEventListener("load", () => {
   const loader = document.querySelector(".loader");
 
   if (loader) {
@@ -88,6 +88,30 @@ if (heroCard && window.matchMedia("(hover: hover)").matches) {
   });
 }
 
+const hero3dScene = document.querySelector(".hero-3d-scene");
+const hero3dCard = document.querySelector(".hero-3d-card");
+const canTiltHero3d =
+  hero3dScene &&
+  hero3dCard &&
+  window.matchMedia("(hover: hover)").matches &&
+  !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (canTiltHero3d) {
+  hero3dScene.addEventListener("pointermove", (e) => {
+    const rect = hero3dScene.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+    hero3dCard.style.setProperty("--rx", `${y * -4}deg`);
+    hero3dCard.style.setProperty("--ry", `${x * 7}deg`);
+  });
+
+  hero3dScene.addEventListener("pointerleave", () => {
+    hero3dCard.style.setProperty("--rx", "0deg");
+    hero3dCard.style.setProperty("--ry", "0deg");
+  });
+}
+
 window.addEventListener("scroll", () => {
   const navbar = document.querySelector(".navbar");
   if (!navbar) return;
@@ -147,7 +171,7 @@ if (contactForm) {
 
       if (response.ok) {
         showContactStatus(
-          result.message || "Mesaj trimis cu succes. Te vom contacta în curând.",
+          result.message || "Mesaj trimis cu succes. Te vom contacta în curГўnd.",
           "success"
         );
         contactForm.reset();
@@ -159,7 +183,7 @@ if (contactForm) {
       }
     } catch (error) {
       showContactStatus(
-        "Eroare de conexiune la server. Te rugăm să încerci mai târziu sau să ne scrii direct pe Telegram.",
+        "Eroare de conexiune la server. Te rugăm să încerci mai tГўrziu sau să ne scrii direct pe Telegram.",
         "error"
       );
       console.log(error);
@@ -361,7 +385,7 @@ function calculateROI() {
   const improvedRate = Number(document.getElementById("improvedRate").value);
 
   if (!visitors || !clientValue || !currentRate || !improvedRate) {
-    alert("Te rugăm să completezi toate câmpurile.");
+    alert("Te rugăm să completezi toate cГўmpurile.");
     return;
   }
 
@@ -440,7 +464,7 @@ function generateWebsitePlan() {
   }
 
   if (goal === "sell") {
-    features.push("Layout Orientat spre Vânzări");
+    features.push("Layout Orientat spre VГўnzări");
   }
 
   if (goal === "booking") {
@@ -507,7 +531,7 @@ function generateRoadmap() {
   }
 
   if (goal === "sales") {
-    packageName = "Site Orientat spre Vânzări";
+    packageName = "Site Orientat spre VГўnzări";
     actions.push("Strategie de Conversie", "Secțiuni de Produse / Oferte");
   }
 
@@ -593,9 +617,11 @@ if (portfolioTabs.length) {
       const filter = tab.dataset.filter;
 
       portfolioCards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
+        const categories = (card.dataset.category || "").split(/\s+/);
+        const match = filter === "all" || categories.includes(filter);
         card.style.display = match ? "" : "none";
       });
     });
   });
 }
+

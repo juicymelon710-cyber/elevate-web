@@ -1,4 +1,4 @@
-require("dotenv").config();
+﻿require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
@@ -45,15 +45,15 @@ async function sendTelegramNotification(data) {
   }
 
   const text = [
-    "🔔 <b>Cerere nouă de proiect</b>",
+    "рџ”” <b>Cerere nouă de proiect</b>",
     "",
-    `👤 Nume: ${escapeHtml(data.name)}`,
-    `📧 Email: ${escapeHtml(data.email)}`,
-    `📱 Telefon: ${escapeHtml(data.phone || "-")}`,
-    `🛠 Serviciu: ${escapeHtml(data.service)}`,
-    `💰 Buget: ${escapeHtml(data.budget)}`,
+    `рџ‘¤ Nume: ${escapeHtml(data.name)}`,
+    `рџ“§ Email: ${escapeHtml(data.email)}`,
+    `рџ“± Telefon: ${escapeHtml(data.phone || "-")}`,
+    `рџ›  Serviciu: ${escapeHtml(data.service)}`,
+    `рџ’° Buget: ${escapeHtml(data.budget)}`,
     "",
-    "💬 Mesaj:",
+    "рџ’¬ Mesaj:",
     escapeHtml(data.message),
   ].join("\n");
 
@@ -152,3 +152,4 @@ app.use((error, req, res, next) => {
 app.listen(port, () => {
   console.log(`Elevate Web API running on port ${port}`);
 });
+
