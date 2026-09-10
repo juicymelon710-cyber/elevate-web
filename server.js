@@ -45,15 +45,15 @@ async function sendTelegramNotification(data) {
   }
 
   const text = [
-    "рџ”” <b>Cerere nouă de proiect</b>",
+    "<b>Cerere nouă de proiect</b>",
     "",
-    `рџ‘¤ Nume: ${escapeHtml(data.name)}`,
-    `рџ“§ Email: ${escapeHtml(data.email)}`,
-    `рџ“± Telefon: ${escapeHtml(data.phone || "-")}`,
-    `рџ›  Serviciu: ${escapeHtml(data.service)}`,
-    `рџ’° Buget: ${escapeHtml(data.budget)}`,
+    `Nume: ${escapeHtml(data.name)}`,
+    `Email: ${escapeHtml(data.email)}`,
+    `Telefon: ${escapeHtml(data.phone || "-")}`,
+    `Serviciu: ${escapeHtml(data.service)}`,
+    `Buget: ${escapeHtml(data.budget)}`,
     "",
-    "рџ’¬ Mesaj:",
+    "Mesaj:",
     escapeHtml(data.message),
   ].join("\n");
 

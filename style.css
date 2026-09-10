@@ -5726,3 +5726,407 @@ footer a{
   }
 }
 
+.clients-showcase{
+  width:min(100% - 48px, 1320px);
+  margin:0 auto;
+  padding-top:46px !important;
+  padding-bottom:46px !important;
+  text-align:center;
+  position:relative;
+  border-top:1px solid rgba(247,241,230,0.06);
+  border-bottom:1px solid rgba(247,241,230,0.06);
+}
+
+.clients-heading{
+  max-width:720px;
+  margin:0 auto;
+}
+
+.clients-heading .label{
+  margin-bottom:18px;
+}
+
+.clients-heading h2{
+  max-width:680px;
+  margin:0 auto;
+  color:var(--cream);
+  font-family:'Inter', sans-serif;
+  font-size:2.6rem;
+  font-weight:900;
+  line-height:1.08;
+}
+
+.clients-divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:220px;
+  height:18px;
+  margin:18px auto 0;
+  gap:14px;
+  background:
+    radial-gradient(circle at 50% 50%, var(--gold) 0 5px, transparent 6px);
+}
+
+.clients-divider::before,
+.clients-divider::after{
+  content:'';
+  width:70px;
+  height:2px;
+  background:linear-gradient(90deg, transparent, var(--gold));
+}
+
+.clients-divider::after{
+  background:linear-gradient(90deg, var(--gold), transparent);
+}
+
+.clients-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:18px;
+  margin-top:32px;
+}
+
+.client-logo-card{
+  position:relative;
+  min-height:128px;
+  padding:22px;
+  border:1px solid rgba(247,241,230,0.08);
+  border-radius:8px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(224,199,131,0.08), transparent 42%),
+    rgba(11,14,18,0.82);
+  color:var(--cream);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  text-decoration:none;
+  overflow:hidden;
+  transition:transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.client-logo-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:50%;
+  width:64px;
+  height:3px;
+  border-radius:0 0 999px 999px;
+  background:var(--gold);
+  transform:translateX(-50%);
+  opacity:0.88;
+}
+
+.client-logo-card-primary:hover{
+  transform:translateY(-6px);
+  border-color:rgba(224,199,131,0.36);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(224,199,131,0.18), transparent 46%),
+    rgba(14,18,23,0.96);
+}
+
+.client-logo-card-primary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:4px;
+}
+
+.client-logo-text{
+  color:var(--cream);
+  font-family:'Cinzel', serif;
+  font-size:1.42rem;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:0;
+}
+
+.client-logo-card-primary .client-logo-text{
+  font-family:'Inter', sans-serif;
+  font-size:1.55rem;
+  font-weight:900;
+  text-transform:uppercase;
+}
+
+.client-logo-card-cosmetic .client-logo-text{
+  font-family:'Cinzel', serif;
+  font-size:1.62rem;
+  font-weight:600;
+  color:#fff;
+  text-transform:uppercase;
+}
+
+.client-logo-card-kv{
+  background:
+    radial-gradient(circle at 18% 50%, rgba(255,218,0,0.2), transparent 34%),
+    linear-gradient(135deg, rgba(255,218,0,0.11), rgba(9,11,13,0.96) 54%),
+    rgba(10,12,15,0.96);
+}
+
+.kv-logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  max-width:100%;
+}
+
+.kv-emblem{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:48px;
+  border:2px solid #ffd800;
+  border-radius:50% 42% 50% 42%;
+  color:#ffd800;
+  font-family:'Cinzel', serif;
+  font-size:1.45rem;
+  font-style:italic;
+  font-weight:700;
+  line-height:1;
+  transform:skewX(-10deg);
+}
+
+.kv-wordmark{
+  color:#ffd800;
+  font-family:'Inter', sans-serif;
+  font-size:1.18rem;
+  font-style:italic;
+  font-weight:900;
+  line-height:1;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+
+.client-logo-card-blu{
+  background:
+    radial-gradient(circle at 24% 46%, rgba(104,180,232,0.18), transparent 34%),
+    linear-gradient(135deg, rgba(104,180,232,0.1), rgba(9,11,13,0.96) 58%),
+    rgba(10,12,15,0.96);
+}
+
+.blu-logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  max-width:100%;
+  color:#c8cbd0;
+  font-family:'Inter', sans-serif;
+  font-size:2rem;
+  font-weight:300;
+  line-height:1;
+  white-space:nowrap;
+}
+
+.blu-logo-wrap b{
+  color:#6bb3e8;
+  font-weight:500;
+}
+
+.blu-logo-b{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:#6bb3e8;
+  color:#fff;
+  font-size:2.1rem;
+  font-weight:500;
+  line-height:1;
+}
+
+.client-logo-card-dent{
+  background:
+    radial-gradient(circle at 22% 48%, rgba(222,183,88,0.2), transparent 34%),
+    linear-gradient(135deg, rgba(222,183,88,0.12), rgba(9,11,13,0.96) 58%),
+    rgba(10,12,15,0.96);
+}
+
+.dent-logo-wrap{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  max-width:100%;
+  color:#ddb758;
+}
+
+.dent-emblem{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:46px;
+  height:54px;
+  border-radius:46% 46% 58% 58%;
+  background:#ddb758;
+  color:#6e6b66;
+  font-family:'Cinzel', serif;
+  font-size:1.4rem;
+  font-weight:800;
+  clip-path:polygon(50% 0%, 82% 8%, 92% 36%, 75% 100%, 50% 82%, 25% 100%, 8% 36%, 18% 8%);
+}
+
+.dent-logo-wrap b,
+.dent-logo-wrap em{
+  display:block;
+  text-align:left;
+}
+
+.dent-logo-wrap b{
+  color:#ddb758;
+  font-family:'Inter', sans-serif;
+  font-size:1.75rem;
+  font-weight:900;
+  line-height:0.95;
+  white-space:nowrap;
+}
+
+.dent-logo-wrap em{
+  margin-top:5px;
+  color:#ddb758;
+  font-size:0.74rem;
+  font-style:normal;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+}
+
+.client-logo-card-image img{
+  width:min(82%, 230px);
+  height:74px;
+  object-fit:contain;
+  padding:10px 14px;
+  border-radius:6px;
+  background:#fff;
+  box-shadow:0 12px 28px rgba(0,0,0,0.28);
+}
+
+.client-logo-card small{
+  color:rgba(247,241,230,0.62);
+  font-size:0.9rem;
+  font-weight:700;
+  line-height:1.2;
+}
+
+.client-logo-card-muted{
+  opacity:0.58;
+}
+
+.clients-note{
+  margin:18px auto 0;
+  color:rgba(247,241,230,0.58);
+  font-size:1rem;
+  line-height:1.6;
+}
+
+.clients-chevron{
+  display:block;
+  width:18px;
+  height:18px;
+  margin:0 auto 28px;
+  border-right:3px solid rgba(247,241,230,0.72);
+  border-bottom:3px solid rgba(247,241,230,0.72);
+  transform:rotate(45deg);
+}
+
+.clients-chevron-bottom{
+  margin:28px auto 0;
+}
+
+@media(max-width:900px){
+  .clients-showcase{
+    width:min(100% - 28px, 720px);
+    padding-top:36px !important;
+    padding-bottom:36px !important;
+  }
+
+  .clients-heading h2{
+    font-size:2.05rem;
+  }
+
+  .clients-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:12px;
+  }
+
+  .client-logo-card{
+    min-height:112px;
+    padding:18px 14px;
+  }
+
+  .client-logo-text{
+    font-size:1.18rem;
+  }
+
+  .client-logo-card-primary .client-logo-text{
+    font-size:1.28rem;
+  }
+
+  .client-logo-card-cosmetic .client-logo-text{
+    font-size:1.2rem;
+  }
+
+  .kv-logo-wrap{
+    gap:9px;
+  }
+
+  .kv-emblem{
+    width:30px;
+    height:40px;
+    font-size:1.15rem;
+  }
+
+  .kv-wordmark{
+    font-size:0.92rem;
+  }
+
+  .blu-logo-wrap{
+    font-size:1.45rem;
+  }
+
+  .blu-logo-b{
+    width:34px;
+    height:34px;
+    font-size:1.58rem;
+  }
+
+  .dent-logo-wrap{
+    gap:8px;
+  }
+
+  .dent-emblem{
+    width:34px;
+    height:42px;
+    font-size:1.05rem;
+  }
+
+  .dent-logo-wrap b{
+    font-size:1.2rem;
+  }
+
+  .dent-logo-wrap em{
+    font-size:0.58rem;
+    letter-spacing:0.14em;
+  }
+}
+
+@media(max-width:480px){
+  .clients-heading h2{
+    font-size:1.75rem;
+  }
+
+  .clients-grid{
+    grid-template-columns:1fr;
+  }
+
+  .clients-divider{
+    width:170px;
+  }
+}
+

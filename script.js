@@ -171,7 +171,7 @@ if (contactForm) {
 
       if (response.ok) {
         showContactStatus(
-          result.message || "Mesaj trimis cu succes. Te vom contacta în curГўnd.",
+          result.message || "Mesaj trimis cu succes. Te vom contacta în curând.",
           "success"
         );
         contactForm.reset();
@@ -183,7 +183,7 @@ if (contactForm) {
       }
     } catch (error) {
       showContactStatus(
-        "Eroare de conexiune la server. Te rugăm să încerci mai tГўrziu sau să ne scrii direct pe Telegram.",
+        "Eroare de conexiune la server. Te rugăm să încerci mai târziu sau să ne scrii direct pe Telegram.",
         "error"
       );
       console.log(error);
@@ -385,7 +385,7 @@ function calculateROI() {
   const improvedRate = Number(document.getElementById("improvedRate").value);
 
   if (!visitors || !clientValue || !currentRate || !improvedRate) {
-    alert("Te rugăm să completezi toate cГўmpurile.");
+    alert("Te rugăm să completezi toate câmpurile.");
     return;
   }
 
@@ -423,17 +423,17 @@ function generateWebsitePlan() {
   const goal = document.getElementById("plannerGoal").value;
   const budget = document.getElementById("plannerBudget").value;
 
-  let pages = ["Acasă", "Despre", "Servicii", "Recenzii", "Contact"];
+  let pages = ["Acasă", "Despre", "Servicii", "Contact"];
   let features = ["Design Responsive", "Formular de Contact", "Structură SEO", "Viteză Mare de Încărcare"];
   let packageName = "Site de Business";
 
   if (type === "restaurant") {
-    pages = ["Acasă", "Meniu", "Galerie", "Rezervări", "Recenzii", "Contact"];
+    pages = ["Acasă", "Meniu", "Galerie", "Rezervări", "Contact"];
     features.push("Rezervare Online", "Secțiune Meniu", "Hartă Locație");
   }
 
   if (type === "beauty") {
-    pages = ["Acasă", "Servicii", "Prețuri", "Portofoliu", "Rezervări", "Recenzii", "Contact"];
+    pages = ["Acasă", "Servicii", "Prețuri", "Portofoliu", "Rezervări", "Contact"];
     features.push("Formular de Rezervare", "Galerie", "Integrare Instagram");
   }
 
@@ -454,7 +454,7 @@ function generateWebsitePlan() {
   }
 
   if (type === "construction") {
-    pages = ["Acasă", "Proiecte", "Servicii", "Proces", "Testimoniale", "Contact"];
+    pages = ["Acasă", "Proiecte", "Servicii", "Proces", "Contact"];
     features.push("Galerie de Proiecte", "Secțiune Înainte / După", "Formular de Lead");
   }
 
@@ -464,7 +464,7 @@ function generateWebsitePlan() {
   }
 
   if (goal === "sell") {
-    features.push("Layout Orientat spre VГўnzări");
+    features.push("Layout Orientat spre Vânzări");
   }
 
   if (goal === "booking") {
@@ -531,7 +531,7 @@ function generateRoadmap() {
   }
 
   if (goal === "sales") {
-    packageName = "Site Orientat spre VГўnzări";
+    packageName = "Site Orientat spre Vânzări";
     actions.push("Strategie de Conversie", "Secțiuni de Produse / Oferte");
   }
 
