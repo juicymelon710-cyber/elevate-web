@@ -21,170 +21,399 @@
   <meta name="twitter:title" content="Servicii Web Design Premium Moldova | Elevate Web">
   <meta name="twitter:description" content="Elevate Web ofera creare de site-uri premium, landing page-uri, magazine online, branding si baza SEO pentru afaceri moderne din Moldova si din intreaga lume.">
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
-  <link rel="stylesheet" href="/style.css?v=29" />
+  <link rel="stylesheet" href="/style.css?v=38" />
+  <link rel="stylesheet" href="/hero-3d.css?v=2" />
+  <link rel="stylesheet" href="/services/services.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="home-agency ew-services">
 
   <header class="navbar">
     <div class="brand-block">
-    <a href="/" class="logo">
-      <span>EW</span>
-      <div>
-        <strong>Elevate Web</strong>
-        <small>Studio Digital Premium</small>
-      </div>
-    </a>
+      <a href="/" class="logo">
+        <span>EW</span>
+        <div>
+          <strong>Elevate Web</strong>
+          <small>Studio Digital Premium</small>
+        </div>
+      </a>
       <div class="brand-language" aria-label="Limba site-ului">
-        <a href="/" class="active">RO</a>
-      </div>
+        <a href="/" class="active">RO</a>      </div>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Deschide meniul">&#9776;</button>
 
     <nav id="mainMenu">
-  <a href="/">Acasă</a>
-  <a href="/services/">Servicii</a>
-<a href="/pricing/">Prețuri</a>
-  <a href="/solutions/">Unelte</a>
-  <a href="/about/">Despre noi</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Acasă</a>
+      <a href="/services/" aria-current="page">Servicii</a>
+      <a href="/pricing/">Prețuri</a>
+      <a href="/solutions/">Unelte</a>      <a href="/about/">Despre noi</a>
+    </nav>
+
+    <a href="tel:+37378443428" class="nav-phone">+373 78 443 428</a>
 
     <div class="nav-actions">
-      <a href="/contact/" class="nav-btn">Începe Proiectul</a>
+      <a href="/contact/" class="nav-btn">Consultație</a>
     </div>
   </header>
 
   <div class="nav-spacer" aria-hidden="true"></div>
 
   <main>
+    <!-- HERO -->
+    <section class="agency-hero ew-hero sv-hero">
+      <div class="ew-hero-bg" aria-hidden="true"></div>
 
-    <section class="page-hero reveal">
-      <p class="label">Serviciile Noastre</p>
-      <h1>Servicii digitale premium pentru branduri care vor mai mult.</h1>
-      <p>
-        Elevate Web oferă web design de lux, dezvoltare modernă și servicii de identitate digitală
-        create să ajute afacerile să arate profesionist, elegant și de neuitat online.
-      </p>
-    </section>
-
-    <section class="section">
-      <div class="grid services-list">
-
-        <div class="service-box reveal">
-          <span>01</span>
-          <h3>Design Premium de Site</h3>
-          <p>
-            Site-uri elegante, responsive și moderne, gândite pentru afaceri care vor să
-            creeze o primă impresie puternică.
-          </p>
-          <ul>
-            <li>Design responsive</li>
-            <li>Direcție vizuală de lux</li>
-            <li>Structură clară de brand</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: afaceri care își lansează primul site premium.</p>
+      <div class="agency-hero-copy">
+        <p class="label">Serviciile noastre</p>
+        <h1 class="ew-title">
+          <span class="ew-w" style="--i:0">De</span>
+          <span class="ew-w" style="--i:1">la</span>
+          <span class="ew-w" style="--i:2">idee</span>
+          <span class="ew-w" style="--i:3">la</span>
+          <span class="ew-w ew-key" style="--i:4">lansare,</span>
+          <span class="ew-w ew-soft" style="--i:5">sub</span>
+          <span class="ew-w ew-soft" style="--i:6">același</span>
+          <span class="ew-w ew-soft" style="--i:7">acoperiș.</span>
+        </h1>
+        <p>
+          Elevate Web oferă web design de lux, dezvoltare modernă și servicii de identitate digitală
+          create să ajute afacerile să arate profesionist, elegant și de neuitat online.
+        </p>
+        <div class="agency-actions">
+          <a href="/contact/" class="btn gold ew-magnetic">Primește consultație</a>
+          <a href="#gaseste-serviciul" class="btn outline ew-magnetic">Găsește serviciul potrivit</a>
         </div>
-
-        <div class="service-box reveal">
-          <span>02</span>
-          <h3>Landing Page-uri</h3>
-          <p>
-            Pagini cu impact mare, create pentru promoții, servicii, branduri personale sau lansări de produse.
-          </p>
-          <ul>
-            <li>Secțiune hero puternică</li>
-            <li>Strategie de call-to-action</li>
-            <li>Layout orientat spre conversie</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: campanii, lansări și pagini cu o singură ofertă.</p>
+        <div class="agency-tags" aria-label="Servicii">
+          <a href="#site-premium" data-sv-jump="0">Site premium</a>
+          <a href="#landing-page" data-sv-jump="1">Landing page</a>
+          <a href="#magazin-online" data-sv-jump="2">Magazin online</a>
+          <a href="#redesign" data-sv-jump="3">Redesign</a>
+          <a href="#seo" data-sv-jump="4">SEO</a>
+          <a href="#branding" data-sv-jump="5">Branding</a>
         </div>
+      </div>
 
-        <div class="service-box reveal">
-          <span>03</span>
-          <h3>Magazine Online</h3>
-          <p>
-            Site-uri e-commerce premium, cu pagini de produs curate, structură de cumpărături și
-            prezentare frumoasă.
-          </p>
-          <ul>
-            <li>Pagini de produs</li>
-            <li>Structură de coș</li>
-            <li>Experiență de comandă</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: afaceri care vând produse online.</p>
+      <div class="sv-stage" data-sv-stage>
+        <div class="sv-orb" aria-hidden="true">
+          <canvas class="sv-canvas" data-sv-canvas></canvas>
         </div>
-
-        <div class="service-box reveal">
-          <span>04</span>
-          <h3>Redesign de Site</h3>
-          <p>
-            Transformăm site-uri învechite în experiențe digitale moderne, elegante și de încredere.
-          </p>
-          <ul>
-            <li>Identitate vizuală nouă</li>
-            <li>Structură mai bună</li>
-            <li>Experiență de utilizare îmbunătățită</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: un site existent care nu mai reflectă brandul.</p>
-        </div>
-
-        <div class="service-box reveal">
-          <span>05</span>
-          <h3>Optimizare SEO</h3>
-          <p>
-            O bază solidă pentru vizibilitate: structură curată, titluri corecte și conținut optimizat.
-          </p>
-          <ul>
-            <li>Structură SEO de bază</li>
-            <li>Titluri și descrieri de pagină</li>
-            <li>Ierarhie de conținut</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: a fi găsit pe Google pentru căutările potrivite.</p>
-        </div>
-
-        <div class="service-box reveal">
-          <span>06</span>
-          <h3>Branding & Identitate Digitală</h3>
-          <p>
-            Direcție vizuală, culori, tipografie și detalii elegante care fac brandul tău să se simtă premium.
-          </p>
-          <ul>
-            <li>Paletă de culori</li>
-            <li>Direcție tipografică</li>
-            <li>Stil digital de lux</li>
-          </ul>
-          <p class="service-tag">Ideal pentru: branduri care au nevoie de o identitate premium unitară.</p>
-        </div>
-
+        <p class="sv-caption" aria-hidden="true">
+          <span data-sv-cap-num>01</span>
+          <strong data-sv-cap-name>Design premium de site</strong>
+        </p>
+        <div class="ew-floor" aria-hidden="true"></div>
+        <button class="ew-pause sv-pause" type="button" data-sv-pause>
+          <span class="ew-pause-ico" aria-hidden="true"></span>
+          <span data-sv-pause-label>Oprește animația</span>
+        </button>
       </div>
     </section>
 
-    <section class="section split reveal">
-      <div>
-        <p class="label">Procesul Nostru</p>
-        <h2>De la idee la lansare premium.</h2>
+    <!-- SELECTOR DE SERVICII -->
+    <section class="section sv-services" id="servicii" aria-labelledby="sv-services-title">
+      <div class="sv-head">
+        <p class="label">Ce facem</p>
+        <h2 id="sv-services-title">Alege un serviciu și vezi exact ce primești.</h2>
       </div>
 
-      <div class="process-list">
-        <div><strong>01</strong> Descoperire & strategie</div>
-        <div><strong>02</strong> Direcție vizuală</div>
-        <div><strong>03</strong> Design de site</div>
-        <div><strong>04</strong> Dezvoltare</div>
-        <div><strong>05</strong> Lansare & optimizare</div>
+      <div class="sv-picker">
+        <div class="sv-tabs" role="tablist" aria-label="Servicii Elevate Web" aria-orientation="vertical" data-sv-tabs>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-0" aria-controls="site-premium" aria-selected="true" tabindex="0" data-sv-tab="0" data-ew-tilt-card>
+            <span class="sv-tab-num">01</span>
+            <span class="sv-tab-name">Design premium de site</span>
+            <span class="sv-tab-line">Prima impresie care vinde</span>
+          </button>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-1" aria-controls="landing-page" aria-selected="false" tabindex="-1" data-sv-tab="1" data-ew-tilt-card>
+            <span class="sv-tab-num">02</span>
+            <span class="sv-tab-name">Landing page-uri</span>
+            <span class="sv-tab-line">O ofertă, un scop, o pagină</span>
+          </button>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-2" aria-controls="magazin-online" aria-selected="false" tabindex="-1" data-sv-tab="2" data-ew-tilt-card>
+            <span class="sv-tab-num">03</span>
+            <span class="sv-tab-name">Magazine online</span>
+            <span class="sv-tab-line">Produse prezentate frumos</span>
+          </button>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-3" aria-controls="redesign" aria-selected="false" tabindex="-1" data-sv-tab="3" data-ew-tilt-card>
+            <span class="sv-tab-num">04</span>
+            <span class="sv-tab-name">Redesign de site</span>
+            <span class="sv-tab-line">De la învechit la premium</span>
+          </button>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-4" aria-controls="seo" aria-selected="false" tabindex="-1" data-sv-tab="4" data-ew-tilt-card>
+            <span class="sv-tab-num">05</span>
+            <span class="sv-tab-name">Optimizare SEO</span>
+            <span class="sv-tab-line">Să te găsească pe Google</span>
+          </button>
+          <button class="sv-tab" type="button" role="tab" id="sv-tab-5" aria-controls="branding" aria-selected="false" tabindex="-1" data-sv-tab="5" data-ew-tilt-card>
+            <span class="sv-tab-num">06</span>
+            <span class="sv-tab-name">Branding &amp; identitate</span>
+            <span class="sv-tab-line">Un stil unitar, recognoscibil</span>
+          </button>
+        </div>
+
+        <div class="sv-panel ew-window">
+          <div class="sv-panel-bar" aria-hidden="true">
+            <span class="ew-lights"><i></i><i></i><i></i></span>
+            <span class="ew-url">elevateweb.md<span class="ew-url-path" data-sv-path>/servicii/site-premium</span></span>
+          </div>
+
+          <article class="sv-detail" id="site-premium" role="tabpanel" aria-labelledby="sv-tab-0" tabindex="0" data-sv-panel="0" data-path="/servicii/site-premium">
+            <span class="sv-detail-num" aria-hidden="true">01</span>
+            <h3>Design premium de site</h3>
+            <p>Site-uri elegante, responsive și moderne, gândite pentru afaceri care vor să creeze o primă impresie puternică.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Design responsive</li>
+                  <li>Direcție vizuală de lux</li>
+                  <li>Structură clară de brand</li>
+                  <li>Formular de contact</li>
+                  <li>Bază SEO</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>Afaceri care își lansează primul site premium.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">€100 – €700 <small>în funcție de pachet: Start sau Premium</small></p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi pachetele</a>
+            </div>
+          </article>
+
+          <article class="sv-detail" id="landing-page" role="tabpanel" aria-labelledby="sv-tab-1" tabindex="0" data-sv-panel="1" data-path="/servicii/landing-page" hidden>
+            <span class="sv-detail-num" aria-hidden="true">02</span>
+            <h3>Landing page-uri</h3>
+            <p>Pagini cu impact mare, create pentru promoții, servicii, branduri personale sau lansări de produse.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Secțiune hero puternică</li>
+                  <li>Strategie de call-to-action</li>
+                  <li>Layout orientat spre conversie</li>
+                  <li>Formular de contact</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>Campanii, lansări și pagini cu o singură ofertă.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">€100 – €250 <small>pachetul Site Start</small></p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi pachetele</a>
+            </div>
+          </article>
+
+          <article class="sv-detail" id="magazin-online" role="tabpanel" aria-labelledby="sv-tab-2" tabindex="0" data-sv-panel="2" data-path="/servicii/magazin-online" hidden>
+            <span class="sv-detail-num" aria-hidden="true">03</span>
+            <h3>Magazine online</h3>
+            <p>Site-uri e-commerce premium, cu pagini de produs curate, structură de cumpărături și prezentare frumoasă.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Pagini de produs</li>
+                  <li>Structură de coș</li>
+                  <li>Experiență de comandă</li>
+                  <li>Secțiuni personalizate</li>
+                  <li>Suport la lansare</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>Afaceri care vând produse online.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">€800 – €2000+ <small>pachetul Business &amp; E-Commerce</small></p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi pachetele</a>
+            </div>
+          </article>
+
+          <article class="sv-detail" id="redesign" role="tabpanel" aria-labelledby="sv-tab-3" tabindex="0" data-sv-panel="3" data-path="/servicii/redesign" hidden>
+            <span class="sv-detail-num" aria-hidden="true">04</span>
+            <h3>Redesign de site</h3>
+            <p>Transformăm site-uri învechite în experiențe digitale moderne, elegante și de încredere.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Identitate vizuală nouă</li>
+                  <li>Structură mai bună</li>
+                  <li>Experiență de utilizare îmbunătățită</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>Un site existent care nu mai reflectă brandul.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">de la €150</p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi prețurile</a>
+            </div>
+          </article>
+
+          <article class="sv-detail" id="seo" role="tabpanel" aria-labelledby="sv-tab-4" tabindex="0" data-sv-panel="4" data-path="/servicii/seo" hidden>
+            <span class="sv-detail-num" aria-hidden="true">05</span>
+            <h3>Optimizare SEO</h3>
+            <p>O bază solidă pentru vizibilitate: structură curată, titluri corecte și conținut optimizat.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Structură SEO de bază</li>
+                  <li>Titluri și descrieri de pagină</li>
+                  <li>Ierarhie de conținut</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>A fi găsit pe Google pentru căutările potrivite.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">de la €100</p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi prețurile</a>
+            </div>
+          </article>
+
+          <article class="sv-detail" id="branding" role="tabpanel" aria-labelledby="sv-tab-5" tabindex="0" data-sv-panel="5" data-path="/servicii/branding" hidden>
+            <span class="sv-detail-num" aria-hidden="true">06</span>
+            <h3>Branding &amp; identitate digitală</h3>
+            <p>Direcție vizuală, culori, tipografie și detalii elegante care fac brandul tău să se simtă premium.</p>
+            <div class="sv-detail-grid">
+              <div>
+                <h4>Ce include</h4>
+                <ul>
+                  <li>Paletă de culori</li>
+                  <li>Direcție tipografică</li>
+                  <li>Stil digital de lux</li>
+                </ul>
+              </div>
+              <div>
+                <h4>Ideal pentru</h4>
+                <p>Branduri care au nevoie de o identitate premium unitară.</p>
+                <h4>Preț orientativ</h4>
+                <p class="sv-price">Logo de la €50 <small>identitatea completă se stabilește individual</small></p>
+              </div>
+            </div>
+            <div class="sv-detail-actions">
+              <a href="/contact/" class="btn gold">Cere ofertă</a>
+              <a href="/pricing/" class="btn outline">Vezi prețurile</a>
+            </div>
+          </article>
+
+          <p class="sv-note">Prețurile sunt orientative și pot varia în funcție de complexitate, funcționalități și termen.</p>
+        </div>
       </div>
     </section>
 
-    <section class="cta reveal">
-      <h2>Ai nevoie de un site care arată premium?</h2>
-      <p>Hai să creăm o prezență digitală care îți ridică brandul.</p>
-      <a href="/contact/" class="btn gold">Începe Proiectul Tău</a>
+    <!-- QUIZ -->
+    <section class="section sv-quiz-section" id="gaseste-serviciul" aria-labelledby="sv-quiz-title">
+      <div class="sv-quiz ew-window" data-sv-quiz>
+        <div class="sv-quiz-head">
+          <p class="label">Găsește serviciul potrivit</p>
+          <h2 id="sv-quiz-title">Trei întrebări și îți spunem de unde să începi.</h2>
+          <div class="sv-progress" aria-hidden="true"><span data-sv-progress></span></div>
+        </div>
+
+        <form class="sv-quiz-form" data-sv-quiz-form>
+          <fieldset class="sv-q">
+            <legend><span>1</span> Ai deja un site?</legend>
+            <label><input type="radio" name="site" value="nu"> <span>Nu, pornesc de la zero</span></label>
+            <label><input type="radio" name="site" value="vechi"> <span>Da, dar e învechit</span></label>
+            <label><input type="radio" name="site" value="bun"> <span>Da și îmi place, vreau mai mult</span></label>
+          </fieldset>
+
+          <fieldset class="sv-q">
+            <legend><span>2</span> Ce vrei să obții în primul rând?</legend>
+            <label><input type="radio" name="scop" value="prezentare"> <span>Să prezint afacerea profesionist</span></label>
+            <label><input type="radio" name="scop" value="campanie"> <span>Să promovez o ofertă sau o campanie</span></label>
+            <label><input type="radio" name="scop" value="vanzari"> <span>Să vând produse online</span></label>
+            <label><input type="radio" name="scop" value="google"> <span>Să apar mai sus pe Google</span></label>
+          </fieldset>
+
+          <fieldset class="sv-q">
+            <legend><span>3</span> Ai deja logo și identitate vizuală?</legend>
+            <label><input type="radio" name="brand" value="da"> <span>Da, le am</span></label>
+            <label><input type="radio" name="brand" value="nu"> <span>Nu, am nevoie și de ele</span></label>
+          </fieldset>
+        </form>
+
+        <div class="sv-result" aria-live="polite" data-sv-result>
+          <p class="sv-result-wait">Răspunde la cele trei întrebări și vezi recomandarea aici.</p>
+        </div>
+      </div>
     </section>
 
+    <!-- PROCES -->
+    <section class="section sv-process" aria-labelledby="sv-process-title">
+      <div class="sv-process-head">
+        <p class="label">Procesul nostru</p>
+        <h2 id="sv-process-title">De la idee la lansare premium.</h2>
+        <p>Cinci pași clari, în care știi mereu ce urmează și ce primești.</p>
+      </div>
+
+      <ol class="sv-steps" data-sv-steps>
+        <li class="sv-step">
+          <span class="sv-step-num">01</span>
+          <h3>Descoperire &amp; strategie</h3>
+          <p>Discutăm despre afacerea ta, clienții tăi și ce trebuie să obțină site-ul. Stabilim paginile și mesajul principal.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step-num">02</span>
+          <h3>Direcție vizuală</h3>
+          <p>Alegem culorile, tipografia și stilul, pornind de la identitatea brandului tău sau construind-o de la zero.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step-num">03</span>
+          <h3>Design de site</h3>
+          <p>Creăm designul paginilor-cheie și îl ajustăm împreună cu tine până arată exact cum trebuie.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step-num">04</span>
+          <h3>Dezvoltare</h3>
+          <p>Construim site-ul rapid și responsive, cu bază SEO și formulare care funcționează pe orice dispozitiv.</p>
+        </li>
+        <li class="sv-step">
+          <span class="sv-step-num">05</span>
+          <h3>Lansare &amp; optimizare</h3>
+          <p>Testăm pe telefon și pe desktop, publicăm site-ul și facem ultimele ajustări după lansare.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CTA -->
+    <section class="sv-cta-wrap">
+      <div class="sv-cta ew-window">
+        <p class="label">Hai să începem</p>
+        <h2>Ai nevoie de un site care arată premium?</h2>
+        <p>Hai să creăm o prezență digitală care îți ridică brandul.</p>
+        <div class="agency-actions">
+          <a href="/contact/" class="btn gold ew-magnetic">Începe proiectul tău</a>
+          <a href="tel:+37378443428" class="btn outline ew-magnetic">Sună: +373 78 443 428</a>
+        </div>
+      </div>
+      <div class="ew-floor sv-cta-floor" aria-hidden="true"></div>
+    </section>
   </main>
 
   <footer>
@@ -206,14 +435,7 @@
   </footer>
 
   <script src="/script.js"></script>
+  <script type="module" src="/hero-3d.js?v=2"></script>
+  <script type="module" src="/services/services.js?v=1"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

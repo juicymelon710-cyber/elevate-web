@@ -444,7 +444,7 @@ function initCounters() {
    ===================================================================== */
 function initCardTilt() {
   if (!finePointer || reduceMotion) return;
-  doc.querySelectorAll(".client-logo-card, .agency-service-grid article").forEach((card) => {
+  doc.querySelectorAll(".client-logo-card, .agency-service-grid article, [data-ew-tilt-card]").forEach((card) => {
     card.classList.add("ew-tilt-card");
     let raf = 0;
     let ev = null;
