@@ -108,14 +108,18 @@
 
 .sv-head h2,
 .sv-process-head h2,
-.sv-quiz h2,
-.sv-cta h2{
+.sv-quiz h2{
   margin-bottom:0 !important;
 }
 
 /* ---------- Selector de servicii ---------- */
 .ew-services #servicii,
 .ew-services #gaseste-serviciul{ scroll-margin-top:96px; }
+
+@media (max-width:768px){
+  .ew-services #servicii,
+  .ew-services #gaseste-serviciul{ scroll-margin-top:146px; }
+}
 
 .sv-picker{
   display:grid;
@@ -552,36 +556,6 @@
   box-shadow:0 0 14px rgba(224,199,131,0.7);
 }
 
-/* ---------- CTA ---------- */
-.sv-cta-wrap{
-  position:relative;
-  width:min(100% - 48px, 1000px);
-  margin:clamp(20px, 4vw, 48px) auto clamp(50px, 6vw, 80px);
-  padding-bottom:70px;
-}
-
-.sv-cta{
-  padding:clamp(28px, 5vw, 56px);
-  text-align:center;
-}
-
-.sv-cta h2{
-  max-width:680px;
-  margin:0 auto !important;
-  color:#FFF8EC;
-  font:800 clamp(1.9rem, 3.6vw, 3rem)/1.08 'Inter', 'Inter Fallback', sans-serif !important;
-  letter-spacing:-0.045em;
-}
-
-.sv-cta > p:not(.label){
-  margin:14px auto 0;
-  max-width:520px;
-  color:rgba(247,241,230,0.78);
-}
-
-.sv-cta .agency-actions{ justify-content:center; margin:26px 0 0; }
-.sv-cta-floor{ left:10%; right:10%; }
-
 /* ---------- Responsive ---------- */
 @media (max-width:1000px){
   .sv-stage{ justify-self:center; max-width:440px; }
@@ -603,11 +577,15 @@
   .sv-tab-num{ grid-row:auto; }
   .sv-detail-grid{ grid-template-columns:1fr; gap:6px; }
   .sv-detail-actions .btn{ width:100%; }
-  .sv-cta-wrap{ width:calc(100% - 36px); }
-  .sv-cta .agency-actions .btn{ width:100% !important; }
   .sv-steps{ padding-left:30px; }
   .sv-steps::before, .sv-steps::after{ left:7px; }
   .sv-step::before{ left:-29px; }
 }
 
 .sv-stage.is-static .ew-pause{ display:none; }
+.sv-stage.is-paused .ew-pause-ico{
+  border:0;
+  border-left:9px solid currentColor;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+}

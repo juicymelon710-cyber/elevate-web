@@ -21,386 +21,542 @@
   <meta name="twitter:title" content="Unelte de Planificare Site | Elevate Web">
   <meta name="twitter:description" content="Estimeaza-ti proiectul, calculeaza ROI-ul, primeste un plan AI de site, previzualizeaza un scor de site si compara inainte/dupa - totul intr-o singura pagina interactiva.">
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
-  <link rel="stylesheet" href="/style.css?v=29" />
+  <link rel="stylesheet" href="/style.css?v=38" />
+  <link rel="stylesheet" href="/hero-3d.css?v=3" />
+  <link rel="stylesheet" href="/pricing/pricing.css?v=1" />
+  <link rel="stylesheet" href="/solutions/solutions.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="home-agency ew-tools">
+
+  <!-- iconițele uneltelor (refolosite în roată și în tab-uri) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="tl-i-estimator" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h.01M15.5 18h.01"/></symbol>
+    <symbol id="tl-i-roi" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/><path d="M15 8h5v5"/></symbol>
+    <symbol id="tl-i-planner" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+    <symbol id="tl-i-audit" viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><circle cx="12" cy="18" r="1.4"/><path d="M6.5 12.5 5 11.5M12 7V5.5M17.5 12.5l1.5-1"/></symbol>
+    <symbol id="tl-i-before-after" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/><path d="m8 10-2 2 2 2M16 10l2 2-2 2"/></symbol>
+    <symbol id="tl-i-roadmap" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5"/><circle cx="19" cy="19" r="1.5"/><path d="M9 19h7"/></symbol>
+  </svg>
 
   <header class="navbar">
     <div class="brand-block">
-    <a href="/" class="logo">
-      <span>EW</span>
-      <div>
-        <strong>Elevate Web</strong>
-        <small>Studio Digital Premium</small>
-      </div>
-    </a>
+      <a href="/" class="logo">
+        <span>EW</span>
+        <div>
+          <strong>Elevate Web</strong>
+          <small>Studio Digital Premium</small>
+        </div>
+      </a>
       <div class="brand-language" aria-label="Limba site-ului">
-        <a href="/" class="active">RO</a>
-      </div>
+        <a href="/" class="active">RO</a>      </div>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Deschide meniul">&#9776;</button>
 
     <nav id="mainMenu">
-  <a href="/">Acasă</a>
-  <a href="/services/">Servicii</a>
-<a href="/pricing/">Prețuri</a>
-  <a href="/solutions/">Unelte</a>
-  <a href="/about/">Despre noi</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Acasă</a>
+      <a href="/services/">Servicii</a>
+      <a href="/pricing/">Prețuri</a>
+      <a href="/solutions/" aria-current="page">Unelte</a>      <a href="/about/">Despre noi</a>
+    </nav>
+
+    <a href="tel:+37378443428" class="nav-phone">+373 78 443 428</a>
 
     <div class="nav-actions">
-      <a href="/contact/" class="nav-btn">Începe Proiectul</a>
+      <a href="/contact/" class="nav-btn">Consultație</a>
     </div>
   </header>
 
   <div class="nav-spacer" aria-hidden="true"></div>
 
   <main>
+    <!-- HERO -->
+    <section class="agency-hero ew-hero tl-hero">
+      <div class="ew-hero-bg" aria-hidden="true"></div>
 
-    <section class="page-hero reveal">
-      <p class="label">Suită pentru Creșterea Afacerii</p>
-      <h1>Unelte inteligente ca să-ți planifici site-ul cu încredere.</h1>
-      <p>
-        Estimează-ți proiectul, calculează ROI-ul, primește un plan generat de AI, previzualizează
-        un scor de site și vezi cum ar putea arăta un redesign premium &mdash; totul într-un singur loc.
-      </p>
+      <div class="agency-hero-copy">
+        <p class="label">Unelte de planificare</p>
+        <h1 class="ew-title">
+          <span class="ew-w" style="--i:0">Planifică-ți</span>
+          <span class="ew-w" style="--i:1">site-ul</span>
+          <span class="ew-w ew-key" style="--i:2">înainte</span>
+          <span class="ew-w ew-soft" style="--i:3">să-l</span>
+          <span class="ew-w ew-soft" style="--i:4">construiești.</span>
+        </h1>
+        <p>
+          Șase unelte interactive care te ajută să estimezi costul, să vezi potențialul de creștere
+          și să-ți imaginezi noul site, înainte de prima discuție cu noi.
+        </p>
+        <div class="agency-actions">
+          <a href="#unelte" class="btn gold ew-magnetic">Alege o unealtă</a>
+          <a href="/contact/" class="btn outline ew-magnetic">Primește consultație</a>
+        </div>
+      </div>
+
+      <div class="tl-stage" data-tl-stage>
+        <div class="tl-wheel">
+          <span class="tl-ring tl-ring-1" aria-hidden="true"></span>
+          <span class="tl-ring tl-ring-2" aria-hidden="true"></span>
+          <span class="tl-beam" aria-hidden="true" data-tl-beam></span>
+
+          <div class="tl-core" aria-hidden="true">
+            <span class="tl-core-num" data-tl-core-num>01</span>
+            <strong data-tl-core-name>Estimator de preț</strong>
+            <small data-tl-core-desc>Află în câteva secunde cât ar costa site-ul tău.</small>
+          </div>
+
+          <ul class="tl-nodes" aria-label="Unelte">
+            <li style="--x:50%;--y:9%"><a class="tl-node is-active" href="#estimator" data-tl-jump="0"><svg aria-hidden="true"><use href="#tl-i-estimator"/></svg><span>Estimator</span></a></li>
+            <li style="--x:85.5%;--y:29.5%"><a class="tl-node" href="#roi" data-tl-jump="1"><svg aria-hidden="true"><use href="#tl-i-roi"/></svg><span>ROI</span></a></li>
+            <li style="--x:85.5%;--y:70.5%"><a class="tl-node" href="#planner" data-tl-jump="2"><svg aria-hidden="true"><use href="#tl-i-planner"/></svg><span>Planner</span></a></li>
+            <li style="--x:50%;--y:91%"><a class="tl-node" href="#audit" data-tl-jump="3"><svg aria-hidden="true"><use href="#tl-i-audit"/></svg><span>Scor</span></a></li>
+            <li style="--x:14.5%;--y:70.5%"><a class="tl-node" href="#before-after" data-tl-jump="4"><svg aria-hidden="true"><use href="#tl-i-before-after"/></svg><span>Înainte / După</span></a></li>
+            <li style="--x:14.5%;--y:29.5%"><a class="tl-node" href="#roadmap" data-tl-jump="5"><svg aria-hidden="true"><use href="#tl-i-roadmap"/></svg><span>Parcurs</span></a></li>
+          </ul>
+        </div>
+        <div class="ew-floor" aria-hidden="true"></div>
+        <button class="ew-pause tl-pause" type="button" data-tl-pause>
+          <span class="ew-pause-ico" aria-hidden="true"></span>
+          <span data-tl-pause-label>Oprește animația</span>
+        </button>
+      </div>
     </section>
 
-    <section class="section reveal">
-
-      <div class="tool-tabs" role="tablist">
-        <button class="tool-tab" data-tool="estimator" role="tab">Estimator</button>
-        <button class="tool-tab" data-tool="roi" role="tab">Calculator ROI</button>
-        <button class="tool-tab" data-tool="planner" role="tab">Planner AI</button>
-        <button class="tool-tab" data-tool="audit" role="tab">Preview Scor</button>
-        <button class="tool-tab" data-tool="before-after" role="tab">Înainte / După</button>
-        <button class="tool-tab" data-tool="roadmap" role="tab">Foaie de Parcurs</button>
+    <!-- UNELTE -->
+    <section class="section tl-tools" id="unelte" aria-labelledby="tl-tools-title">
+      <div class="tl-head">
+        <p class="label">Uneltele</p>
+        <h2 id="tl-tools-title">Alege o unealtă. Rezultatul apare pe loc.</h2>
       </div>
 
-      <div class="tool-panel" data-panel="estimator" hidden>
-        <p class="label">Estimator AI de Site</p>
-        <h2>Estimează-ți proiectul de site instant.</h2>
-        <p class="tool-intro">Răspunde la câteva întrebări simple și primești un preț estimat, un termen și un pachet recomandat.</p>
+      <div class="tl-tabs" role="tablist" aria-label="Unelte Elevate Web" data-tl-tabs>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-0" aria-controls="estimator" aria-selected="true" tabindex="0" data-tl-tab="0">
+          <svg aria-hidden="true"><use href="#tl-i-estimator"/></svg><span>Estimator de preț</span>
+        </button>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-1" aria-controls="roi" aria-selected="false" tabindex="-1" data-tl-tab="1">
+          <svg aria-hidden="true"><use href="#tl-i-roi"/></svg><span>Calculator ROI</span>
+        </button>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-2" aria-controls="planner" aria-selected="false" tabindex="-1" data-tl-tab="2">
+          <svg aria-hidden="true"><use href="#tl-i-planner"/></svg><span>Planner de site</span>
+        </button>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-3" aria-controls="audit" aria-selected="false" tabindex="-1" data-tl-tab="3">
+          <svg aria-hidden="true"><use href="#tl-i-audit"/></svg><span>Preview scor</span>
+        </button>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-4" aria-controls="before-after" aria-selected="false" tabindex="-1" data-tl-tab="4">
+          <svg aria-hidden="true"><use href="#tl-i-before-after"/></svg><span>Înainte / După</span>
+        </button>
+        <button class="tl-tab" type="button" role="tab" id="tl-tab-5" aria-controls="roadmap" aria-selected="false" tabindex="-1" data-tl-tab="5">
+          <svg aria-hidden="true"><use href="#tl-i-roadmap"/></svg><span>Foaie de parcurs</span>
+        </button>
+      </div>
 
-        <div class="estimator-box">
-          <div class="estimator-form">
-            <label>Tip de Afacere</label>
-            <select id="businessType">
-              <option value="business">Site de Business</option>
-              <option value="landing">Landing Page</option>
-              <option value="store">Magazin Online</option>
-              <option value="portfolio">Site Portofoliu</option>
-              <option value="booking">Site cu Rezervări</option>
-            </select>
-
-            <label>Număr de Pagini</label>
-            <select id="pages">
-              <option value="1">1 pagină</option>
-              <option value="5">2-5 pagini</option>
-              <option value="10">6-10 pagini</option>
-              <option value="15">10+ pagini</option>
-            </select>
-
-            <label>Funcționalități Extra</label>
-
-            <div class="check-row">
-              <input type="checkbox" id="seo">
-              <span>Optimizare SEO</span>
-            </div>
-
-            <div class="check-row">
-              <input type="checkbox" id="logo">
-              <span>Logo / Branding</span>
-            </div>
-
-            <div class="check-row">
-              <input type="checkbox" id="shop">
-              <span>Plăți Online / Magazin</span>
-            </div>
-
-            <div class="check-row">
-              <input type="checkbox" id="support">
-              <span>Mentenanță Lunară</span>
-            </div>
-
-            <button class="btn gold" onclick="calculateEstimate()">Calculează Estimarea</button>
-          </div>
-
-          <div class="estimator-result">
-            <p class="label">Estimarea Ta</p>
-            <h2 id="price">&euro;300 - &euro;600</h2>
-            <p id="timeline">Termen estimat: 7-14 zile</p>
-            <p id="package">Pachet recomandat: Site Premium</p>
-
-            <a href="/contact/" class="btn outline">Începe Acest Proiect</a>
-          </div>
+      <div class="tl-window ew-window">
+        <div class="tl-bar" aria-hidden="true">
+          <span class="ew-lights"><i></i><i></i><i></i></span>
+          <span class="ew-url">elevateweb.md<span class="ew-url-path" data-tl-path>/unelte/estimator</span></span>
         </div>
-      </div>
 
-      <div class="tool-panel" data-panel="roi" hidden>
-        <p class="label">Calculator ROI pentru Site</p>
-        <h2>Vezi cât ar putea aduce afacerii tale un site mai bun.</h2>
-        <p class="tool-intro">Estimează creșterea potențială de venit prin îmbunătățirea ratei de conversie, a încrederii și a experienței de utilizare a site-ului tău.</p>
+        <!-- 1. ESTIMATOR -->
+        <article class="tl-panel" id="estimator" role="tabpanel" aria-labelledby="tl-tab-0" tabindex="0" data-tl-panel="0" data-path="/unelte/estimator">
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">01</span>
+            <h3>Estimează-ți proiectul de site.</h3>
+            <p>Alege tipul de proiect și ce îți trebuie. Folosim aceleași prețuri ca pe <a href="/pricing/">pagina Prețuri</a>.</p>
+          </header>
 
-        <div class="roi-box">
-          <div class="roi-form">
-            <label>Vizitatori Lunari pe Site</label>
-            <input type="number" id="visitors" placeholder="Exemplu: 1000">
-
-            <label>Valoare Medie Client (&euro;)</label>
-            <input type="number" id="clientValue" placeholder="Exemplu: 50">
-
-            <label>Rata Actuală de Conversie (%)</label>
-            <input type="number" id="currentRate" placeholder="Exemplu: 2">
-
-            <label>Rata Îmbunătățită de Conversie (%)</label>
-            <input type="number" id="improvedRate" placeholder="Exemplu: 4">
-
-            <button class="btn gold" onclick="calculateROI()">Calculează ROI</button>
-          </div>
-
-          <div class="roi-result">
-            <p class="label">Creștere Potențială</p>
-            <h2 id="roiRevenue">&euro;0/an</h2>
-
-            <p id="monthlyRevenue">Venit lunar suplimentar: &euro;0</p>
-            <p id="extraClients">Clienți suplimentari pe lună: 0</p>
-
-            <div class="roi-highlight">
-              <strong id="roiMessage">Introdu cifrele tale ca să-ți estimezi creșterea.</strong>
-            </div>
-
-            <a href="/contact/" class="btn outline">Îmbunătățește-mi Site-ul</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="tool-panel" data-panel="planner" hidden>
-        <p class="label">Planner AI de Site</p>
-        <h2>Generează un plan inteligent de site pentru afacerea ta.</h2>
-        <p class="tool-intro">Răspunde la câteva întrebări și primești o structură personalizată de site, funcționalități recomandate și o direcție de proiect.</p>
-
-        <div class="planner-box">
-          <div class="planner-form">
-            <label>Numele Afacerii</label>
-            <input type="text" id="plannerName" placeholder="Exemplu: Bella Beauty Studio">
-
-            <label>Tip de Afacere</label>
-            <select id="plannerType">
-              <option value="restaurant">Restaurant / Cafenea</option>
-              <option value="beauty">Salon de Înfrumusețare</option>
-              <option value="medical">Clinică Medicală</option>
-              <option value="store">Magazin Online</option>
-              <option value="realestate">Agenție Imobiliară</option>
-              <option value="construction">Companie de Construcții</option>
-              <option value="personal">Brand Personal</option>
-              <option value="other">Altă Afacere</option>
-            </select>
-
-            <label>Obiectiv Principal</label>
-            <select id="plannerGoal">
-              <option value="clients">Mai mulți clienți</option>
-              <option value="trust">Construirea încrederii</option>
-              <option value="sell">Vânzare de produse online</option>
-              <option value="booking">Mai multe rezervări</option>
-              <option value="premium">O imagine mai premium</option>
-            </select>
-
-            <label>Buget</label>
-            <select id="plannerBudget">
-              <option value="small">&euro;150 - &euro;300</option>
-              <option value="medium">&euro;300 - &euro;700</option>
-              <option value="premium">&euro;800 - &euro;2000+</option>
-            </select>
-
-            <button class="btn gold" onclick="generateWebsitePlan()">Generează Planul</button>
-          </div>
-
-          <div class="planner-result">
-            <p class="label">Planul Tău Inteligent</p>
-            <h2 id="plannerTitle">Strategia ta de site va apărea aici.</h2>
-
-            <div id="plannerContent">
-              <p>Completează formularul și generează un plan personalizat de site pentru afacerea ta.</p>
-            </div>
-
-            <a href="/contact/" class="btn outline">Începe Acest Proiect</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="tool-panel" data-panel="audit" hidden>
-        <p class="label">Instrument de Previzualizare</p>
-        <h2>Vezi un exemplu de ce arată un audit real.</h2>
-        <p class="tool-intro">Acesta este un preview ilustrativ, nu o scanare live a site-ului tău &mdash; introdu orice URL ca să vezi tipul de scor și feedback pe care le oferă un audit real.</p>
-
-        <div class="audit-box">
-          <div class="audit-form">
-            <label>URL-ul Site-ului Tău</label>
-            <input type="text" id="websiteUrl" placeholder="https://site-ul-tau.com">
-
-            <button class="btn gold" onclick="runAudit()">Generează Exemplu de Scor</button>
-
-            <p class="audit-note">
-              Aceste scoruri sunt ilustrative și nu reflectă site-ul tău real. Pentru un audit profesionist real, contactează Elevate Web.
-            </p>
-          </div>
-
-          <div class="audit-results" id="auditResults">
-            <p class="label">Preview Exemplu de Scor</p>
-            <h2 id="totalScore">--/100</h2>
-
-            <div class="score-item">
-              <span>Design</span>
-              <div><strong id="designScore">--</strong>/100</div>
-            </div>
-
-            <div class="score-item">
-              <span>SEO</span>
-              <div><strong id="seoScore">--</strong>/100</div>
-            </div>
-
-            <div class="score-item">
-              <span>Mobil</span>
-              <div><strong id="mobileScore">--</strong>/100</div>
-            </div>
-
-            <div class="score-item">
-              <span>Viteză</span>
-              <div><strong id="speedScore">--</strong>/100</div>
-            </div>
-
-            <p id="auditMessage">
-              Introdu un URL ca să generezi un exemplu ilustrativ de scor.
-            </p>
-
-            <a href="/contact/" class="btn outline">Cere un Audit Real</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="tool-panel" data-panel="before-after" hidden>
-        <p class="label">Înainte / După</p>
-        <h2>Vezi cum poate schimba un site imaginea brandului tău.</h2>
-        <p class="tool-intro">Trage sliderul și compară un concept de site învechit cu un redesign premium Elevate Web.</p>
-
-        <div class="comparison-wrapper">
-          <div class="comparison-card">
-            <div class="comparison-layer after-layer">
-              <div class="mockup premium-mockup">
-                <span class="mock-label">DUPĂ</span>
-                <h2>Site Premium Modern</h2>
-                <p>Design elegant, structură clară, branding puternic și experiență de utilizare optimizată.</p>
-                <div class="mock-grid">
-                  <div></div>
-                  <div></div>
-                  <div></div>
+          <div class="tl-split">
+            <form class="tl-form" data-tl-est-form>
+              <fieldset class="pr-q">
+                <legend><span>1</span> Ce tip de proiect ai?</legend>
+                <div class="pr-opts pr-opts-3">
+                  <label><input type="radio" name="tip" value="prezentare" checked> <span><b>Site de prezentare</b><small>Afacere, servicii, portofoliu</small></span></label>
+                  <label><input type="radio" name="tip" value="magazin"> <span><b>Magazin online</b><small>Produse, coș, comenzi</small></span></label>
+                  <label><input type="radio" name="tip" value="redesign"> <span><b>Redesign</b><small>Am deja un site</small></span></label>
                 </div>
-                <button>Începe Proiectul</button>
+              </fieldset>
+
+              <fieldset class="pr-q" data-tl-only="prezentare">
+                <legend><span>2</span> Câte pagini îți trebuie?</legend>
+                <div class="pr-range">
+                  <input type="range" id="tl-pages" name="pagini" aria-label="Număr de pagini" min="1" max="12" step="1" value="5" aria-describedby="tl-pages-out" data-tl-pages>
+                  <output id="tl-pages-out" for="tl-pages" data-tl-pages-out>5 pagini</output>
+                </div>
+              </fieldset>
+
+              <fieldset class="pr-q" data-tl-only="prezentare">
+                <legend><span>3</span> Ce stil de design vrei?</legend>
+                <div class="pr-opts">
+                  <label><input type="radio" name="stil" value="simplu"> <span><b>Elegant și simplu</b><small>Curat, clar, rapid</small></span></label>
+                  <label><input type="radio" name="stil" value="premium" checked> <span><b>Premium, cu animații</b><small>Design custom de lux</small></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="pr-q">
+                <legend><span data-tl-extra-num>4</span> Servicii extra</legend>
+                <div class="pr-opts pr-opts-checks">
+                  <label><input type="checkbox" name="extra" value="seo"> <span><b>Optimizare SEO</b><small>de la €100</small></span></label>
+                  <label><input type="checkbox" name="extra" value="logo"> <span><b>Design de logo</b><small>de la €50</small></span></label>
+                  <label><input type="checkbox" name="extra" value="mentenanta"> <span><b>Mentenanță</b><small>de la €80 / lună</small></span></label>
+                </div>
+              </fieldset>
+            </form>
+
+            <aside class="tl-out" aria-label="Estimarea ta">
+              <p class="tl-out-label">Estimarea ta</p>
+              <h4 class="tl-out-title" data-tl-est-plan>Site Premium</h4>
+              <p class="pr-total" data-tl-est-total>€300 – €700</p>
+              <p class="pr-monthly" data-tl-est-monthly hidden></p>
+              <ul class="tl-facts">
+                <li><span>Termen orientativ</span><strong data-tl-est-days>7–14 zile</strong></li>
+              </ul>
+              <ul class="pr-breakdown" data-tl-est-lines></ul>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Începe acest proiect</a>
+                <a href="/pricing/#pachete" class="btn outline">Vezi pachetele</a>
+              </div>
+              <p class="tl-out-note">Estimare orientativă. Prețul final îl stabilim după o scurtă discuție.</p>
+            </aside>
+          </div>
+        </article>
+
+        <!-- 2. ROI -->
+        <article class="tl-panel" id="roi" role="tabpanel" aria-labelledby="tl-tab-1" tabindex="0" data-tl-panel="1" data-path="/unelte/roi" hidden>
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">02</span>
+            <h3>Vezi cât ar putea aduce un site mai bun.</h3>
+            <p>Mișcă valorile: calculăm câți clienți în plus ar aduce aceeași vizitatori, dacă site-ul convertește mai bine.</p>
+          </header>
+
+          <div class="tl-split">
+            <form class="tl-form tl-sliders" data-tl-roi-form>
+              <div class="tl-field">
+                <label for="tl-visitors">Vizitatori pe lună</label>
+                <div class="tl-field-row">
+                  <input type="range" min="100" max="20000" step="100" value="1000" data-tl-roi="visitors" aria-label="Vizitatori pe lună, glisor">
+                  <input type="number" id="tl-visitors" min="0" max="1000000" step="1" value="1000" inputmode="numeric" data-tl-roi-num="visitors">
+                </div>
+              </div>
+              <div class="tl-field">
+                <label for="tl-value">Valoarea medie a unui client (€)</label>
+                <div class="tl-field-row">
+                  <input type="range" min="5" max="1000" step="5" value="50" data-tl-roi="value" aria-label="Valoarea medie a unui client, glisor">
+                  <input type="number" id="tl-value" min="0" max="100000" step="1" value="50" inputmode="numeric" data-tl-roi-num="value">
+                </div>
+              </div>
+              <div class="tl-field">
+                <label for="tl-rate-now">Rata de conversie acum (%)</label>
+                <div class="tl-field-row">
+                  <input type="range" min="0.1" max="10" step="0.1" value="2" data-tl-roi="now" aria-label="Rata de conversie acum, glisor">
+                  <input type="number" id="tl-rate-now" min="0" max="100" step="0.1" value="2" inputmode="decimal" data-tl-roi-num="now">
+                </div>
+              </div>
+              <div class="tl-field">
+                <label for="tl-rate-new">Rata de conversie cu site nou (%)</label>
+                <div class="tl-field-row">
+                  <input type="range" min="0.1" max="15" step="0.1" value="4" data-tl-roi="new" aria-label="Rata de conversie cu site nou, glisor">
+                  <input type="number" id="tl-rate-new" min="0" max="100" step="0.1" value="4" inputmode="decimal" data-tl-roi-num="new">
+                </div>
+              </div>
+            </form>
+
+            <aside class="tl-out" aria-label="Rezultatul calculului ROI">
+              <p class="tl-out-label">Venit suplimentar estimat</p>
+              <p class="pr-total" data-tl-roi-year>€12000 / an</p>
+              <ul class="tl-facts">
+                <li><span>Pe lună</span><strong data-tl-roi-month>€1000</strong></li>
+                <li><span>Clienți în plus pe lună</span><strong data-tl-roi-extra>20</strong></li>
+              </ul>
+              <div class="tl-bars" aria-hidden="true">
+                <div class="tl-bar-row"><span>Acum</span><i class="tl-bar-track"><b data-tl-roi-bar-now style="--w:0.5"></b></i><em data-tl-roi-now>20</em></div>
+                <div class="tl-bar-row is-new"><span>Site nou</span><i class="tl-bar-track"><b data-tl-roi-bar-new style="--w:1"></b></i><em data-tl-roi-new>40</em></div>
+              </div>
+              <p class="tl-out-msg" data-tl-roi-msg>Un site mai bun poate transforma același trafic în mai mulți clienți, fără să crești bugetul de publicitate.</p>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Îmbunătățește-mi site-ul</a>
+              </div>
+              <p class="tl-out-note">Calcul ilustrativ, făcut doar cu cifrele introduse de tine. Rezultatele reale depind de ofertă, piață și trafic.</p>
+            </aside>
+          </div>
+        </article>
+
+        <!-- 3. PLANNER -->
+        <article class="tl-panel" id="planner" role="tabpanel" aria-labelledby="tl-tab-2" tabindex="0" data-tl-panel="2" data-path="/unelte/planner" hidden>
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">03</span>
+            <h3>Primește structura site-ului tău.</h3>
+            <p>Spune-ne ce fel de afacere ai și ce vrei să obții. Îți propunem paginile, funcționalitățile și pachetul potrivit.</p>
+          </header>
+
+          <div class="tl-split">
+            <form class="tl-form" data-tl-plan-form>
+              <div class="tl-field">
+                <label for="tl-plan-name">Numele afacerii</label>
+                <input type="text" id="tl-plan-name" name="nume" maxlength="60" placeholder="Exemplu: Bella Beauty Studio" autocomplete="organization">
+              </div>
+              <div class="tl-field">
+                <label for="tl-plan-type">Tipul afacerii</label>
+                <select id="tl-plan-type" name="tip">
+                  <option value="restaurant">Restaurant / Cafenea</option>
+                  <option value="beauty">Salon de înfrumusețare</option>
+                  <option value="medical">Clinică medicală</option>
+                  <option value="store">Magazin online</option>
+                  <option value="realestate">Agenție imobiliară</option>
+                  <option value="construction">Companie de construcții</option>
+                  <option value="personal">Brand personal</option>
+                  <option value="other" selected>Altă afacere</option>
+                </select>
+              </div>
+              <div class="tl-field">
+                <label for="tl-plan-goal">Obiectivul principal</label>
+                <select id="tl-plan-goal" name="obiectiv">
+                  <option value="clients">Mai mulți clienți</option>
+                  <option value="trust">Construirea încrederii</option>
+                  <option value="sell">Vânzare de produse online</option>
+                  <option value="booking">Mai multe rezervări</option>
+                  <option value="premium">O imagine mai premium</option>
+                </select>
+              </div>
+              <div class="tl-field">
+                <label for="tl-plan-budget">Buget</label>
+                <select id="tl-plan-budget" name="buget">
+                  <option value="small">€100 – €250 (Site Start)</option>
+                  <option value="medium" selected>€300 – €700 (Site Premium)</option>
+                  <option value="premium">€800 – €2000+ (Business)</option>
+                </select>
+              </div>
+            </form>
+
+            <aside class="tl-out" aria-label="Planul tău de site">
+              <p class="tl-out-label">Planul tău</p>
+              <h4 class="tl-out-title" data-tl-plan-title>Planul de site pentru afacerea ta</h4>
+              <ul class="tl-facts">
+                <li><span>Pachet recomandat</span><strong data-tl-plan-package>Site Premium</strong></li>
+                <li><span>Termen orientativ</span><strong data-tl-plan-days>7–14 zile</strong></li>
+              </ul>
+              <p class="tl-sub">Pagini sugerate</p>
+              <div class="tl-tree" data-tl-plan-tree></div>
+              <p class="tl-sub">Funcționalități recomandate</p>
+              <ul class="tl-chips" data-tl-plan-features></ul>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Începe acest proiect</a>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- 4. PREVIEW SCOR -->
+        <article class="tl-panel" id="audit" role="tabpanel" aria-labelledby="tl-tab-3" tabindex="0" data-tl-panel="3" data-path="/unelte/scor" hidden>
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">04</span>
+            <h3>Vezi cum arată un audit de site.</h3>
+            <p>Acesta este un preview ilustrativ, nu o scanare a site-ului tău: introdu orice adresă ca să vezi tipul de scor și criteriile unui audit real.</p>
+          </header>
+
+          <div class="tl-split">
+            <form class="tl-form" data-tl-audit-form novalidate>
+              <div class="tl-field">
+                <label for="tl-url">Adresa site-ului</label>
+                <input type="text" id="tl-url" name="url" placeholder="https://site-ul-tau.md" inputmode="url" autocomplete="url" aria-describedby="tl-url-err">
+                <p class="tl-error" id="tl-url-err" data-tl-url-err hidden>Scrie adresa site-ului ca să generăm exemplul.</p>
+              </div>
+              <button type="submit" class="btn gold tl-submit">Generează exemplul de scor</button>
+              <p class="tl-out-note">Scorurile sunt ilustrative și nu reflectă site-ul tău real. Pentru un audit profesionist, contactează Elevate Web.</p>
+            </form>
+
+            <aside class="tl-out" aria-label="Exemplu de scor">
+              <p class="tl-out-label">Exemplu de scor</p>
+              <div class="tl-score">
+                <svg class="tl-ring-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="tl-ring-bg" cx="60" cy="60" r="52"/>
+                  <circle class="tl-ring-fg" cx="60" cy="60" r="52" pathLength="100" data-tl-audit-ring style="--v:0"/>
+                </svg>
+                <p class="tl-score-num"><strong data-tl-audit-total>--</strong><span>/100</span></p>
+              </div>
+              <ul class="tl-meters">
+                <li><span>Design</span><i class="tl-bar-track"><b data-tl-audit-bar="design" style="--w:0"></b></i><strong data-tl-audit="design">--</strong></li>
+                <li><span>SEO</span><i class="tl-bar-track"><b data-tl-audit-bar="seo" style="--w:0"></b></i><strong data-tl-audit="seo">--</strong></li>
+                <li><span>Mobil</span><i class="tl-bar-track"><b data-tl-audit-bar="mobile" style="--w:0"></b></i><strong data-tl-audit="mobile">--</strong></li>
+                <li><span>Viteză</span><i class="tl-bar-track"><b data-tl-audit-bar="speed" style="--w:0"></b></i><strong data-tl-audit="speed">--</strong></li>
+              </ul>
+              <p class="tl-out-msg" data-tl-audit-msg>Introdu o adresă ca să generezi un exemplu ilustrativ de scor.</p>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Cere un audit real</a>
+              </div>
+            </aside>
+          </div>
+        </article>
+
+        <!-- 5. ÎNAINTE / DUPĂ -->
+        <article class="tl-panel" id="before-after" role="tabpanel" aria-labelledby="tl-tab-4" tabindex="0" data-tl-panel="4" data-path="/unelte/inainte-dupa" hidden>
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">05</span>
+            <h3>Vezi cum poate schimba un site imaginea brandului tău.</h3>
+            <p>Trage de mâner și compară un concept de site învechit cu un redesign premium.</p>
+          </header>
+
+          <div class="tl-split tl-split-compare">
+            <div class="tl-compare" data-tl-compare style="--pos:50%">
+              <div class="tl-mock tl-mock-after" aria-hidden="true">
+                <div class="tl-mock-nav"><b>BRANDUL TĂU</b><i></i><i></i><i></i><em>Rezervă</em></div>
+                <div class="tl-mock-hero">
+                  <span class="tl-mock-tag">După</span>
+                  <h4>Gust autentic, <span>servit elegant.</span></h4>
+                  <p>Design elegant, structură clară, branding puternic și o experiență ușoară pe orice ecran.</p>
+                  <em class="tl-mock-cta">Rezervă o masă</em>
+                </div>
+                <div class="tl-mock-visual"><i></i></div>
+                <div class="tl-mock-cards"><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="tl-mock tl-mock-before" aria-hidden="true">
+                <div class="tl-mock-nav-old">Acasa | Despre noi | Meniu | Galerie | Noutati | Contact</div>
+                <div class="tl-mock-hero-old">
+                  <span class="tl-mock-tag tl-mock-tag-old">Înainte</span>
+                  <h4>BINE ATI VENIT PE SITE-UL NOSTRU!!!</h4>
+                  <p>Layout slab, ierarhie vizuală confuză, mesaj neclar și încredere scăzută.</p>
+                  <u>click aici pentru mai multe informatii</u>
+                </div>
+                <div class="tl-mock-old-img">imagine.jpg</div>
+                <div class="tl-mock-old-lines"><i></i><i></i><i></i><i></i></div>
+              </div>
+
+              <div class="tl-handle" aria-hidden="true"><span></span></div>
+              <input type="range" class="tl-compare-input" min="0" max="100" value="50" step="1" aria-label="Compară site-ul înainte și după: trage spre stânga pentru „după”, spre dreapta pentru „înainte”" data-tl-compare-input>
+            </div>
+
+            <div class="tl-compare-text">
+              <p class="tl-out-label">Transformare</p>
+              <h4 class="tl-out-title">De la invizibil online la imposibil de ignorat.</h4>
+              <p>Un redesign nu înseamnă doar un site mai frumos. Îmbunătățește încrederea, claritatea, experiența de utilizare și felul în care clienții percep brandul tău.</p>
+              <ul class="pr-list">
+                <li>O primă impresie mai bună</li>
+                <li>Identitate de brand mai puternică</li>
+                <li>Experiență mobilă îmbunătățită</li>
+                <li>Strategie de conversie clară</li>
+              </ul>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Transformă-mi site-ul</a>
               </div>
             </div>
+          </div>
+        </article>
 
-            <div class="comparison-layer before-layer" id="beforeLayer">
-              <div class="mockup old-mockup">
-                <span class="mock-label">ÎNAINTE</span>
-                <h2>Site Învechit</h2>
-                <p>Layout slab, ierarhie vizuală confuză, mesaj neclar și încredere scăzută.</p>
-                <div class="old-lines">
-                  <span></span>
-                  <span></span>
-                  <span></span>
-                </div>
-                <button>Contact</button>
+        <!-- 6. FOAIE DE PARCURS -->
+        <article class="tl-panel" id="roadmap" role="tabpanel" aria-labelledby="tl-tab-5" tabindex="0" data-tl-panel="5" data-path="/unelte/foaie-de-parcurs" hidden>
+          <header class="tl-panel-head">
+            <span class="tl-panel-num" aria-hidden="true">06</span>
+            <h3>Descoperă următorii pași pentru prezența ta online.</h3>
+            <p>Patru întrebări și primești o foaie de parcurs pe etape, de la fundație la conversii.</p>
+          </header>
+
+          <div class="tl-split">
+            <form class="tl-form" data-tl-road-form>
+              <div class="tl-field">
+                <label for="tl-road-name">Numele afacerii</label>
+                <input type="text" id="tl-road-name" name="nume" maxlength="60" placeholder="Exemplu: Bella Beauty Studio" autocomplete="organization">
               </div>
-            </div>
+              <div class="tl-field">
+                <label for="tl-road-industry">Industrie</label>
+                <select id="tl-road-industry" name="industrie">
+                  <option value="restaurant">Restaurant / Cafenea</option>
+                  <option value="beauty">Salon de înfrumusețare</option>
+                  <option value="medical">Clinică medicală</option>
+                  <option value="store">Magazin online</option>
+                  <option value="realestate">Imobiliare</option>
+                  <option value="construction">Construcții</option>
+                  <option value="other" selected>Altă industrie</option>
+                </select>
+              </div>
+              <div class="tl-field">
+                <label for="tl-road-site">Ai deja un site?</label>
+                <select id="tl-road-site" name="site">
+                  <option value="no">Nu</option>
+                  <option value="old">Da, dar arată învechit</option>
+                  <option value="yes">Da</option>
+                </select>
+              </div>
+              <div class="tl-field">
+                <label for="tl-road-goal">Obiectivul principal</label>
+                <select id="tl-road-goal" name="obiectiv">
+                  <option value="clients">Mai mulți clienți</option>
+                  <option value="trust">Mai multă încredere</option>
+                  <option value="sales">Creșterea vânzărilor</option>
+                  <option value="premium">O imagine mai premium</option>
+                </select>
+              </div>
+            </form>
 
-            <input type="range" min="0" max="100" value="50" id="compareSlider" class="compare-slider">
-
-            <div class="slider-line" id="sliderLine">
-              <span></span>
-            </div>
+            <aside class="tl-out" aria-label="Foaia ta de parcurs">
+              <p class="tl-out-label">Foaia ta de parcurs</p>
+              <h4 class="tl-out-title" data-tl-road-title>Foaia de parcurs pentru afacerea ta</h4>
+              <ul class="tl-facts">
+                <li><span>Punct de pornire</span><strong data-tl-road-start>Fără site</strong></li>
+                <li><span>Pachet recomandat</span><strong data-tl-road-package>Site Premium</strong></li>
+              </ul>
+              <p class="tl-out-msg" data-tl-road-benefit></p>
+              <ol class="tl-phases" data-tl-road-phases></ol>
+              <div class="tl-out-actions">
+                <a href="/contact/" class="btn gold">Începe proiectul de creștere</a>
+              </div>
+            </aside>
           </div>
+        </article>
 
-          <div class="comparison-text">
-            <p class="label">Transformare</p>
-            <h2>De la invizibil online la imposibil de ignorat.</h2>
-            <p>
-              Un redesign nu înseamnă doar să faci un site frumos. Îmbunătățește încrederea,
-              claritatea, experiența de utilizare și felul în care clienții percep brandul tău.
-            </p>
-
-            <div class="benefit-list">
-              <div>&#10003; O primă impresie mai bună</div>
-              <div>&#10003; Identitate de brand mai puternică</div>
-              <div>&#10003; Experiență mobilă îmbunătățită</div>
-              <div>&#10003; Strategie de conversie clară</div>
-            </div>
-
-            <a href="/contact/" class="btn gold">Transformă-mi Site-ul</a>
-          </div>
-        </div>
+        <p class="pr-sr" aria-live="polite" data-tl-live></p>
       </div>
-
-      <div class="tool-panel" data-panel="roadmap" hidden>
-        <p class="label">Foaie de Parcurs pentru Creștere</p>
-        <h2>Descoperă următoarele oportunități de creștere digitală.</h2>
-        <p class="tool-intro">Răspunde la câteva întrebări și primești o foaie de parcurs personalizată pentru îmbunătățirea prezenței tale online.</p>
-
-        <div class="roadmap-box">
-          <div class="roadmap-form">
-            <label>Numele Afacerii</label>
-            <input type="text" id="roadmapName" placeholder="Exemplu: Bella Beauty Studio">
-
-            <label>Industrie</label>
-            <select id="roadmapIndustry">
-              <option value="restaurant">Restaurant / Cafenea</option>
-              <option value="beauty">Salon de Înfrumusețare</option>
-              <option value="medical">Clinică Medicală</option>
-              <option value="store">Magazin Online</option>
-              <option value="realestate">Imobiliare</option>
-              <option value="construction">Construcții</option>
-              <option value="other">Altă Industrie</option>
-            </select>
-
-            <label>Ai deja un site?</label>
-            <select id="roadmapWebsite">
-              <option value="yes">Da</option>
-              <option value="no">Nu</option>
-              <option value="old">Da, dar arată învechit</option>
-            </select>
-
-            <label>Obiectiv Principal</label>
-            <select id="roadmapGoal">
-              <option value="clients">Mai mulți clienți</option>
-              <option value="trust">Mai multă încredere</option>
-              <option value="sales">Creșterea vânzărilor</option>
-              <option value="premium">O imagine mai premium</option>
-            </select>
-
-            <button class="btn gold" onclick="generateRoadmap()">Generează Foaia de Parcurs</button>
-          </div>
-
-          <div class="roadmap-result">
-            <p class="label">Foaia Ta de Parcurs</p>
-            <h2 id="roadmapTitle">Foaia ta de parcurs pentru creștere va apărea aici.</h2>
-
-            <div id="roadmapContent">
-              <p>Completează formularul ca să generezi foaia ta de parcurs personalizată.</p>
-            </div>
-
-            <a href="/contact/" class="btn outline">Începe Proiectul de Creștere</a>
-          </div>
-        </div>
-      </div>
-
     </section>
 
+    <!-- CTA -->
+    <section class="ew-cta-wrap">
+      <div class="ew-cta ew-window">
+        <div class="ew-cta-fx" aria-hidden="true">
+          <span class="ew-cta-orb"></span>
+          <span class="ew-cta-ring"></span>
+          <span class="ew-cta-grid"></span>
+          <span class="ew-cta-stars"></span>
+        </div>
+
+        <div class="ew-cta-main">
+          <p class="label">Pasul următor</p>
+          <h2>Ai rezultatul? Hai să-l <span class="ew-cta-key">transformăm</span> în site.</h2>
+          <p>Trimite-ne ce ai aflat aici și pregătim o ofertă personalizată pentru afacerea ta.</p>
+          <div class="agency-actions">
+            <a href="/contact/" class="btn gold ew-magnetic">Începe proiectul tău</a>
+            <a href="/pricing/#pachete" class="btn outline ew-magnetic">Vezi pachetele</a>
+          </div>
+          <ol class="ew-cta-steps">
+            <li><b>01</b> Ne scrii sau ne suni</li>
+            <li><b>02</b> Discutăm proiectul</li>
+            <li><b>03</b> Primești oferta personalizată</li>
+          </ol>
+        </div>
+
+        <aside class="ew-cta-card" aria-label="Contact rapid">
+          <p class="ew-cta-card-title">Contact rapid</p>
+          <a class="ew-cta-link" href="tel:+37378443428">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><small>Telefon</small><strong>+373 78 443 428</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="mailto:elevateweb26.1@gmail.com">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small><strong>elevateweb26.1@gmail.com</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="/contact/">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <span><small>Formular</small><strong>Scrie-ne despre proiect</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="ew-cta-loc">Moldova / Internațional</p>
+        </aside>
+      </div>
+      <div class="ew-floor" aria-hidden="true"></div>
+    </section>
   </main>
 
   <footer>
@@ -423,14 +579,7 @@
   </footer>
 
   <script src="/script.js"></script>
+  <script type="module" src="/hero-3d.js?v=2"></script>
+  <script type="module" src="/solutions/solutions.js?v=1"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

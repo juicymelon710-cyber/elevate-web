@@ -21,160 +21,427 @@
   <meta name="twitter:title" content="Prețuri Creare Site Moldova | Elevate Web">
   <meta name="twitter:description" content="Descopera preturile Elevate Web pentru site-uri premium, landing page-uri, magazine online, setup SEO, branding si imbunatatiri ale site-ului existent.">
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
-  <link rel="stylesheet" href="/style.css?v=29" />
+  <link rel="stylesheet" href="/style.css?v=38" />
+  <link rel="stylesheet" href="/hero-3d.css?v=3" />
+  <link rel="stylesheet" href="/pricing/pricing.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="home-agency ew-pricing">
 
   <header class="navbar">
     <div class="brand-block">
-    <a href="/" class="logo">
-      <span>EW</span>
-      <div>
-        <strong>Elevate Web</strong>
-        <small>Studio Digital Premium</small>
-      </div>
-    </a>
+      <a href="/" class="logo">
+        <span>EW</span>
+        <div>
+          <strong>Elevate Web</strong>
+          <small>Studio Digital Premium</small>
+        </div>
+      </a>
       <div class="brand-language" aria-label="Limba site-ului">
-        <a href="/" class="active">RO</a>
-      </div>
+        <a href="/" class="active">RO</a>      </div>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Deschide meniul">&#9776;</button>
 
     <nav id="mainMenu">
-  <a href="/">Acasă</a>
-  <a href="/services/">Servicii</a>
-<a href="/pricing/">Prețuri</a>
-  <a href="/solutions/">Unelte</a>
-  <a href="/about/">Despre noi</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Acasă</a>
+      <a href="/services/">Servicii</a>
+      <a href="/pricing/" aria-current="page">Prețuri</a>
+      <a href="/solutions/">Unelte</a>      <a href="/about/">Despre noi</a>
+    </nav>
+
+    <a href="tel:+37378443428" class="nav-phone">+373 78 443 428</a>
 
     <div class="nav-actions">
-      <a href="/contact/" class="nav-btn">Începe Proiectul</a>
+      <a href="/contact/" class="nav-btn">Consultație</a>
     </div>
   </header>
 
   <div class="nav-spacer" aria-hidden="true"></div>
 
   <main>
+    <!-- HERO -->
+    <section class="agency-hero ew-hero pr-hero">
+      <div class="ew-hero-bg" aria-hidden="true"></div>
 
-    <section class="page-hero reveal">
-      <p class="label">Prețuri</p>
-      <h1>Pachete premium pentru branduri la fiecare etapă.</h1>
-      <p>
-        Alege nivelul de prezență digitală de care are nevoie brandul tău. Prețurile sunt orientative
-        și pot varia în funcție de complexitate, funcționalități și termenul de livrare.
-      </p>
+      <div class="agency-hero-copy">
+        <p class="label">Prețuri</p>
+        <h1 class="ew-title">
+          <span class="ew-w" style="--i:0">Prețuri</span>
+          <span class="ew-w" style="--i:1">clare</span>
+          <span class="ew-w ew-soft" style="--i:2">pentru</span>
+          <span class="ew-w ew-soft" style="--i:3">un</span>
+          <span class="ew-w ew-soft" style="--i:4">site</span>
+          <span class="ew-w ew-key" style="--i:5">premium.</span>
+        </h1>
+        <p>
+          Trei pachete, servicii extra și un calculator care îți arată în câteva secunde cât ar costa
+          proiectul tău. Prețurile sunt orientative: cel final depinde de complexitate, funcționalități
+          și termenul de livrare.
+        </p>
+        <div class="agency-actions">
+          <a href="#calculator" class="btn gold ew-magnetic">Calculează prețul</a>
+          <a href="#pachete" class="btn outline ew-magnetic">Vezi pachetele</a>
+        </div>
+        <div class="agency-tags pr-chips" aria-label="Pachete">
+          <a href="#pachet-start">Start <b>de la €100</b></a>
+          <a href="#pachet-premium">Premium <b>de la €300</b></a>
+          <a href="#pachet-business">Business <b>de la €800</b></a>
+        </div>
+      </div>
+
+      <div class="pr-stage" data-pr-stage>
+        <div class="pr-deck" data-pr-deck aria-hidden="true">
+          <div class="pr-fan ew-window is-left" data-pr-fan="0">
+            <span class="pr-fan-name">Site Start</span>
+            <span class="pr-fan-price">€100 – €250</span>
+            <span class="pr-fan-bars"><i></i><i></i><i></i></span>
+            <span class="pr-fan-list"><i>1–3 pagini</i><i>Design responsive</i><i>Formular de contact</i></span>
+          </div>
+          <div class="pr-fan ew-window is-right" data-pr-fan="2">
+            <span class="pr-fan-name">Business &amp; E&#8209;Commerce</span>
+            <span class="pr-fan-price">€800 – €2000+</span>
+            <span class="pr-fan-bars"><i></i><i></i><i></i></span>
+            <span class="pr-fan-list"><i>Pagini de produs</i><i>Coș &amp; comandă</i><i>Suport la lansare</i></span>
+          </div>
+          <div class="pr-fan ew-window is-front" data-pr-fan="1">
+            <span class="pr-fan-badge">Recomandat</span>
+            <span class="pr-fan-name">Site Premium</span>
+            <span class="pr-fan-price">€300 – €700</span>
+            <span class="pr-fan-bars"><i></i><i></i><i></i></span>
+            <span class="pr-fan-list"><i>4–7 pagini</i><i>Design custom de lux</i><i>Animații fluide</i></span>
+          </div>
+        </div>
+        <div class="ew-floor" aria-hidden="true"></div>
+        <button class="ew-pause pr-pause" type="button" data-pr-pause>
+          <span class="ew-pause-ico" aria-hidden="true"></span>
+          <span data-pr-pause-label>Oprește animația</span>
+        </button>
+      </div>
     </section>
 
-    <section class="section">
-      <div class="pricing-table">
+    <!-- PACHETE -->
+    <section class="section pr-packages" id="pachete" aria-labelledby="pr-packages-title">
+      <div class="pr-head">
+        <p class="label">Pachete</p>
+        <h2 id="pr-packages-title">Alege nivelul de care are nevoie brandul tău.</h2>
+      </div>
 
-        <div class="pricing-card reveal">
+      <div class="pr-plans">
+        <article class="pr-plan" id="pachet-start" data-ew-tilt-card>
           <h3>Site Start</h3>
-          <h4>&euro;100 &ndash; &euro;250</h4>
-          <p>Ideal pentru o prezență online simplă și elegantă.</p>
-
-          <ul>
-            <li>1&ndash;3 pagini</li>
+          <p class="pr-plan-for">Ideal pentru o prezență online simplă și elegantă.</p>
+          <p class="pr-plan-price">
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="100">100</span>
+            <span class="pr-dash">–</span>
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="250">250</span>
+          </p>
+          <ul class="pr-list">
+            <li>1–3 pagini</li>
             <li>Design responsive</li>
             <li>Formular de contact</li>
             <li>Linkuri social media</li>
             <li>Structură de bază</li>
           </ul>
+          <div class="pr-plan-actions">
+            <a href="/contact/" class="btn outline">Alege Start</a>
+            <button type="button" class="pr-link" data-pr-preset="start">Estimează în calculator</button>
+          </div>
+        </article>
 
-          <a href="/contact/" class="btn outline">Alege Start</a>
-        </div>
-
-        <div class="pricing-card featured-pricing reveal">
-          <span class="badge">Recomandat</span>
+        <article class="pr-plan pr-plan-featured" id="pachet-premium" data-ew-tilt-card>
+          <span class="pr-badge">Recomandat</span>
           <h3>Site Premium</h3>
-          <h4>&euro;300 &ndash; &euro;700</h4>
-          <p>Perfect pentru afaceri moderne care vor o imagine de lux.</p>
-
-          <ul>
-            <li>4&ndash;7 pagini</li>
+          <p class="pr-plan-for">Perfect pentru afaceri moderne care vor o imagine de lux.</p>
+          <p class="pr-plan-price">
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="300">300</span>
+            <span class="pr-dash">–</span>
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="700">700</span>
+          </p>
+          <ul class="pr-list">
+            <li>4–7 pagini</li>
             <li>Design custom de lux</li>
             <li>Animații fluide</li>
             <li>FAQ și secțiuni de încredere</li>
             <li>Bază SEO</li>
             <li>Experiență premium de utilizare</li>
           </ul>
+          <div class="pr-plan-actions">
+            <a href="/contact/" class="btn gold">Alege Premium</a>
+            <button type="button" class="pr-link" data-pr-preset="premium">Estimează în calculator</button>
+          </div>
+        </article>
 
-          <a href="/contact/" class="btn gold">Alege Premium</a>
-        </div>
-
-        <div class="pricing-card reveal">
-          <h3>Business & E-Commerce</h3>
-          <h4>&euro;800 &ndash; &euro;2000+</h4>
-          <p>Pentru magazine online și site-uri business avansate.</p>
-
-          <ul>
+        <article class="pr-plan" id="pachet-business" data-ew-tilt-card>
+          <h3>Business &amp; E&#8209;Commerce</h3>
+          <p class="pr-plan-for">Pentru magazine online și site-uri business avansate.</p>
+          <p class="pr-plan-price">
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="800">800</span>
+            <span class="pr-dash">–</span>
+            <span class="pr-cur">€</span><span class="pr-num" data-pr-count="2000">2000</span><span class="pr-plus">+</span>
+          </p>
+          <ul class="pr-list">
             <li>Structură avansată</li>
             <li>Pagini de produs</li>
-            <li>Concept de coș & finalizare comandă</li>
+            <li>Concept de coș &amp; finalizare comandă</li>
             <li>Experiență de comandă</li>
             <li>Secțiuni personalizate</li>
             <li>Suport premium la lansare</li>
           </ul>
-
-          <a href="/contact/" class="btn outline">Alege Business</a>
-        </div>
-
+          <div class="pr-plan-actions">
+            <a href="/contact/" class="btn outline">Alege Business</a>
+            <button type="button" class="pr-link" data-pr-preset="business">Estimează în calculator</button>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="section reveal">
-      <p class="label">Servicii Extra</p>
-      <h2>Servicii adiționale care îți ridică site-ul.</h2>
+    <!-- CALCULATOR -->
+    <section class="section pr-calc-section" id="calculator" aria-labelledby="pr-calc-title">
+      <div class="pr-head">
+        <p class="label">Calculator</p>
+        <h2 id="pr-calc-title">Estimează-ți proiectul în 20 de secunde.</h2>
+      </div>
 
-      <div class="extras-grid">
-        <div>
-          <h3>Redesign de Site</h3>
-          <p>de la &euro;150</p>
+      <div class="pr-calc ew-window" data-pr-calc>
+        <div class="pr-calc-bar" aria-hidden="true">
+          <span class="ew-lights"><i></i><i></i><i></i></span>
+          <span class="ew-url">elevateweb.md<span class="ew-url-path" data-pr-path>/estimare/site-premium</span></span>
         </div>
 
-        <div>
+        <div class="pr-calc-body">
+          <form class="pr-calc-form" data-pr-form>
+            <fieldset class="pr-q">
+              <legend><span>1</span> Ce tip de proiect ai?</legend>
+              <div class="pr-opts pr-opts-3">
+                <label><input type="radio" name="tip" value="prezentare" checked> <span><b>Site de prezentare</b><small>Afacere, servicii, portofoliu</small></span></label>
+                <label><input type="radio" name="tip" value="magazin"> <span><b>Magazin online</b><small>Produse, coș, comenzi</small></span></label>
+                <label><input type="radio" name="tip" value="redesign"> <span><b>Redesign</b><small>Am deja un site</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="pr-q" data-pr-only="prezentare">
+              <legend><span>2</span> Câte pagini îți trebuie?</legend>
+              <div class="pr-range">
+                <input type="range" id="pr-pages" name="pagini" aria-label="Număr de pagini" min="1" max="12" step="1" value="5" aria-describedby="pr-pages-out" data-pr-pages>
+                <output id="pr-pages-out" for="pr-pages" data-pr-pages-out>5 pagini</output>
+              </div>
+              <div class="pr-range-scale" aria-hidden="true">
+                <span>Start · 1–3</span><span>Premium · 4–7</span><span>Business · 8+</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="pr-q" data-pr-only="prezentare">
+              <legend><span>3</span> Ce stil de design vrei?</legend>
+              <div class="pr-opts">
+                <label><input type="radio" name="stil" value="simplu"> <span><b>Elegant și simplu</b><small>Curat, clar, rapid</small></span></label>
+                <label><input type="radio" name="stil" value="premium" checked> <span><b>Premium, cu animații</b><small>Design custom de lux</small></span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="pr-q">
+              <legend><span data-pr-extra-num>4</span> Adaugă servicii extra</legend>
+              <div class="pr-opts pr-opts-checks">
+                <label><input type="checkbox" name="extra" value="seo" data-pr-extra="seo"> <span><b>Optimizare SEO</b><small>de la €100</small></span></label>
+                <label><input type="checkbox" name="extra" value="logo" data-pr-extra="logo"> <span><b>Design de logo</b><small>de la €50</small></span></label>
+                <label><input type="checkbox" name="extra" value="mentenanta" data-pr-extra="mentenanta"> <span><b>Mentenanță lunară</b><small>de la €80 / lună</small></span></label>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="pr-result" aria-labelledby="pr-result-title">
+            <p class="pr-result-label">Estimarea ta</p>
+            <h3 id="pr-result-title" data-pr-plan>Site Premium</h3>
+            <p class="pr-total" aria-hidden="true" data-pr-total>€300 – €700</p>
+            <p class="pr-monthly" data-pr-monthly hidden>+ €80 / lună mentenanță</p>
+
+            <div class="pr-gauge" aria-hidden="true">
+              <div class="pr-gauge-track">
+                <span class="pr-gauge-zone" style="--a:0.05;--b:0.125"></span>
+                <span class="pr-gauge-zone" style="--a:0.15;--b:0.35"></span>
+                <span class="pr-gauge-zone" style="--a:0.4;--b:1"></span>
+                <span class="pr-gauge-fill" data-pr-gauge></span>
+              </div>
+              <div class="pr-gauge-scale"><span>€0</span><span>€500</span><span>€1000</span><span>€1500</span><span>€2000+</span></div>
+            </div>
+
+            <ul class="pr-breakdown" data-pr-breakdown></ul>
+
+            <p class="pr-sr" aria-live="polite" data-pr-live></p>
+
+            <div class="pr-result-actions">
+              <a href="/contact/" class="btn gold">Cere oferta exactă</a>
+              <button type="button" class="btn outline" data-pr-copy>Copiază estimarea</button>
+            </div>
+            <p class="pr-result-note">Estimare orientativă. Prețul final îl stabilim împreună, după o scurtă discuție despre proiect.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICII EXTRA -->
+    <section class="section pr-extras" aria-labelledby="pr-extras-title">
+      <div class="pr-head">
+        <p class="label">Servicii extra</p>
+        <h2 id="pr-extras-title">Servicii adiționale care îți ridică site-ul.</h2>
+      </div>
+
+      <div class="pr-extras-grid">
+        <article class="pr-extra" data-ew-tilt-card>
+          <span class="pr-extra-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg>
+          </span>
+          <h3>Redesign de site</h3>
+          <p>Transformăm un site învechit într-unul modern și de încredere.</p>
+          <p class="pr-extra-price">de la <strong>€150</strong></p>
+          <button type="button" class="pr-add" data-pr-add="redesign" aria-pressed="false">
+            <span class="pr-add-ico" aria-hidden="true"></span><span data-pr-add-label>Adaugă în calculator</span>
+          </button>
+        </article>
+
+        <article class="pr-extra" data-ew-tilt-card>
+          <span class="pr-extra-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="m7.5 12 2-2 1.5 1.5 2.5-3"/></svg>
+          </span>
           <h3>Optimizare SEO</h3>
-          <p>de la &euro;100</p>
-        </div>
+          <p>Structură, titluri și conținut pregătite pentru Google.</p>
+          <p class="pr-extra-price">de la <strong>€100</strong></p>
+          <button type="button" class="pr-add" data-pr-add="seo" aria-pressed="false">
+            <span class="pr-add-ico" aria-hidden="true"></span><span data-pr-add-label>Adaugă în calculator</span>
+          </button>
+        </article>
 
-        <div>
-          <h3>Mentenanță Lunară</h3>
-          <p>de la &euro;80 / lună</p>
-        </div>
+        <article class="pr-extra" data-ew-tilt-card>
+          <span class="pr-extra-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>
+          </span>
+          <h3>Mentenanță lunară</h3>
+          <p>Actualizări, verificări și mici modificări, fără grijă.</p>
+          <p class="pr-extra-price">de la <strong>€80</strong> / lună</p>
+          <button type="button" class="pr-add" data-pr-add="mentenanta" aria-pressed="false">
+            <span class="pr-add-ico" aria-hidden="true"></span><span data-pr-add-label>Adaugă în calculator</span>
+          </button>
+        </article>
 
-        <div>
-          <h3>Design de Logo</h3>
-          <p>de la &euro;50</p>
-        </div>
+        <article class="pr-extra" data-ew-tilt-card>
+          <span class="pr-extra-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20"/><path d="m12 21-4-12 4-6 4 6z"/></svg>
+          </span>
+          <h3>Design de logo</h3>
+          <p>Un semn simplu și memorabil, potrivit pentru brandul tău.</p>
+          <p class="pr-extra-price">de la <strong>€50</strong></p>
+          <button type="button" class="pr-add" data-pr-add="logo" aria-pressed="false">
+            <span class="pr-add-ico" aria-hidden="true"></span><span data-pr-add-label>Adaugă în calculator</span>
+          </button>
+        </article>
       </div>
     </section>
 
-    <section class="section split reveal">
-      <div>
-        <p class="label">Notă Importantă</p>
-        <h2>Fiecare proiect este unic.</h2>
+    <!-- CE INFLUENȚEAZĂ PREȚUL -->
+    <section class="section pr-factors" aria-labelledby="pr-factors-title">
+      <div class="pr-factors-head">
+        <p class="label">Notă importantă</p>
+        <h2 id="pr-factors-title">Fiecare proiect este unic.</h2>
+        <p>
+          După o scurtă discuție, pregătim o ofertă personalizată pentru brandul tău. Iată ce contează
+          cel mai mult în prețul final.
+        </p>
       </div>
 
-      <p>
-        Prețul final depinde de numărul de pagini, complexitatea designului, animații,
-        funcționalități, pregătirea conținutului și termenul de livrare. După o scurtă
-        discuție, pregătim o ofertă personalizată pentru brandul tău.
-      </p>
+      <ol class="pr-factor-list">
+        <li><span>01</span><h3>Numărul de pagini</h3><p>Fiecare pagină are design și conținut propriu. Mai multe pagini înseamnă mai mult de lucru.</p></li>
+        <li><span>02</span><h3>Complexitatea designului</h3><p>Un layout simplu se face mai repede decât un design custom, gândit în detaliu.</p></li>
+        <li><span>03</span><h3>Animații</h3><p>Efectele și tranzițiile fluide dau senzația de premium și cer timp de lucru în plus.</p></li>
+        <li><span>04</span><h3>Funcționalități</h3><p>Magazin, formulare speciale sau integrări cu alte servicii adaugă la complexitate.</p></li>
+        <li><span>05</span><h3>Pregătirea conținutului</h3><p>Dacă ai deja texte și fotografii, pornim mai repede. Dacă nu, te ajutăm să le pregătim.</p></li>
+        <li><span>06</span><h3>Termenul de livrare</h3><p>Un proiect urgent cere mai multe ore pe zi și poate influența prețul.</p></li>
+      </ol>
     </section>
 
-    <section class="cta reveal">
-      <h2>Nu ești sigur ce pachet ți se potrivește?</h2>
-      <p>Contactează-ne și îți recomandăm cea mai bună opțiune pentru afacerea ta.</p>
-      <a href="/contact/" class="btn gold">Cere o Ofertă</a>
+    <!-- ÎNTREBĂRI FRECVENTE -->
+    <section class="section pr-faq" aria-labelledby="pr-faq-title">
+      <div class="pr-head">
+        <p class="label">Întrebări frecvente</p>
+        <h2 id="pr-faq-title">Ce ne întreabă clienții despre prețuri.</h2>
+      </div>
+
+      <div class="pr-faq-list">
+        <details class="pr-qa">
+          <summary>Prețurile de pe pagină sunt finale?</summary>
+          <p>Nu, sunt orientative. Prețul final depinde de numărul de pagini, complexitatea designului, animații, funcționalități, pregătirea conținutului și termenul de livrare. După o scurtă discuție îți trimitem o ofertă personalizată.</p>
+        </details>
+        <details class="pr-qa">
+          <summary>Cum aleg pachetul potrivit?</summary>
+          <p>Folosește calculatorul de mai sus sau testul de pe <a href="/services/#gaseste-serviciul">pagina Servicii</a>. Dacă tot nu ești sigur, scrie-ne sau sună-ne și îți recomandăm cea mai bună opțiune pentru afacerea ta.</p>
+        </details>
+        <details class="pr-qa">
+          <summary>Am nevoie de mai multe pagini decât include pachetul. Ce fac?</summary>
+          <p>Poți trece la pachetul următor sau putem pregăti o ofertă personalizată, în funcție de câte pagini îți trebuie și ce conțin.</p>
+        </details>
+        <details class="pr-qa">
+          <summary>Pot adăuga servicii extra mai târziu?</summary>
+          <p>Da. Optimizarea SEO, mentenanța lunară, logo-ul sau un redesign pot fi adăugate și după lansarea site-ului.</p>
+        </details>
+      </div>
     </section>
 
+    <!-- CTA -->
+    <section class="ew-cta-wrap">
+      <div class="ew-cta ew-window">
+        <div class="ew-cta-fx" aria-hidden="true">
+          <span class="ew-cta-orb"></span>
+          <span class="ew-cta-ring"></span>
+          <span class="ew-cta-grid"></span>
+          <span class="ew-cta-stars"></span>
+        </div>
+
+        <div class="ew-cta-main">
+          <p class="label">Hai să vorbim</p>
+          <h2>Nu ești sigur ce <span class="ew-cta-key">pachet</span> ți se potrivește?</h2>
+          <p>Contactează-ne și îți recomandăm cea mai bună opțiune pentru afacerea ta.</p>
+          <div class="agency-actions">
+            <a href="/contact/" class="btn gold ew-magnetic">Începe proiectul tău</a>
+            <a href="#calculator" class="btn outline ew-magnetic">Calculează prețul</a>
+          </div>
+          <ol class="ew-cta-steps">
+            <li><b>01</b> Ne scrii sau ne suni</li>
+            <li><b>02</b> Discutăm proiectul</li>
+            <li><b>03</b> Primești oferta personalizată</li>
+          </ol>
+        </div>
+
+        <aside class="ew-cta-card" aria-label="Contact rapid">
+          <p class="ew-cta-card-title">Contact rapid</p>
+          <a class="ew-cta-link" href="tel:+37378443428">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><small>Telefon</small><strong>+373 78 443 428</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="mailto:elevateweb26.1@gmail.com">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small><strong>elevateweb26.1@gmail.com</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="/contact/">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+            <span><small>Formular</small><strong>Scrie-ne despre proiect</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="ew-cta-loc">Moldova / Internațional</p>
+        </aside>
+      </div>
+      <div class="ew-floor" aria-hidden="true"></div>
+    </section>
+
+    <!-- rezumatul estimării: apare jos după ce adaugi ceva, cât timp calculatorul nu e pe ecran -->
+    <a href="#calculator" class="pr-dock" data-pr-dock hidden>
+      <span class="pr-dock-label">Estimarea ta</span>
+      <strong data-pr-dock-total>€300 – €700</strong>
+      <span class="pr-dock-go">Vezi calculatorul</span>
+    </a>
   </main>
 
   <footer>
@@ -196,14 +463,7 @@
   </footer>
 
   <script src="/script.js"></script>
+  <script type="module" src="/hero-3d.js?v=2"></script>
+  <script type="module" src="/pricing/pricing.js?v=1"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
