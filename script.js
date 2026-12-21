@@ -28,7 +28,7 @@ function tweenNumbers(pairs, duration, onUpdate) {
 
 // Magnetic pull on primary gold buttons
 if (window.matchMedia("(hover: hover)").matches) {
-  document.querySelectorAll(".btn.gold").forEach((btn) => {
+  document.querySelectorAll(".btn.gold:not(.ew-magnetic)").forEach((btn) => {
     btn.addEventListener("mousemove", (e) => {
       const rect = btn.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;

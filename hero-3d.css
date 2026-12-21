@@ -1,0 +1,775 @@
+/* =====================================================================
+   Elevate Web — hero 3D (particule + fereastră holografică)
+   Se încarcă doar pe pagina principală. Nu depinde de WebGL:
+   tot ce e aici arată bine și fără hero-3d.js.
+   ===================================================================== */
+
+/* ---------- Hero: scena ---------- */
+.home-agency .ew-hero{
+  position:relative;
+  isolation:isolate;
+  align-items:center;
+}
+
+.home-agency .ew-hero > .agency-hero-copy,
+.home-agency .ew-hero > .ew-holo{
+  position:relative;
+  z-index:1;
+  min-width:0; /* coloana grid nu se lărgește după conținutul ferestrei */
+}
+
+/* Fundalul ocupă toată lățimea ecranului și urcă sub navbar.
+   Varianta de bază (fără JS / fără WebGL) e doar CSS: cer înstelat + lumini. */
+.ew-hero-bg{
+  position:absolute;
+  z-index:0;
+  top:-140px;
+  bottom:0;
+  left:calc(50% - 50vw);
+  width:100vw;
+  pointer-events:none;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 42% 48% at 74% 44%, rgba(200,164,93,0.16), transparent 70%),
+    radial-gradient(ellipse 30% 34% at 86% 72%, rgba(110,170,220,0.10), transparent 70%),
+    radial-gradient(ellipse 70% 80% at 50% 40%, #0a0f17 0%, #06090e 70%);
+  -webkit-mask-image:linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+          mask-image:linear-gradient(180deg, #000 0%, #000 80%, transparent 100%);
+}
+
+/* Stele statice în CSS (se văd până pornește canvas-ul și în varianta simplă) */
+.ew-hero-bg::before,
+.ew-hero-bg::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(247,241,230,0.8), transparent 70%),
+    radial-gradient(1px 1px at 33% 72%, rgba(247,241,230,0.55), transparent 70%),
+    radial-gradient(1.5px 1.5px at 58% 26%, rgba(224,199,131,0.75), transparent 70%),
+    radial-gradient(1px 1px at 81% 58%, rgba(160,205,255,0.7), transparent 70%),
+    radial-gradient(1px 1px at 91% 12%, rgba(247,241,230,0.6), transparent 70%),
+    radial-gradient(1px 1px at 46% 90%, rgba(247,241,230,0.45), transparent 70%);
+  background-size:340px 300px;
+  opacity:0.75;
+  transition:opacity .8s ease;
+}
+
+.ew-hero-bg::after{
+  background-size:520px 460px;
+  background-position:130px 90px;
+  opacity:0.5;
+}
+
+.ew-hero-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+
+.ew-hero.is-canvas-on .ew-hero-canvas{ opacity:1; }
+.ew-hero.is-canvas-on .ew-hero-bg::before,
+.ew-hero.is-canvas-on .ew-hero-bg::after{ opacity:0; }
+
+/* ---------- Font de rezervă cu metricile lui Inter: textul nu „sare” când se încarcă fontul ---------- */
+@font-face{
+  font-family:'Inter Fallback';
+  src:local('Arial'), local('Helvetica Neue'), local('Roboto');
+  size-adjust:107.06%;
+  ascent-override:90.49%;
+  descent-override:22.56%;
+  line-gap-override:0%;
+}
+
+.home-agency .ew-hero .agency-hero-copy,
+.home-agency .ew-hero .agency-hero-copy p,
+.home-agency .ew-hero .agency-actions .btn,
+.home-agency .ew-hero .agency-tags span{
+  font-family:'Inter', 'Inter Fallback', sans-serif !important;
+}
+
+/* ---------- Fără layout shift: spațiul de sub navbar are din start înălțimea finală
+   (script.js îl recalculează la load; valorile de aici sunt cele măsurate) ---------- */
+.home-agency .nav-spacer{ height:79px; min-height:79px; }
+@media (max-width:768px){ .home-agency .nav-spacer{ height:130px; min-height:130px; } }
+@media (max-width:600px){ .home-agency .nav-spacer{ height:116px; min-height:116px; } }
+
+/* ---------- Titlul ---------- */
+.home-agency .ew-hero .ew-title{
+  max-width:780px;
+  margin:0 0 22px;
+  font-family:'Inter', 'Inter Fallback', sans-serif !important;
+  font-size:clamp(2.7rem, 5.5vw, 5.4rem);
+  font-weight:800;
+  line-height:1.0;
+  letter-spacing:-0.055em;
+  text-transform:none;
+  color:#FFF8EC;
+  perspective:800px;
+}
+
+.home-agency .ew-hero .ew-title .ew-w{
+  display:inline-block;
+  color:#FFF8EC;
+  transform-origin:50% 100%;
+}
+
+.home-agency .ew-hero .ew-title .ew-key{
+  padding-right:0.06em; /* ca litera finală în gradient să nu fie tăiată */
+  background:linear-gradient(100deg, #F6E3AE 0%, #E0C783 22%, #C8A45D 48%, #F7E7B8 66%, #B8924A 100%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+          background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+
+.home-agency .ew-hero .ew-title .ew-soft{
+  font-weight:300;
+  color:rgba(247,241,230,0.9);
+}
+
+/* Restul textului din hero: lizibil peste particule */
+.home-agency .ew-hero .agency-hero-copy > p:not(.label){
+  color:rgba(247,241,230,0.8);
+  text-shadow:0 1px 18px rgba(6,9,14,0.9);
+}
+
+.home-agency .ew-hero .agency-tags span{
+  background:rgba(11,15,20,0.55);
+  color:rgba(247,241,230,0.78);
+}
+
+/* Butoane magnetice */
+.ew-magnetic{
+  transition:transform .45s cubic-bezier(.2,.9,.2,1), background .25s ease, border-color .25s ease, color .25s ease !important;
+  will-change:transform;
+}
+
+.ew-magnetic.is-pulling{
+  transition:transform .12s linear, background .25s ease, border-color .25s ease, color .25s ease !important;
+}
+
+/* ---------- Fereastra holografică ---------- */
+.ew-holo{
+  --tilt-x:6deg;
+  --tilt-y:-14deg;
+  position:relative;
+  width:100%;
+  max-width:620px;
+  justify-self:end;
+  padding:18px 0 64px;
+  perspective:1500px;
+}
+
+@media (min-width:1001px){
+  .ew-holo{ padding-top:110px; } /* loc pentru rachetă deasupra ferestrei */
+}
+
+.ew-holo-tilt{
+  --rx:0deg;
+  --ry:0deg;
+  --gx:30%;
+  --gy:20%;
+  position:relative;
+  transform-style:preserve-3d;
+  transform:rotateX(calc(var(--tilt-x) + var(--rx))) rotateY(calc(var(--tilt-y) + var(--ry)));
+}
+
+.ew-window{
+  position:relative;
+  border-radius:16px;
+  border:1px solid rgba(170,215,255,0.32);
+  background:linear-gradient(155deg, rgba(34,46,62,0.62) 0%, rgba(14,20,29,0.78) 55%, rgba(10,14,20,0.86) 100%);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);
+          backdrop-filter:blur(14px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    inset 0 0 0 1px rgba(200,164,93,0.06),
+    0 0 42px rgba(110,180,255,0.14),
+    0 46px 110px rgba(0,0,0,0.6);
+}
+
+/* Conturul electric (canvas, desenat de JS doar pe desktop) */
+.ew-bolt{
+  position:absolute;
+  inset:-18px;
+  width:calc(100% + 36px);
+  height:calc(100% + 36px);
+  z-index:4;
+  pointer-events:none;
+}
+
+/* Contur simplu în CSS (mobil / fără JS): lumină aurie și albastră pe margine, statică (fără repaint) */
+.ew-window::before{
+  content:'';
+  position:absolute;
+  inset:-1px;
+  z-index:3;
+  border-radius:inherit;
+  padding:1px;
+  background:conic-gradient(from 20deg, transparent 0deg, rgba(160,215,255,0.95) 40deg, transparent 90deg, transparent 180deg, rgba(224,199,131,0.95) 220deg, transparent 270deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+          mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events:none;
+  opacity:0.85;
+}
+
+.ew-hero.has-bolt .ew-window::before{ opacity:0.25; }
+
+/* Bara de tab-uri */
+.ew-chrome{
+  display:flex;
+  align-items:flex-end;
+  gap:12px;
+  padding:10px 12px 0;
+}
+
+.ew-lights{
+  display:flex;
+  gap:6px;
+  padding-bottom:12px;
+  flex:0 0 auto;
+}
+
+.ew-lights i{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#E06C5F;
+}
+.ew-lights i:nth-child(2){ background:#E0C783; }
+.ew-lights i:nth-child(3){ background:#7AA99A; }
+
+.ew-tabs{
+  display:flex;
+  flex:1 1 auto;
+  min-width:0;
+  gap:4px;
+}
+
+.ew-tab{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex:1 1 0;
+  min-width:0;
+  max-width:150px;
+  min-height:32px;
+  padding:0 12px;
+  border:1px solid transparent;
+  border-bottom:0;
+  border-radius:9px 9px 0 0;
+  background:transparent;
+  color:rgba(247,241,230,0.72);
+  font:600 0.74rem/1 'Inter', sans-serif;
+  letter-spacing:0;
+  cursor:pointer;
+  transition:background .25s ease, color .25s ease;
+}
+
+.ew-tab span{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.ew-tab::before{
+  content:'';
+  flex:0 0 auto;
+  width:8px;
+  height:8px;
+  border-radius:3px;
+  background:rgba(200,164,93,0.7);
+}
+
+.ew-tab:hover{ color:var(--cream); background:rgba(247,241,230,0.05); }
+
+.ew-tab[aria-selected="true"]{
+  color:#FFF8EC;
+  border-color:rgba(170,215,255,0.2);
+  background:rgba(247,241,230,0.09);
+}
+
+.ew-tab[aria-selected="true"]::before{ background:var(--gold-soft); box-shadow:0 0 8px rgba(224,199,131,0.8); }
+
+.ew-tab:focus-visible{
+  outline:2px solid var(--gold-soft);
+  outline-offset:-2px;
+}
+
+/* Bara de adresă */
+.ew-address{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 12px;
+  border-top:1px solid rgba(170,215,255,0.14);
+  border-bottom:1px solid rgba(170,215,255,0.1);
+  background:rgba(247,241,230,0.05);
+}
+
+.ew-address svg{
+  width:14px;
+  height:14px;
+  flex:0 0 auto;
+  stroke:rgba(247,241,230,0.6);
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.ew-url{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  flex:1 1 auto;
+  min-width:0;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(6,9,14,0.6);
+  color:rgba(247,241,230,0.92);
+  font:500 0.76rem/1.2 'Inter', sans-serif;
+  white-space:nowrap;
+  overflow:hidden;
+}
+
+.ew-url svg{ stroke:var(--teal); width:12px; height:12px; }
+.ew-url-path{ color:rgba(247,241,230,0.62); overflow:hidden; text-overflow:ellipsis; }
+
+/* Conținutul ferestrei */
+.ew-body{
+  position:relative;
+  display:flex;
+  gap:0;
+  border-radius:0 0 15px 15px;
+  overflow:hidden;
+}
+
+.ew-side{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:14px 10px;
+  border-right:1px solid rgba(170,215,255,0.1);
+}
+
+.ew-side i{
+  display:block;
+  width:18px;
+  height:18px;
+  border:1.5px solid rgba(247,241,230,0.32);
+  border-radius:6px;
+}
+
+.ew-side i:first-child{ border-color:var(--gold-soft); background:rgba(224,199,131,0.2); }
+.ew-side i:nth-child(3){ border-radius:50%; }
+.ew-side i:last-child{ margin-top:auto; border-radius:50%; }
+
+.ew-view{
+  position:relative;
+  flex:1 1 auto;
+  aspect-ratio:16 / 10.4;
+  overflow:hidden;
+  background:#0d1219;
+}
+
+.ew-slide{
+  position:absolute;
+  inset:0;
+  margin:0;
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.04);
+  transition:opacity .9s ease, transform 6s ease-out, visibility 0s linear .9s;
+}
+
+.ew-slide.is-active{
+  opacity:1;
+  visibility:visible;
+  transform:scale(1);
+  transition:opacity .9s ease, transform 6s ease-out, visibility 0s;
+}
+
+.ew-slide img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* Mini-site desenat peste fotografie */
+.ew-site{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:12px 16px 16px;
+  background:
+    linear-gradient(180deg, rgba(6,9,14,0.72) 0%, rgba(6,9,14,0.05) 30%, rgba(6,9,14,0.1) 50%, rgba(6,9,14,0.88) 100%);
+  color:#FFF8EC;
+  font-family:'Inter', sans-serif;
+}
+
+.ew-site-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.ew-site-nav b{
+  font:600 0.82rem/1 'Cinzel', serif;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+}
+
+.ew-site-nav span{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.ew-site-nav span i{
+  display:block;
+  width:26px;
+  height:3px;
+  border-radius:3px;
+  background:rgba(247,241,230,0.55);
+}
+
+.ew-site-nav span em{
+  padding:5px 10px;
+  border-radius:999px;
+  background:#F7F1E6;
+  color:#0B0F14;
+  font:700 0.62rem/1 'Inter', sans-serif;
+  font-style:normal;
+}
+
+.ew-site-hero small{
+  display:block;
+  margin-bottom:6px;
+  color:var(--gold-soft);
+  font-size:0.62rem;
+  font-weight:800;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+}
+
+.ew-site-hero strong{
+  display:block;
+  max-width:78%;
+  font-size:clamp(1rem, 1.7vw, 1.4rem);
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-0.02em;
+}
+
+/* Reflexul de lumină pe sticlă (urmărește mouse-ul) */
+.ew-glare{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background:
+    radial-gradient(420px circle at var(--gx) var(--gy), rgba(255,255,255,0.13), transparent 55%),
+    linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.07) 42%, transparent 52%);
+}
+
+/* Podiumul cu margine aurie de sub fereastră */
+.ew-floor{
+  position:absolute;
+  left:4%;
+  right:4%;
+  bottom:0;
+  height:110px;
+  pointer-events:none;
+  transform:perspective(700px) rotateX(74deg);
+  transform-origin:50% 100%;
+  border-radius:26px;
+  border:1px solid rgba(224,199,131,0.6);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 40%, rgba(160,210,255,0.16), transparent 70%),
+    linear-gradient(180deg, rgba(20,26,34,0.9), rgba(8,11,16,0.95));
+  box-shadow:
+    0 0 18px rgba(224,199,131,0.55),
+    0 0 60px rgba(224,199,131,0.22),
+    inset 0 0 30px rgba(224,199,131,0.14);
+}
+
+.ew-floor::after{
+  /* reflexia ferestrei în podea */
+  content:'';
+  position:absolute;
+  left:14%;
+  right:14%;
+  top:10%;
+  height:55%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(160,210,255,0.26), rgba(160,210,255,0.08) 45%, transparent 72%);
+}
+
+/* Buton pauză animație */
+.ew-pause{
+  position:absolute;
+  right:0;
+  bottom:0;
+  z-index:5;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:32px;
+  padding:6px 12px;
+  border:1px solid rgba(247,241,230,0.18);
+  border-radius:999px;
+  background:rgba(11,15,20,0.82);
+  color:rgba(247,241,230,0.9);
+  font:600 0.72rem/1 'Inter', sans-serif;
+  cursor:pointer;
+}
+
+.ew-pause:hover{ border-color:var(--line-strong); color:var(--gold-soft); }
+.ew-pause:focus-visible{ outline:2px solid var(--gold-soft); outline-offset:3px; }
+
+.ew-pause-ico{
+  width:10px;
+  height:10px;
+  border-left:3px solid currentColor;
+  border-right:3px solid currentColor;
+}
+
+.ew-hero.is-paused .ew-pause-ico{
+  border:0;
+  border-left:9px solid currentColor;
+  border-top:5px solid transparent;
+  border-bottom:5px solid transparent;
+}
+
+/* ---------- Animații (doar dacă utilizatorul nu a cerut mișcare redusă) ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .ew-hero .ew-title .ew-w{
+    animation:ewWordIn .95s cubic-bezier(.16,1,.3,1) both;
+    animation-delay:calc(60ms + var(--i, 0) * 95ms);
+  }
+
+  .home-agency .ew-hero .ew-title .ew-key{
+    animation:
+      ewWordIn .95s cubic-bezier(.16,1,.3,1) both,
+      ewShine 2.6s cubic-bezier(.4,0,.2,1) 1.4s 1 both;
+    animation-delay:calc(60ms + var(--i, 0) * 95ms), 1.4s;
+  }
+
+  .ew-hero .agency-actions,
+  .ew-hero .agency-tags{
+    animation:ewRise .8s cubic-bezier(.16,1,.3,1) both;
+    animation-delay:.55s;
+  }
+
+  .ew-hero .agency-tags{ animation-delay:.7s; }
+
+  .ew-holo{
+    animation:ewHoloIn 1.3s cubic-bezier(.16,1,.3,1) .2s both;
+  }
+
+  .ew-holo-tilt{
+    animation:ewFloat 7s ease-in-out infinite;
+  }
+
+  .ew-floor{
+    animation:ewFloorPulse 7s ease-in-out infinite;
+  }
+
+  .ew-hero.is-paused .ew-holo-tilt,
+  .ew-hero.is-paused .ew-floor,
+  .ew-hero.is-paused .ew-title .ew-key{
+    animation-play-state:paused;
+  }
+}
+
+@keyframes ewWordIn{
+  from{
+    opacity:0;
+    transform:translateY(0.42em) rotateX(-55deg);
+    filter:blur(10px);
+  }
+  to{
+    opacity:1;
+    transform:none;
+    filter:blur(0);
+  }
+}
+
+@keyframes ewShine{
+  from{ background-position:0% 50%; }
+  to{ background-position:-220% 50%; }
+}
+
+@keyframes ewRise{
+  from{ opacity:0; transform:translateY(18px); }
+  to{ opacity:1; transform:none; }
+}
+
+@keyframes ewHoloIn{
+  from{ opacity:0; transform:translateY(30px) scale(.96); }
+  to{ opacity:1; transform:none; }
+}
+
+@keyframes ewFloat{
+  0%, 100%{ translate:0 0; }
+  50%{ translate:0 -12px; }
+}
+
+@keyframes ewFloorPulse{
+  0%, 100%{ opacity:1; }
+  50%{ opacity:.78; }
+}
+
+/* ---------- Detalii premium pe restul paginii ---------- */
+.ew-cursor-light{
+  position:fixed;
+  left:0;
+  top:0;
+  z-index:3;
+  width:560px;
+  height:560px;
+  margin:-280px 0 0 -280px;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle, rgba(224,199,131,0.075) 0%, rgba(122,169,154,0.035) 38%, transparent 68%);
+  mix-blend-mode:screen;
+  opacity:0;
+  transition:opacity .5s ease;
+  will-change:transform;
+}
+
+.ew-cursor-light.is-on{ opacity:1; }
+
+.ew-tilt-card{
+  position:relative;
+  transform-style:preserve-3d;
+}
+
+.ew-tilt-card::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(224,199,131,0.14), transparent 62%);
+  opacity:0;
+  transition:opacity .35s ease;
+}
+
+.ew-tilt-card.is-tilting::after{ opacity:1; }
+
+.agency-stats strong{ font-variant-numeric:tabular-nums; }
+
+.agency-stats strong.ew-shine{
+  background:linear-gradient(100deg, #E0C783 0%, #E0C783 40%, #FFF4D2 50%, #E0C783 60%, #E0C783 100%);
+  background-size:300% 100%;
+  background-position:100% 50%;
+  -webkit-background-clip:text;
+          background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+@media (prefers-reduced-motion: no-preference){
+  .agency-stats strong.ew-shine.is-counted{
+    animation:ewStatShine 2.4s ease .2s 1 both;
+  }
+}
+
+@keyframes ewStatShine{
+  from{ background-position:100% 50%; }
+  to{ background-position:0% 50%; }
+}
+
+/* ---------- Varianta statică (mișcare redusă / fără WebGL / efecte oprite) ---------- */
+.ew-hero.is-static .ew-pause{ display:none; }
+
+@media (prefers-reduced-motion: reduce){
+  .ew-slide,
+  .ew-slide.is-active{ transition:none; transform:none; }
+  .ew-magnetic{ transition:none !important; }
+  .ew-pause{ display:none; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1000px){
+  .ew-holo{
+    --tilt-x:5deg;
+    --tilt-y:-8deg;
+    justify-self:center;
+    max-width:600px;
+    padding-top:170px; /* spațiu pentru rachetă între text și fereastră */
+  }
+}
+
+@media (max-width:640px){
+  .home-agency .ew-hero .ew-title{
+    font-size:clamp(2.35rem, 11.2vw, 3.3rem);
+    letter-spacing:-0.05em;
+    margin-bottom:16px;
+  }
+
+  .ew-holo{
+    --tilt-x:4deg;
+    --tilt-y:-6deg;
+    padding:150px 4px 54px;
+  }
+
+  .ew-window{
+    border-radius:13px;
+    -webkit-backdrop-filter:none;
+            backdrop-filter:none;
+    background:linear-gradient(155deg, rgba(30,41,56,0.94), rgba(11,15,21,0.97));
+  }
+
+  .ew-body{ border-radius:0 0 12px 12px; }
+  .ew-chrome{ gap:8px; padding:8px 8px 0; }
+  .ew-lights{ gap:4px; padding-bottom:11px; }
+  .ew-lights i{ width:8px; height:8px; }
+  .ew-tab{ padding:0 8px; gap:5px; font-size:0.68rem; min-height:30px; }
+  .ew-tab::before{ width:6px; height:6px; }
+  .ew-address{ padding:6px 8px; gap:6px; }
+  .ew-address > svg:nth-of-type(2){ display:none; }
+  .ew-url{ font-size:0.7rem; padding:5px 10px; }
+  .ew-side{ display:none; }
+  .ew-site{ padding:9px 11px 11px; }
+  .ew-site-nav b{ font-size:0.68rem; }
+  .ew-site-nav span i{ width:16px; }
+  .ew-site-nav span i:nth-child(n+2){ display:none; }
+  .ew-site-hero strong{ font-size:0.98rem; max-width:90%; }
+  .ew-floor{ height:80px; left:2%; right:2%; }
+  .ew-pause{ min-height:30px; font-size:0.68rem; }
+  .ew-cursor-light{ display:none; }
+
+  /* mobil: fără animații infinite și fără umbre/blur scumpe la randare */
+  .ew-window{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.1), 0 0 24px rgba(110,180,255,0.12), 0 24px 50px rgba(0,0,0,0.5);
+  }
+  .ew-holo-tilt,
+  .ew-floor{ animation:none !important; }
+  .ew-floor{ box-shadow:0 0 14px rgba(224,199,131,0.5), inset 0 0 20px rgba(224,199,131,0.12); }
+  .ew-glare{ display:none; }
+}
+
+@media (max-width:640px) and (prefers-reduced-motion: no-preference){
+  @keyframes ewWordInLite{
+    from{ opacity:0; transform:translateY(0.35em); }
+    to{ opacity:1; transform:none; }
+  }
+  .ew-hero .ew-title .ew-w{ animation-name:ewWordInLite; }
+  .home-agency .ew-hero .ew-title .ew-key{ animation-name:ewWordInLite, ewShine; }
+}
