@@ -592,7 +592,10 @@
 
   .ew-hero.is-paused .ew-holo-tilt,
   .ew-hero.is-paused .ew-floor,
-  .ew-hero.is-paused .ew-title .ew-key{
+  .ew-hero.is-paused .ew-title .ew-key,
+  .ew-hero.is-offscreen .ew-holo-tilt,
+  .ew-hero.is-offscreen .ew-floor,
+  .ew-hero.is-offscreen .ew-title .ew-key{
     animation-play-state:paused;
   }
 }
@@ -1038,6 +1041,12 @@
 
 @keyframes ewCtaSpin{ to{ rotate:360deg; } }
 @keyframes ewCtaDrift{ to{ transform:translate(18%, 22%) scale(1.15); } }
+
+/* în afara ecranului fundalul stă pe loc (clasa o pune /hero-3d.js) */
+.ew-cta-wrap.is-off .ew-cta-ring,
+.ew-cta-wrap.is-off .ew-cta-orb,
+.ew-cta-wrap.is-off .ew-cta-key,
+.ew-cta-wrap.is-off .ew-floor{ animation-play-state:paused; }
 
 @media (max-width:1000px){
   .ew-cta{ grid-template-columns:1fr; }

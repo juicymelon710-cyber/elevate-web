@@ -35,6 +35,8 @@ if (hero) {
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
       state.heroVisible = entry.isIntersecting;
+      // și animațiile CSS (plutirea ferestrei, podiumul) stau pe loc în afara ecranului
+      hero.classList.toggle("is-offscreen", !entry.isIntersecting);
       notify();
     }).observe(hero);
   }
@@ -56,9 +58,21 @@ if (hero) {
 
 initMagnetic();
 initCounters();
+initCtaPause();
 if (!fxOff) {
   initCardTilt();
   initCursorLight();
+}
+
+/* ---------- Blocul de contact: fundalul animat stă pe loc în afara ecranului ---------- */
+function initCtaPause() {
+  const wraps = [...doc.querySelectorAll(".ew-cta-wrap")];
+  if (!wraps.length || !("IntersectionObserver" in window)) return;
+  wraps.forEach((w) => w.classList.add("is-off"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting));
+  });
+  wraps.forEach((w) => io.observe(w));
 }
 
 /* =====================================================================
@@ -407,10 +421,11 @@ function initCounters() {
 
   const run = (it) => {
     it.el.classList.add("is-counted");
-    if (it.shine) return;
+    if (it.shine || it.done) return;
     const start = performance.now();
     const DUR = 1500;
     const step = (now) => {
+      if (it.done) return;
       const t = Math.min(1, (now - start) / DUR);
       const e = 1 - Math.pow(1 - t, 4);
       it.el.textContent = t < 1 ? fmt(it, e) : it.txt;
@@ -436,6 +451,17 @@ function initCounters() {
       it.el.textContent = fmt(it, 0);
     }
     io.observe(it.el);
+  });
+
+  // la tipărire pagina poate să nu fi fost derulată: cifrele apar direct cu valorile reale
+  window.addEventListener("beforeprint", () => {
+    items.forEach((it) => {
+      if (it.shine) return;
+      it.done = true;
+      io.unobserve(it.el);
+      it.el.textContent = it.txt;
+      it.el.classList.add("is-counted");
+    });
   });
 }
 

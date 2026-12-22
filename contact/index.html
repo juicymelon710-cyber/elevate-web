@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
@@ -21,156 +21,339 @@
   <meta name="twitter:title" content="Contact Elevate Web | Începe Proiectul Tău de Site">
   <meta name="twitter:description" content="Contacteaza Elevate Web ca sa planificam un site premium, o landing page sau un magazin online pentru afacerea ta din Moldova sau din intreaga lume.">
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
-  <link rel="stylesheet" href="/style.css?v=29" />
+  <link rel="stylesheet" href="/style.css?v=38" />
+  <link rel="stylesheet" href="/hero-3d.css?v=3" />
+  <link rel="stylesheet" href="/contact/contact.css?v=1" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 
-<body>
+<body class="home-agency ew-contact">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="ct-i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="ct-i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="ct-i-tg" viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3.1-15.6c.2-1-.8-1.8-1.9-1.3z"/><path d="m7.5 14.1 10-7.1-7.6 8.6"/></symbol>
+    <symbol id="ct-i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.4l1.2-1.5-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"/></symbol>
+    <symbol id="ct-i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="ct-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="ct-i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></symbol>
+    <symbol id="ct-i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+    <symbol id="ct-i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="ct-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  </svg>
 
   <header class="navbar">
     <div class="brand-block">
-    <a href="/" class="logo">
-      <span>EW</span>
-      <div>
-        <strong>Elevate Web</strong>
-        <small>Studio Digital Premium</small>
-      </div>
-    </a>
+      <a href="/" class="logo">
+        <span>EW</span>
+        <div>
+          <strong>Elevate Web</strong>
+          <small>Studio Digital Premium</small>
+        </div>
+      </a>
       <div class="brand-language" aria-label="Limba site-ului">
-        <a href="/" class="active">RO</a>
+        <a href="/contact/" class="active">RO</a>
       </div>
     </div>
 
-    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Deschide meniul">&#9776;</button>
 
     <nav id="mainMenu">
-  <a href="/">Acasă</a>
-  <a href="/services/">Servicii</a>
-<a href="/pricing/">Prețuri</a>
-  <a href="/solutions/">Unelte</a>
-  <a href="/about/">Despre noi</a>
-  <a href="/contact/">Contact</a>
-</nav>
+      <a href="/">Acasă</a>
+      <a href="/services/">Servicii</a>
+      <a href="/pricing/">Prețuri</a>
+      <a href="/solutions/">Unelte</a>
+      <a href="/about/">Despre noi</a>
+    </nav>
+
+    <a href="tel:+37378443428" class="nav-phone">+373 78 443 428</a>
 
     <div class="nav-actions">
-      <a href="/contact/" class="nav-btn">Începe Proiectul</a>
+      <a href="/contact/" class="nav-btn" aria-current="page">Consultație</a>
     </div>
   </header>
 
   <div class="nav-spacer" aria-hidden="true"></div>
 
   <main>
+    <!-- HERO -->
+    <section class="agency-hero ew-hero ct-hero">
+      <div class="ew-hero-bg" aria-hidden="true"></div>
 
-    <section class="page-hero reveal">
-      <p class="label">Contactează-ne</p>
-      <h1>Hai să creăm ceva premium împreună.</h1>
-      <p>
-        Spune-ne despre proiectul tău și te ajutăm să alegi cea mai bună soluție digitală
-        pentru brandul tău.
-      </p>
-    </section>
-
-    <section class="section contact-layout">
-
-      <div class="contact-info reveal">
-        <p class="label">Elevate Web</p>
-        <h2>Începe-ți proiectul astăzi.</h2>
-
-        <div class="contact-item">
-          <strong>Email</strong>
-          <p>elevateweb26.1@gmail.com</p>
-        </div>
-
-        <div class="contact-item">
-          <strong>Telefon</strong>
-          <p>+373 784 43 428</p>
-        </div>
-
-        <div class="contact-item">
-          <strong>Locație</strong>
-          <p>Moldova / Internațional</p>
-        </div>
-
-        <div class="contact-item">
-          <strong>Program</strong>
-          <p>Luni &ndash; Vineri | 09:00 &ndash; 18:00</p>
-        </div>
-
-        <div class="social-links">
-          <a href="https://www.instagram.com/lay.raaao.__?igsh=MjloenowM2YybDFn&utm_source=qr" target="_blank">Instagram</a>
-          <a href="https://www.linkedin.com/in/laura-volcovschi-266a45343?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank">LinkedIn</a>
-          <a href="https://t.me/layraaao" target="_blank">Telegram</a>
-        </div>
-      </div>
-
-      <form class="contact-form reveal">
-        <div class="form-row">
-          <input type="text" placeholder="Numele Tău" required>
-          <input type="email" placeholder="Emailul Tău" required>
-        </div>
-
-        <div class="form-row">
-          <input type="tel" placeholder="Număr de Telefon">
-          <select required>
-            <option value="">Alege Serviciul</option>
-            <option>Site Premium</option>
-            <option>Landing Page</option>
-            <option>Magazin Online</option>
-            <option>Redesign de Site</option>
-            <option>Optimizare SEO</option>
-            <option>Branding</option>
-          </select>
-        </div>
-
-        <select required>
-          <option value="">Buget Proiect</option>
-          <option>&euro;100 &ndash; &euro;250</option>
-          <option>&euro;300 &ndash; &euro;700</option>
-          <option>&euro;800 &ndash; &euro;2000+</option>
-          <option>Nu sunt sigur încă</option>
-        </select>
-
-        <textarea placeholder="Spune-ne despre proiectul tău..." required></textarea>
-
-        <button type="submit" class="btn gold">Trimite Mesajul</button>
-
-        <div class="alt-contact-buttons">
-          <button type="button" id="whatsappSend" class="btn outline">Trimite pe WhatsApp</button>
-          <button type="button" id="telegramSend" class="btn outline">Trimite pe Telegram</button>
-        </div>
-
-        <p class="form-status" role="status" aria-live="polite"></p>
-      </form>
-
-    </section>
-
-    <section class="section telegram-section reveal">
-      <div>
-        <p class="label">Telegram</p>
-        <h2>Contactează-ne mai rapid.</h2>
+      <div class="agency-hero-copy">
+        <p class="label">Contactează-ne</p>
+        <h1 class="ew-title">
+          <span class="ew-w" style="--i:0">Hai</span>
+          <span class="ew-w" style="--i:1">să</span>
+          <span class="ew-w" style="--i:2">creăm</span>
+          <span class="ew-w" style="--i:3">ceva</span>
+          <span class="ew-w ew-key" style="--i:4">premium</span>
+          <span class="ew-w ew-soft" style="--i:5">împreună.</span>
+        </h1>
         <p>
-          Ne poți scrie direct pe Telegram pentru discuții rapide despre proiect,
-          întrebări și detalii de colaborare.
+          Spune-ne despre proiectul tău și te ajutăm să alegi cea mai bună soluție digitală
+          pentru brandul tău.
         </p>
-        <a href="https://t.me/layraaao" target="_blank" class="btn outline">Deschide Telegram</a>
+        <div class="agency-actions">
+          <a href="#formular" class="btn gold ew-magnetic">Completează formularul</a>
+          <a href="tel:+37378443428" class="btn outline ew-magnetic">Sună acum</a>
+        </div>
+        <p class="ct-status" data-ct-status>
+          <span class="ct-status-dot" aria-hidden="true"></span>
+          <span data-ct-status-text>Program: Luni &ndash; Vineri | 09:00 &ndash; 18:00</span>
+        </p>
       </div>
 
-      <div class="qr-box">
-  <p>Cod QR Telegram</p>
-  <img src="https://i.ibb.co/0Rbdg4Zb/telegram-qr.png" alt="Cod QR Telegram Elevate Web" loading="lazy">
-</div>
+      <div class="ct-hub" data-ct-hub>
+        <div class="ct-hub-scene" aria-hidden="true">
+          <svg class="ct-beams" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path class="ct-beam" data-beam="0" d="M50 50 L17 13"/>
+            <path class="ct-beam" data-beam="1" d="M50 50 L84 24"/>
+            <path class="ct-beam" data-beam="2" d="M50 50 L15 78"/>
+            <path class="ct-beam" data-beam="3" d="M50 50 L82 88"/>
+          </svg>
+          <div class="ct-orbits">
+            <span class="ct-ring ct-ring-1"></span>
+            <span class="ct-ring ct-ring-2"></span>
+            <span class="ct-ring ct-ring-3"></span>
+          </div>
+          <div class="ct-core">
+            <span class="ct-wave"></span>
+            <span class="ct-wave ct-wave-2"></span>
+            <span class="ct-core-mono">EW</span>
+          </div>
+        </div>
 
-</section>
+        <ul class="ct-nodes" aria-label="Canale de contact">
+          <li class="ct-node ct-node-0">
+            <a href="tel:+37378443428" data-node="0">
+              <span class="ct-node-ico" aria-hidden="true"><svg><use href="#ct-i-phone"/></svg></span>
+              <span><small>Telefon</small><strong>+373 78 443 428</strong></span>
+            </a>
+          </li>
+          <li class="ct-node ct-node-1">
+            <a href="mailto:elevateweb26.1@gmail.com" data-node="1">
+              <span class="ct-node-ico" aria-hidden="true"><svg><use href="#ct-i-mail"/></svg></span>
+              <span><small>Email</small><strong>Scrie-ne un email</strong></span>
+            </a>
+          </li>
+          <li class="ct-node ct-node-2">
+            <a href="https://t.me/layraaao" target="_blank" rel="noopener noreferrer" data-node="2">
+              <span class="ct-node-ico" aria-hidden="true"><svg><use href="#ct-i-tg"/></svg></span>
+              <span><small>Telegram</small><strong>Mesaj rapid</strong></span>
+            </a>
+          </li>
+          <li class="ct-node ct-node-3">
+            <a href="https://wa.me/37378443428" target="_blank" rel="noopener noreferrer" data-node="3">
+              <span class="ct-node-ico" aria-hidden="true"><svg><use href="#ct-i-wa"/></svg></span>
+              <span><small>WhatsApp</small><strong>Scrie-ne direct</strong></span>
+            </a>
+          </li>
+        </ul>
 
-
-
-    <section class="contact-cta reveal">
-      <h2>Site-ul tău premium începe aici.</h2>
-      <p>Un singur mesaj poate fi începutul transformării brandului tău.</p>
+        <div class="ew-floor" aria-hidden="true"></div>
+        <button class="ew-pause ct-pause" type="button" data-ct-pause>
+          <span class="ew-pause-ico" aria-hidden="true"></span>
+          <span data-ct-pause-label>Oprește animația</span>
+        </button>
+      </div>
     </section>
 
+    <!-- FORMULAR -->
+    <section class="section ct-main" id="formular" aria-labelledby="ct-form-title">
+      <div class="ct-form-col">
+        <div class="ct-head">
+          <p class="label">Elevate Web</p>
+          <h2 id="ct-form-title">Începe-ți proiectul astăzi.</h2>
+        </div>
+
+        <form class="contact-form ct-form ew-window" data-ct-form>
+          <div class="ct-progress" aria-hidden="true">
+            <div class="ct-progress-top">
+              <span>Cererea ta</span>
+              <span><b data-ct-count>0</b>/6 completate</span>
+            </div>
+            <div class="ct-progress-bar"><span data-ct-bar></span></div>
+          </div>
+
+          <div class="form-row">
+            <label class="ct-field">
+              <span class="ct-label">Nume <em>*</em></span>
+              <input type="text" name="name" placeholder="Numele Tău" autocomplete="name" required>
+            </label>
+            <label class="ct-field">
+              <span class="ct-label">Email <em>*</em></span>
+              <input type="email" name="email" placeholder="Emailul Tău" autocomplete="email" required>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="ct-field">
+              <span class="ct-label">Telefon</span>
+              <input type="tel" name="phone" placeholder="Număr de Telefon" autocomplete="tel">
+            </label>
+            <label class="ct-field ct-select">
+              <span class="ct-label">Serviciu <em>*</em></span>
+              <select name="service" required>
+                <option value="">Alege Serviciul</option>
+                <option>Site Premium</option>
+                <option>Landing Page</option>
+                <option>Magazin Online</option>
+                <option>Redesign de Site</option>
+                <option>Optimizare SEO</option>
+                <option>Branding</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset class="ct-budget">
+            <legend class="ct-label">Buget proiect <em>*</em></legend>
+            <label class="ct-field ct-select">
+              <span class="ct-sr">Buget Proiect</span>
+              <select name="budget" required data-ct-budget>
+                <option value="">Buget Proiect</option>
+                <option>&euro;100 &ndash; &euro;250</option>
+                <option>&euro;300 &ndash; &euro;700</option>
+                <option>&euro;800 &ndash; &euro;2000+</option>
+                <option>Nu sunt sigur încă</option>
+              </select>
+            </label>
+            <a class="ct-hint-link" href="/pricing/#calculator">Nu știi încă bugetul? Folosește calculatorul de preț<svg aria-hidden="true"><use href="#ct-i-arrow"/></svg></a>
+          </fieldset>
+
+          <label class="ct-field">
+            <span class="ct-label">Mesaj <em>*</em> <small data-ct-chars></small></span>
+            <textarea name="message" placeholder="Spune-ne despre proiectul tău..." maxlength="2000" required></textarea>
+          </label>
+
+          <p class="ct-error" data-ct-error role="alert"></p>
+
+          <button type="submit" class="btn gold ct-submit">Trimite Mesajul</button>
+
+          <div class="alt-contact-buttons">
+            <button type="button" id="whatsappSend" class="btn outline ct-alt"><svg aria-hidden="true"><use href="#ct-i-wa"/></svg>Trimite pe WhatsApp</button>
+            <button type="button" id="telegramSend" class="btn outline ct-alt"><svg aria-hidden="true"><use href="#ct-i-tg"/></svg>Trimite pe Telegram</button>
+          </div>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="ct-side" aria-label="Date de contact">
+        <div class="ct-preview ew-window" data-ew-tilt-card>
+          <div class="ct-preview-top">
+            <span class="ct-preview-avatar" aria-hidden="true">EW</span>
+            <span><strong>Previzualizare mesaj</strong><small>Așa ajunge mesajul tău la noi</small></span>
+            <span class="ct-preview-live" aria-hidden="true">Live</span>
+          </div>
+          <div class="ct-bubble">
+            <p data-ct-preview>Salut! Vreau să încep un proiect.</p>
+            <span class="ct-bubble-hint" data-ct-hint>Completează formularul și mesajul se scrie aici.</span>
+          </div>
+        </div>
+
+        <ul class="ct-info">
+          <li>
+            <span class="ct-info-ico" aria-hidden="true"><svg><use href="#ct-i-mail"/></svg></span>
+            <span><strong>Email</strong><a href="mailto:elevateweb26.1@gmail.com">elevateweb26.1@<wbr>gmail.com</a></span>
+            <button type="button" class="ct-copy" data-ct-copy="elevateweb26.1@gmail.com" aria-label="Copiază adresa de email"><svg aria-hidden="true"><use href="#ct-i-copy"/></svg><span>Copiază</span></button>
+          </li>
+          <li>
+            <span class="ct-info-ico" aria-hidden="true"><svg><use href="#ct-i-phone"/></svg></span>
+            <span><strong>Telefon</strong><a href="tel:+37378443428">+373 784 43 428</a></span>
+            <button type="button" class="ct-copy" data-ct-copy="+37378443428" aria-label="Copiază numărul de telefon"><svg aria-hidden="true"><use href="#ct-i-copy"/></svg><span>Copiază</span></button>
+          </li>
+          <li>
+            <span class="ct-info-ico" aria-hidden="true"><svg><use href="#ct-i-pin"/></svg></span>
+            <span><strong>Locație</strong><span>Moldova / Internațional</span></span>
+          </li>
+          <li>
+            <span class="ct-info-ico" aria-hidden="true"><svg><use href="#ct-i-clock"/></svg></span>
+            <span><strong>Program</strong><span>Luni &ndash; Vineri | 09:00 &ndash; 18:00</span></span>
+          </li>
+        </ul>
+
+        <div class="ct-social">
+          <a href="https://www.instagram.com/lay.raaao.__?igsh=MjloenowM2YybDFn&utm_source=qr" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ct-i-ig"/></svg>Instagram</a>
+          <a href="https://www.linkedin.com/in/laura-volcovschi-266a45343?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ct-i-in"/></svg>LinkedIn</a>
+          <a href="https://t.me/layraaao" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#ct-i-tg"/></svg>Telegram</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- TELEGRAM -->
+    <section class="section ct-tg" aria-labelledby="ct-tg-title">
+      <div class="ct-tg-panel ew-window">
+        <div class="ct-tg-copy">
+          <p class="label">Telegram</p>
+          <h2 id="ct-tg-title">Contactează-ne mai rapid.</h2>
+          <p>
+            Ne poți scrie direct pe Telegram pentru discuții rapide despre proiect,
+            întrebări și detalii de colaborare.
+          </p>
+          <a href="https://t.me/layraaao" target="_blank" rel="noopener noreferrer" class="btn outline">Deschide Telegram</a>
+        </div>
+
+        <figure class="ct-qr">
+          <div class="ct-qr-frame">
+            <img src="/images/telegram-qr.svg" width="290" height="290" alt="Cod QR Telegram Elevate Web" loading="lazy" decoding="async">
+            <span class="ct-qr-scan" aria-hidden="true"></span>
+            <i class="ct-qr-corner" aria-hidden="true"></i><i class="ct-qr-corner" aria-hidden="true"></i><i class="ct-qr-corner" aria-hidden="true"></i><i class="ct-qr-corner" aria-hidden="true"></i>
+          </div>
+          <figcaption>Cod QR Telegram</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="ew-cta-wrap">
+      <div class="ew-cta ew-window">
+        <div class="ew-cta-fx" aria-hidden="true">
+          <span class="ew-cta-orb"></span>
+          <span class="ew-cta-ring"></span>
+          <span class="ew-cta-grid"></span>
+          <span class="ew-cta-stars"></span>
+        </div>
+
+        <div class="ew-cta-main">
+          <p class="label">Următorul pas</p>
+          <h2>Site-ul tău premium începe <span class="ew-cta-key">aici.</span></h2>
+          <p>Un singur mesaj poate fi începutul transformării brandului tău.</p>
+          <div class="agency-actions">
+            <a href="#formular" class="btn gold ew-magnetic">Scrie-ne acum</a>
+            <a href="/pricing/" class="btn outline ew-magnetic">Vezi prețurile</a>
+          </div>
+          <ol class="ew-cta-steps">
+            <li><b>01</b> Ne scrii sau ne suni</li>
+            <li><b>02</b> Discutăm proiectul</li>
+            <li><b>03</b> Primești oferta personalizată</li>
+          </ol>
+        </div>
+
+        <aside class="ew-cta-card" aria-label="Contact rapid">
+          <p class="ew-cta-card-title">Contact rapid</p>
+          <a class="ew-cta-link" href="tel:+37378443428">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ct-i-phone"/></svg></span>
+            <span><small>Telefon</small><strong>+373 78 443 428</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="mailto:elevateweb26.1@gmail.com">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ct-i-mail"/></svg></span>
+            <span><small>Email</small><strong>elevateweb26.1@<wbr>gmail.com</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="https://wa.me/37378443428" target="_blank" rel="noopener noreferrer">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#ct-i-wa"/></svg></span>
+            <span><small>WhatsApp</small><strong>Scrie-ne direct</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="ew-cta-loc">Moldova / Internațional</p>
+        </aside>
+      </div>
+      <div class="ew-floor" aria-hidden="true"></div>
+    </section>
   </main>
 
   <footer>
@@ -192,14 +375,7 @@
   </footer>
 
   <script src="/script.js"></script>
+  <script type="module" src="/hero-3d.js?v=2"></script>
+  <script type="module" src="/contact/contact.js?v=1"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-

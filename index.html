@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://elevateweb.md/images/elevateweb.jpg">
   <link rel="stylesheet" href="/style.css?v=38" />
   <link rel="stylesheet" href="/hero-3d.css?v=3" />
+  <link rel="stylesheet" href="/home.css?v=1" />
   <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -163,57 +164,97 @@
       </div>
     </section>
 
-    <section class="agency-intro section reveal">
-      <div>
-        <p class="label">Ce facem</p>
-        <h2>Transformăm ideea ta într-un site care inspiră încredere.</h2>
+    <!-- Ce facem: text + pagina „aglomerat / clar” + cifrele -->
+    <section class="section hm-sec hm-intro" aria-labelledby="hm-intro-title">
+      <div class="hm-bento">
+        <div class="hm-tile hm-tile-copy">
+          <p class="label">Ce facem</p>
+          <h2 id="hm-intro-title">Transformăm ideea ta într-un site care <span class="hm-gold">inspiră încredere.</span></h2>
+          <p>
+            Punem în față oferta, imaginea brandului și o cale rapidă spre contact.
+            Fără secțiuni inutile, fără texte lungi care obosesc vizitatorul.
+          </p>
+          <ul class="hm-legend" aria-label="Ce punem în față">
+            <li data-hm-zone="offer">Oferta</li>
+            <li data-hm-zone="brand">Imaginea brandului</li>
+            <li data-hm-zone="cta">Contact rapid</li>
+          </ul>
+        </div>
+
+        <div class="hm-tile hm-tile-focus" data-hm-focus data-mode="clear">
+          <div class="hm-focus-bar">
+            <span class="hm-focus-cap">Aceeași pagină</span>
+            <div class="hm-toggle" role="group" aria-label="Compară o pagină aglomerată cu una clară">
+              <button type="button" class="hm-toggle-btn" data-hm-mode="busy" aria-pressed="false">Aglomerat</button>
+              <button type="button" class="hm-toggle-btn" data-hm-mode="clear" aria-pressed="true">Clar</button>
+              <span class="hm-toggle-thumb" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <div class="hm-page" aria-hidden="true">
+            <span class="hm-p-nav"><i class="hm-p-logo"></i><span class="hm-p-links"><i></i><i></i><i></i><i class="hm-c-link"></i><i class="hm-c-link"></i><i class="hm-c-link"></i><i class="hm-c-link"></i></span></span>
+            <span class="hm-c hm-c-ad"></span>
+            <span class="hm-z hm-z-offer"><i class="m-t1"></i><i class="m-t2"></i><i class="m-t3"></i><b class="hm-tag">Oferta</b></span>
+            <span class="hm-z hm-z-brand"><i class="m-sun"></i><i class="m-mark"></i><b class="hm-tag">Brand</b></span>
+            <span class="hm-z hm-z-cta"><i class="m-dot"></i><i class="m-ln"></i><b class="hm-tag">Contact</b></span>
+            <span class="hm-c hm-c-text"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hm-c hm-c-side"><i></i><i></i><i></i><i></i></span>
+            <span class="hm-c hm-c-pop"><i class="m-x"></i><i class="m-l1"></i><i class="m-l2"></i><i class="m-b"></i></span>
+            <span class="hm-c hm-c-chat"></span>
+            <span class="hm-c hm-c-cookie"><i></i><i></i></span>
+          </div>
+        </div>
+
+        <ul class="agency-stats hm-stats">
+          <li class="hm-stat">
+            <strong>1-3</strong>
+            <p>zile pentru direcția inițială</p>
+            <span class="hm-viz hm-viz-days" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </li>
+          <li class="hm-stat">
+            <strong>7-14</strong>
+            <p>zile pentru un site standard</p>
+            <span class="hm-viz hm-viz-range" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="hm-range"></b></span>
+          </li>
+          <li class="hm-stat">
+            <strong>100%</strong>
+            <p>responsive pentru mobil</p>
+            <span class="hm-viz hm-viz-devices" aria-hidden="true"><i class="m-desk"></i><i class="m-tab"></i><i class="m-phone"></i></span>
+          </li>
+          <li class="hm-stat">
+            <strong>SEO</strong>
+            <p>bază inclusă în structură</p>
+            <span class="hm-viz hm-viz-seo" aria-hidden="true"><i>&lt;title&gt;</i><i>meta</i><i>h1</i></span>
+          </li>
+        </ul>
       </div>
-      <p>
-        Punem în față oferta, imaginea brandului și o cale rapidă spre contact.
-        Fără secțiuni inutile, fără texte lungi care obosesc vizitatorul.
-      </p>
     </section>
 
-    <section class="agency-stats section reveal">
-      <div>
-        <strong>1-3</strong>
-        <p>zile pentru direcția inițială</p>
-      </div>
-      <div>
-        <strong>7-14</strong>
-        <p>zile pentru un site standard</p>
-      </div>
-      <div>
-        <strong>100%</strong>
-        <p>responsive pentru mobil</p>
-      </div>
-      <div>
-        <strong>SEO</strong>
-        <p>bază inclusă în structură</p>
-      </div>
-    </section>
-
-    <section class="clients-showcase section reveal" aria-labelledby="clients-title">
-      <span class="clients-chevron" aria-hidden="true"></span>
-
-      <div class="clients-heading">
+    <!-- Clienți: aceleași carduri, cu lumină care urmărește cursorul -->
+    <section class="clients-showcase section hm-sec hm-clients" aria-labelledby="clients-title">
+      <div class="clients-heading hm-head hm-head-center">
         <p class="label">Clienții noștri</p>
         <h2 id="clients-title">Branduri pentru care construim prezență online.</h2>
-        <span class="clients-divider" aria-hidden="true"></span>
       </div>
 
-      <div class="clients-grid">
+      <div class="clients-grid hm-clients-grid" data-hm-spot>
         <a class="client-logo-card client-logo-card-primary" href="https://millory-new-git-main-elevate-studio-md.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul Millory">
           <span class="client-logo-text">Millory</span>
           <small>Site catalog</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="client-logo-card client-logo-card-primary client-logo-card-image" href="https://myskin.md/?gad_source" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul MySkin">
-          <img src="/images/myskin-logo.webp" alt="myskin Asian Cosmetics">
+          <img src="/images/myskin-logo.webp" alt="myskin Asian Cosmetics" loading="lazy" decoding="async">
           <small>myskin.md</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="client-logo-card client-logo-card-primary client-logo-card-cosmetic" href="https://cosmeticshop.md/" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul Cosmetic Shop">
           <span class="client-logo-text">Cosmetic Shop</span>
           <small>cosmeticshop.md</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="client-logo-card client-logo-card-primary client-logo-card-kv" href="https://kvbarbershop.com/ga?utm_source=google&amp;utm" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul KV Barbershop">
           <span class="kv-logo-wrap" aria-hidden="true">
@@ -221,6 +262,8 @@
             <span class="kv-wordmark">KV Barbershop</span>
           </span>
           <small>kvbarbershop.com</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="client-logo-card client-logo-card-primary client-logo-card-blu" href="https://smile.bluclinic.md/dinti-ficsi-pe-implanturi-page?utm" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul bluClinic">
           <span class="blu-logo-wrap" aria-hidden="true">
@@ -228,6 +271,8 @@
             <span><b>blu</b>Clinic</span>
           </span>
           <small>bluclinic.md</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a class="client-logo-card client-logo-card-primary client-logo-card-dent" href="https://dentexpert.md/ro/stomatologie/despre-clinica-dentexpe" target="_blank" rel="noopener noreferrer" aria-label="Deschide site-ul Dent Expert">
           <span class="dent-logo-wrap" aria-hidden="true">
@@ -238,66 +283,194 @@
             </span>
           </span>
           <small>dentexpert.md</small>
+          <span class="hm-glow" aria-hidden="true"></span>
+          <svg class="hm-ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
       </div>
 
       <p class="clients-note">Și proiecte noi în lansare.</p>
-      <span class="clients-chevron clients-chevron-bottom" aria-hidden="true"></span>
     </section>
 
-    <section class="section reveal">
-      <p class="label">Servicii</p>
-      <h2>Alegi formatul potrivit pentru etapa afacerii tale.</h2>
+    <!-- Servicii: trei formate, fiecare cu o mini-machetă animată -->
+    <section class="section hm-sec hm-services" aria-labelledby="hm-svc-title">
+      <div class="hm-head">
+        <div>
+          <p class="label">Servicii</p>
+          <h2 id="hm-svc-title">Alegi formatul potrivit pentru etapa afacerii tale.</h2>
+        </div>
+        <a class="hm-head-link" href="/services/">Vezi toate serviciile<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
 
-      <div class="agency-service-grid">
-        <article>
-          <span>01</span>
-          <h3>Landing page</h3>
-          <p>O pagină clară pentru o ofertă, campanie sau serviciu principal.</p>
-          <a href="/contact/">Solicită ofertă</a>
+      <div class="hm-svc-grid">
+        <article class="hm-svc" data-hm-svc data-ew-tilt-card>
+          <div class="hm-mock hm-mock-lp" aria-hidden="true">
+            <span class="hm-mock-bar"><i></i><i></i><i></i><b></b></span>
+            <span class="hm-mock-view">
+              <span class="hm-lp">
+                <span class="hm-lp-hero"><i class="m-t1"></i><i class="m-t2"></i><i class="m-t3"></i><i class="m-cta"></i></span>
+                <span class="hm-lp-img"></span>
+                <span class="hm-lp-feat"><i></i><i></i><i></i></span>
+                <span class="hm-lp-quote"><i></i><i></i></span>
+                <span class="hm-lp-final"><i class="m-t2"></i><i class="m-cta"></i></span>
+              </span>
+              <span class="hm-lp-thumb"></span>
+            </span>
+          </div>
+          <div class="hm-svc-body">
+            <span class="hm-svc-num">01</span>
+            <h3>Landing page</h3>
+            <p>O pagină clară pentru o ofertă, campanie sau serviciu principal.</p>
+            <a class="hm-svc-link" href="/contact/">Solicită ofertă<span class="hm-sr"> pentru landing page</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </article>
 
-        <article>
-          <span>02</span>
-          <h3>Site business</h3>
-          <p>Mai multe pagini pentru prezentarea companiei, serviciilor și contactului.</p>
-          <a href="/contact/">Solicită ofertă</a>
+        <article class="hm-svc" data-hm-svc data-ew-tilt-card>
+          <div class="hm-mock hm-mock-biz" aria-hidden="true">
+            <span class="hm-mock-bar"><i></i><i></i><i></i><b></b></span>
+            <span class="hm-mock-view">
+              <span class="hm-biz-nav"><i class="m-logo"></i><span class="m-tabs"><i></i><i></i><i></i><b class="m-ind"></b></span></span>
+              <span class="hm-biz-page p1"><i class="m-img"></i><span class="m-txt"><i></i><i></i><i></i><i class="m-btn"></i></span></span>
+              <span class="hm-biz-page p2"><i></i><i></i><i></i></span>
+              <span class="hm-biz-page p3"><i class="m-map"><b></b></i><span class="m-form"><i></i><i></i><i class="m-btn"></i></span></span>
+            </span>
+          </div>
+          <div class="hm-svc-body">
+            <span class="hm-svc-num">02</span>
+            <h3>Site business</h3>
+            <p>Mai multe pagini pentru prezentarea companiei, serviciilor și contactului.</p>
+            <a class="hm-svc-link" href="/contact/">Solicită ofertă<span class="hm-sr"> pentru site business</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </article>
 
-        <article>
-          <span>03</span>
-          <h3>Magazin online</h3>
-          <p>Catalog, produse, structură de comandă și experiență potrivită pentru vânzare.</p>
-          <a href="/contact/">Solicită ofertă</a>
+        <article class="hm-svc" data-hm-svc data-ew-tilt-card>
+          <div class="hm-mock hm-mock-shop" aria-hidden="true">
+            <span class="hm-mock-bar"><i></i><i></i><i></i><b></b></span>
+            <span class="hm-mock-view">
+              <span class="hm-shop-nav"><i class="m-logo"></i><span class="m-cart"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 1.9-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b class="m-badge"><span class="m-digits"><i>1</i><i>2</i><i>3</i></span></b></span></span>
+              <span class="hm-shop-grid">
+                <span class="m-prod"><i class="m-img"></i><i class="m-ln"></i><i class="m-price"></i><i class="m-add"></i></span>
+                <span class="m-prod"><i class="m-img"></i><i class="m-ln"></i><i class="m-price"></i><i class="m-add"></i></span>
+                <span class="m-prod"><i class="m-img"></i><i class="m-ln"></i><i class="m-price"></i><i class="m-add"></i></span>
+              </span>
+              <span class="hm-shop-fly"></span>
+            </span>
+          </div>
+          <div class="hm-svc-body">
+            <span class="hm-svc-num">03</span>
+            <h3>Magazin online</h3>
+            <p>Catalog, produse, structură de comandă și experiență potrivită pentru vânzare.</p>
+            <a class="hm-svc-link" href="/contact/">Solicită ofertă<span class="hm-sr"> pentru magazin online</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section agency-process reveal">
-      <div>
+    <!-- Cum lucrăm: site-ul se construiește etapă cu etapă -->
+    <section class="section hm-sec hm-process is-off" aria-labelledby="hm-process-title" data-hm-process>
+      <div class="hm-process-head">
         <p class="label">Cum lucrăm</p>
-        <h2>Un proces simplu, vizibil și ușor de urmărit.</h2>
+        <h2 id="hm-process-title">Un proces simplu, vizibil și ușor de urmărit.</h2>
       </div>
 
-      <div class="process-list">
-        <div><strong>01</strong> Discutăm obiectivul și ce trebuie să vândă site-ul.</div>
-        <div><strong>02</strong> Stabilim structura, textele și direcția vizuală.</div>
-        <div><strong>03</strong> Construim site-ul responsive și îl pregătim pentru lansare.</div>
-        <div><strong>04</strong> Testăm, ajustăm și îți oferim accesul final.</div>
+      <ol class="hm-steps" data-hm-steps>
+        <li><button type="button" class="hm-step" data-hm-step="0" aria-current="step"><b>01</b><span>Discutăm obiectivul și ce trebuie să vândă site-ul.</span><span class="hm-step-bar" aria-hidden="true"><span></span></span></button></li>
+        <li><button type="button" class="hm-step" data-hm-step="1"><b>02</b><span>Stabilim structura, textele și direcția vizuală.</span><span class="hm-step-bar" aria-hidden="true"><span></span></span></button></li>
+        <li><button type="button" class="hm-step" data-hm-step="2"><b>03</b><span>Construim site-ul responsive și îl pregătim pentru lansare.</span><span class="hm-step-bar" aria-hidden="true"><span></span></span></button></li>
+        <li><button type="button" class="hm-step" data-hm-step="3"><b>04</b><span>Testăm, ajustăm și îți oferim accesul final.</span><span class="hm-step-bar" aria-hidden="true"><span></span></span></button></li>
+      </ol>
+
+      <div class="hm-build-wrap">
+        <div class="hm-build" data-hm-build data-stage="0" aria-hidden="true">
+          <div class="hm-win ew-window">
+            <div class="hm-win-bar">
+              <span class="hm-win-dots"><i></i><i></i><i></i></span>
+              <span class="hm-win-url"><i class="hm-win-lock"></i>site-ul-tau.md</span>
+              <span class="hm-win-live">Live</span>
+            </div>
+            <div class="hm-win-view">
+              <span class="hm-chat">
+                <span class="hm-bub hm-bub-in"><i></i><i></i></span>
+                <span class="hm-bub hm-bub-out"><i></i><i></i></span>
+                <span class="hm-bub hm-bub-in hm-bub-short"><i></i></span>
+                <span class="hm-goal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span><i></i><i></i></span></span>
+              </span>
+              <span class="hm-site hm-site-wire">
+                <span class="hm-s-nav"><i class="m-logo"></i><i></i><i></i><i></i></span>
+                <span class="hm-s-hero"><i class="m-h1"></i><i class="m-h1 m-short"></i><i class="m-h2"></i><i class="m-btn"></i></span>
+                <span class="hm-s-img"><i></i></span>
+                <span class="hm-s-cards"><i></i><i></i><i></i></span>
+              </span>
+              <span class="hm-site hm-site-real">
+                <span class="hm-s-nav"><i class="m-logo"></i><i></i><i></i><i></i></span>
+                <span class="hm-s-hero"><i class="m-h1"></i><i class="m-h1 m-short"></i><i class="m-h2"></i><i class="m-btn"></i></span>
+                <span class="hm-s-img"><i></i></span>
+                <span class="hm-s-cards"><i></i><i></i><i></i></span>
+              </span>
+            </div>
+          </div>
+          <span class="hm-kit"><span class="hm-sw"><i></i><i></i><i></i></span><span class="hm-aa">Aa</span></span>
+          <span class="hm-phone"><i class="m-notch"></i><i class="m-img"></i><i class="m-h1"></i><i class="m-h2"></i><i class="m-btn"></i></span>
+          <span class="hm-check">
+            <span class="hm-ck"><i></i><b></b></span>
+            <span class="hm-ck"><i></i><b></b></span>
+            <span class="hm-ck"><i></i><b></b></span>
+            <span class="hm-key"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M14 9l2 2"/></svg>Acces final</span>
+          </span>
+        </div>
+        <div class="ew-floor" aria-hidden="true"></div>
+        <button class="ew-pause hm-pause" type="button" data-hm-pause>
+          <span class="ew-pause-ico" aria-hidden="true"></span>
+          <span data-hm-pause-label>Oprește animația</span>
+        </button>
       </div>
     </section>
 
-    <section class="agency-contact reveal">
-      <div>
-        <p class="label">Contact rapid</p>
-        <h2>Vrei să vezi cum poate arăta site-ul tău?</h2>
-        <p>Scrie-ne câteva detalii și îți recomandăm structura potrivită.</p>
+    <!-- Contact rapid (blocul comun de final) -->
+    <section class="ew-cta-wrap hm-cta" aria-labelledby="hm-cta-title">
+      <div class="ew-cta ew-window">
+        <div class="ew-cta-fx" aria-hidden="true">
+          <span class="ew-cta-orb"></span>
+          <span class="ew-cta-ring"></span>
+          <span class="ew-cta-grid"></span>
+          <span class="ew-cta-stars"></span>
+        </div>
+
+        <div class="ew-cta-main">
+          <p class="label">Contact rapid</p>
+          <h2 id="hm-cta-title">Vrei să vezi cum poate arăta <span class="ew-cta-key">site-ul tău?</span></h2>
+          <p>Scrie-ne câteva detalii și îți recomandăm structura potrivită.</p>
+          <div class="agency-actions">
+            <a href="/contact/" class="btn gold ew-magnetic">Scrie-ne detaliile</a>
+            <a href="/pricing/" class="btn outline ew-magnetic">Vezi prețurile</a>
+          </div>
+          <ol class="ew-cta-steps">
+            <li><b>01</b> Ne scrii câteva detalii</li>
+            <li><b>02</b> Analizăm ce îți trebuie</li>
+            <li><b>03</b> Primești structura potrivită</li>
+          </ol>
+        </div>
+
+        <aside class="ew-cta-card" aria-label="Canale directe">
+          <p class="ew-cta-card-title">Canale directe</p>
+          <a class="ew-cta-link" href="tel:+37378443428">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><small>Telefon</small><strong>+373 78 443 428</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="mailto:elevateweb26.1@gmail.com">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+            <span><small>Email</small><strong>elevateweb26.1@<wbr>gmail.com</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="ew-cta-link" href="https://t.me/layraaao" target="_blank" rel="noopener noreferrer">
+            <span class="ew-cta-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3.1-15.6c.2-1-.8-1.8-1.9-1.3z"/><path d="m7.5 14.1 10-7.1-7.6 8.6"/></svg></span>
+            <span><small>Telegram</small><strong>Scrie-ne pe Telegram</strong></span>
+            <svg class="ew-cta-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="ew-cta-loc">Moldova / Internațional</p>
+        </aside>
       </div>
-      <div class="contact-actions">
-        <a href="tel:+37378443428">+373 78 443 428</a>
-        <a href="mailto:elevateweb26.1@gmail.com">elevateweb26.1@gmail.com</a>
-        <a href="https://t.me/layraaao" target="_blank" rel="noopener noreferrer">Telegram</a>
-      </div>
+      <div class="ew-floor" aria-hidden="true"></div>
     </section>
   </main>
 
@@ -321,5 +494,6 @@
 
   <script src="/script.js"></script>
   <script type="module" src="/hero-3d.js?v=2"></script>
+  <script type="module" src="/home.js?v=1"></script>
 </body>
 </html>
