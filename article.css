@@ -83,90 +83,239 @@
 .ar-doc-3{ transform:translate3d(34px, -30px, -80px); opacity:.45; }
 .ar-doc-2{ transform:translate3d(17px, -15px, -40px); opacity:.7; }
 
+/* foaia din față: cuprinsul real al paginii, bifat pe rând.
+   Mărimile din interior sunt în cqi (procente din lățimea foii), ca totul să încapă la orice lățime.
+   E text adevărat, nu bare gri: rămâne vizibil și când browserul „întunecă forțat” paginile. */
 .ar-doc-1{
+  container-type:inline-size;
   display:flex;
   flex-direction:column;
-  gap:12px;
-  padding:28px 26px;
-  border-radius:20px;
+  padding:6.2% 5.6% 5.4%;
   transform:translateZ(0);
+  color:rgba(247,241,230,0.9);
+  font:500 13px/1.25 'Inter', 'Inter Fallback', sans-serif;
+  --s:1; /* mărimea textului: pe ecranele mici crește (vezi Responsive) */
 }
+
+.ar-doc-1 > * + *{ margin-top:2.9cqi; }
 
 .ar-doc-head{
   display:flex;
   align-items:center;
-  gap:12px;
-  margin-bottom:8px;
+  gap:3.4cqi;
+  margin-bottom:1.4cqi;
 }
 
 .ar-seal{
   display:grid;
   place-items:center;
   flex:0 0 auto;
-  width:52px;
-  height:52px;
+  width:calc(12.6cqi * var(--s));
+  height:calc(12.6cqi * var(--s));
   border:1px solid rgba(224,199,131,0.6);
-  border-radius:15px;
+  border-radius:28%;
   background:radial-gradient(circle at 35% 30%, rgba(255,244,214,0.3), rgba(200,164,93,0.12) 60%);
   color:var(--gold-soft);
   box-shadow:0 0 30px rgba(224,199,131,0.25);
 }
 
-.ar-seal svg{ width:26px; height:26px; }
+.ar-seal svg{ width:52%; height:52%; }
 
-.ar-doc-title{ display:grid; gap:7px; flex:1 1 auto; }
+.ar-doc-title{ display:grid; gap:1.4cqi; min-width:0; }
 
-.ar-line{
-  display:block;
-  height:8px;
-  border-radius:6px;
-  background:rgba(247,241,230,0.12);
+.ar-doc-title b{
+  overflow:hidden;
+  color:#F7F1E6;
+  font-size:calc(4.4cqi * var(--s));
+  font-weight:800;
+  line-height:1.15;
+  letter-spacing:-0.01em;
+  white-space:nowrap;
+  text-overflow:ellipsis;
 }
 
-.ar-line.is-gold{ background:linear-gradient(90deg, rgba(224,199,131,0.75), rgba(224,199,131,0.2)); height:10px; }
-.ar-w90{ width:90%; } .ar-w80{ width:80%; } .ar-w70{ width:70%; } .ar-w60{ width:60%; } .ar-w50{ width:50%; } .ar-w40{ width:40%; }
+.ar-doc-title small{
+  color:var(--gold-soft);
+  font-size:max(8px, calc(2.4cqi * var(--s)));
+  font-weight:700;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+}
 
-.ar-doc-row{
+/* rândurile își împart înălțimea foii, oricâte ar fi */
+.ar-doc-list{
   display:flex;
-  align-items:center;
-  gap:10px;
+  flex:1 1 auto;
+  flex-direction:column;
+  gap:1.1cqi;
+  min-height:0;
+  margin-right:0;
+  margin-bottom:0;
+  margin-left:0;
+  padding:0;
+  list-style:none;
 }
 
-.ar-doc-row .ar-line{ flex:1 1 auto; }
+.ar-doc-list li{
+  position:relative;
+  display:flex;
+  flex:1 1 0;
+  align-items:center;
+  gap:2.9cqi;
+  min-height:0;
+  padding:0 2.6cqi;
+  border-radius:2.6cqi;
+  background:linear-gradient(90deg, rgba(247,241,230,0.055), rgba(247,241,230,0.012));
+  font-size:calc(3.4cqi * var(--s));
+}
+
+/* lumina care trece pe rând peste secțiuni, ca la citire (primul tur le bifează) */
+.ar-doc-list li::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:linear-gradient(90deg, rgba(224,199,131,0.22), rgba(224,199,131,0.04) 75%);
+  box-shadow:inset 0 0 0 1px rgba(224,199,131,0.25);
+  opacity:0;
+  pointer-events:none;
+}
+
+.ar-doc-num{
+  flex:0 0 auto;
+  min-width:1.9em;
+  color:var(--gold-soft);
+  font-size:0.76em;
+  font-weight:700;
+  letter-spacing:0.08em;
+  font-variant-numeric:tabular-nums;
+}
+
+.ar-doc-txt{
+  flex:1 1 auto;
+  min-width:0;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+}
+
+/* pe blog: titlul criteriului și o descriere scurtă (cel mult două rânduri) */
+.ar-doc-txt b{
+  display:block;
+  overflow:hidden;
+  color:#F7F1E6;
+  font-weight:650;
+  text-overflow:ellipsis;
+}
+
+.ar-doc-txt small{
+  display:-webkit-box;
+  margin-top:0.3em;
+  overflow:hidden;
+  color:rgba(247,241,230,0.6);
+  font-size:0.8em;
+  line-height:1.35;
+  white-space:normal;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
 
 .ar-tick{
   display:grid;
   place-items:center;
   flex:0 0 auto;
-  width:22px;
-  height:22px;
-  border-radius:7px;
+  width:1.55em;
+  height:1.55em;
   border:1px solid rgba(224,199,131,0.5);
+  border-radius:0.45em;
+  background:radial-gradient(circle at 30% 30%, rgba(224,199,131,0.3), rgba(224,199,131,0.08));
   color:var(--gold-soft);
 }
 
-.ar-tick svg{ width:13px; height:13px; stroke-width:2.6; }
+.ar-tick svg{ width:62%; height:62%; stroke-width:2.6; }
+
+/* pe telefon se văd primele șase secțiuni, plus câte mai sunt */
+.ar-doc-more{
+  display:none;
+  color:rgba(247,241,230,0.55);
+  font-size:calc(2.9cqi * var(--s));
+  font-weight:600;
+  letter-spacing:0.02em;
+}
+
+.ar-doc-progress{
+  display:block;
+  height:max(3px, 1cqi);
+  overflow:hidden;
+  border-radius:4px;
+  background:linear-gradient(90deg, rgba(247,241,230,0.12), rgba(247,241,230,0.06));
+}
+
+.ar-doc-progress i{
+  display:block;
+  height:100%;
+  border-radius:inherit;
+  background:linear-gradient(90deg, var(--gold-soft), var(--gold), #A8D4FF);
+  box-shadow:0 0 10px rgba(224,199,131,0.6);
+  transform-origin:left;
+}
+
+/* pe blog, în locul barei: scorul listei de verificare */
+.ar-doc-score{
+  display:flex;
+  align-items:center;
+  gap:3.4cqi;
+  padding:2.6cqi 3cqi;
+  border-radius:3cqi;
+  background:linear-gradient(90deg, rgba(224,199,131,0.15), rgba(224,199,131,0.03));
+  font-size:calc(3.4cqi * var(--s));
+}
+
+.ar-doc-ring{ position:relative; flex:0 0 auto; width:3.3em; height:3.3em; }
+.ar-doc-ring svg{ display:block; width:100%; height:100%; transform:rotate(-90deg); }
+.ar-doc-ring circle{ fill:none; stroke:rgba(247,241,230,0.14); stroke-width:3; }
+.ar-doc-ring circle + circle{ stroke:var(--gold-soft); stroke-linecap:round; stroke-dasharray:100; }
+
+.ar-doc-ring b{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  color:#F7F1E6;
+  font-size:0.8em;
+  font-weight:800;
+}
+
+.ar-doc-score > span:last-child{ display:grid; gap:0.3em; min-width:0; }
+.ar-doc-score strong{ color:#F7F1E6; font-weight:700; }
+.ar-doc-score small{ color:rgba(247,241,230,0.6); font-size:0.8em; }
 
 .ar-doc-foot{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-top:auto;
-  padding-top:16px;
-  border-top:1px solid rgba(247,241,230,0.08);
   color:rgba(247,241,230,0.6);
-  font:700 0.68rem/1 'Inter', sans-serif;
+  font-size:max(8px, calc(2.6cqi * var(--s)));
+  font-weight:700;
+  line-height:1;
   letter-spacing:0.16em;
   text-transform:uppercase;
 }
 
-.ar-doc-foot b{ color:var(--gold-soft); font-family:'Cinzel', serif; font-size:0.9rem; letter-spacing:0.04em; }
+.ar-doc-foot b{ color:var(--gold-soft); font-family:'Cinzel', serif; font-size:1.4em; letter-spacing:0.04em; }
 
 .ar-visual .ew-floor{ left:10%; right:10%; height:90px; }
 
 @media (prefers-reduced-motion: no-preference){
   .ar-docs{ animation:arDocIn 1.3s cubic-bezier(.16,1,.3,1) .2s both, arDocFloat 8s ease-in-out 1.5s infinite; }
-  .ar-tick{ animation:arTick .5s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(1s + var(--d, 0) * .25s); }
+  /* rândurile se bifează pe rând, iar bara (sau cercul, pe blog) se umple odată cu ele */
+  .ar-tick{ animation:arTick .45s cubic-bezier(.16,1,.3,1) both; animation-delay:calc(1.3s + var(--i, 0) * .55s); }
+  .ar-doc-list li::before{ animation:arRowLit 10s ease-in-out calc(1.3s + var(--i, 0) * .55s) 3; }
+  .ar-doc-progress i{ animation:arFill calc(var(--n, 9) * .55s) linear 1.3s both; }
+  .ar-doc-ring circle + circle{ animation:arRing calc(var(--n, 4) * .55s) linear 1.3s both; }
+  /* în afara ecranului stau pe loc (clasa vine din /article.js) */
+  .ew-hero.is-offscreen .ar-docs,
+  .ew-hero.is-offscreen .ar-doc-list li::before{ animation-play-state:paused; }
 }
 
 @keyframes arDocIn{
@@ -182,6 +331,23 @@
 @keyframes arTick{
   from{ transform:scale(0); opacity:0; }
   to{ transform:none; opacity:1; }
+}
+
+@keyframes arRowLit{
+  0%{ opacity:0; }
+  3%{ opacity:1; }
+  9%{ opacity:1; }
+  15%, 100%{ opacity:0; }
+}
+
+@keyframes arFill{
+  from{ transform:scaleX(0); }
+  to{ transform:none; }
+}
+
+@keyframes arRing{
+  from{ stroke-dashoffset:100; }
+  to{ stroke-dashoffset:0; }
 }
 
 /* ---------- Corpul: cuprins + conținut ---------- */
@@ -630,6 +796,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width:1000px){
   .ar-visual{ max-width:360px; }
+  .ar-doc-1{ --s:1.1; }
   .ar-layout{ grid-template-columns:1fr; gap:22px; }
   .ar-toc{
     position:relative;
@@ -669,6 +836,10 @@
 @media (max-width:640px){
   .ar-visual{ max-width:280px; padding-bottom:30px; }
   .ar-visual .ew-floor{ display:none; }
+  .ar-doc-1{ --s:1.3; }
+  .ar-doc-list li:nth-child(n+7){ display:none; }
+  .ar-doc-more{ display:block; }
+  .ar-doc-txt small{ -webkit-line-clamp:1; }
   .ar-checks,
   .ar-split,
   .ar-related{ grid-template-columns:1fr; }

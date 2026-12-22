@@ -5,16 +5,27 @@
    - timp estimat de citire
    - lista de verificare din articol
    - la tipărire: cuprinsul și toate răspunsurile apar deschise
+   - animațiile din hero stau pe loc când hero-ul nu e pe ecran
    ===================================================================== */
 
 const doc = document;
 const body = doc.querySelector("[data-ar-body]");
 
+initHeroPause();
 initReadTime();
 initProgress();
 initToc();
 initChecklist();
 initPrint();
+
+/* documentul care plutește, podiumul și titlul auriu: pe loc în afara ecranului (vezi CSS .is-offscreen) */
+function initHeroPause() {
+  const hero = doc.querySelector(".ar-hero");
+  if (!hero || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("is-offscreen", !entry.isIntersecting);
+  }).observe(hero);
+}
 
 function initReadTime() {
   const out = doc.querySelector("[data-ar-read]");
