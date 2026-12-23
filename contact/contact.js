@@ -3,8 +3,13 @@
    - statusul programului (ora Moldovei)
    - scena cu canalele de contact (pauză, oprire când nu e pe ecran)
    - formular: progres, previzualizarea mesajului, validare clară
-   Trimiterea propriu-zisă rămâne în /script.js (neatinsă).
+   - trimitere fără server: butoanele deschid Telegram / WhatsApp cu
+     mesajul din previzualizare deja scris (copierea în clipboard și
+     evenimentul „ew:sent” vin din /script.js)
    ===================================================================== */
+
+const TELEGRAM_LINK = "https://t.me/layraaao?text=";
+const WHATSAPP_LINK = "https://wa.me/37378443428?text=";
 
 const doc = document;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -129,6 +134,7 @@ function initForm() {
   const preview = doc.querySelector("[data-ct-preview]");
   const hint = doc.querySelector("[data-ct-hint]");
   const status = form.querySelector(".form-status");
+  const sendLinks = [...form.querySelectorAll("[data-ct-send]")];
 
   const labels = { name: "nume", email: "email", phone: "telefon", service: "serviciu", budget: "buget", message: "mesaj" };
 
@@ -143,7 +149,7 @@ function initForm() {
   preselect(f.service, params.get("serviciu"));
   preselect(f.budget, params.get("buget"));
 
-  // același text ca mesajul trimis pe WhatsApp / Telegram din /script.js
+  // textul din previzualizare = exact mesajul care pleacă pe Telegram / WhatsApp
   const buildMessage = () => {
     const v = (el) => (el ? el.value.trim() : "");
     const lines = ["Salut! Vreau să încep un proiect."];
@@ -164,12 +170,16 @@ function initForm() {
     all.forEach((el) => {
       const ok = el.value.trim() !== "" && el.validity.valid; // validity nu declanșează evenimente „invalid”
       el.classList.toggle("is-ok", ok);
-      if (ok) el.classList.remove("is-bad");
+      if (el.validity.valid) el.classList.remove("is-bad"); // și câmpurile opționale lăsate goale
     });
 
     const lines = buildMessage();
-    if (preview) preview.textContent = lines.join("\n");
+    const text = lines.join("\n");
+    if (preview) preview.textContent = text;
     if (hint) hint.textContent = lines.length === 1 ? "Completează formularul și mesajul se scrie aici." : "";
+    sendLinks.forEach((a) => {
+      a.href = (a.dataset.ewSend === "whatsapp" ? WHATSAPP_LINK : TELEGRAM_LINK) + encodeURIComponent(text);
+    });
 
     if (chars && f.message) {
       const n = f.message.value.length;
@@ -209,17 +219,28 @@ function initForm() {
     true
   );
 
-  // după trimiterea reușită (status setat de /script.js): mic efect de confirmare
-  if (status && "MutationObserver" in window) {
-    new MutationObserver(() => {
-      if (status.classList.contains("success")) {
-        form.classList.remove("is-sent");
-        void form.offsetWidth;
-        form.classList.add("is-sent");
-        setTimeout(update, 0);
-      }
-    }).observe(status, { attributes: true, attributeFilter: ["class"] });
-  }
+  // Telegram / WhatsApp: întâi verificăm câmpurile obligatorii
+  sendLinks.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      update(); // linkul are sigur ultimele date scrise
+      if (!form.reportValidity()) e.preventDefault(); // arată „Completează: …” și nu deschide chatul
+    })
+  );
+
+  // chatul se deschide (evenimentul vine din /script.js): confirmare și pasul următor
+  form.addEventListener("ew:sent", (e) => {
+    const d = e.detail || {};
+    const app = d.channel === "whatsapp" ? "WhatsApp" : "Telegram";
+    if (status) {
+      status.textContent =
+        `Se deschide ${app} cu mesajul tău gata scris. Apasă „Trimite” în chat ca să ajungă la noi.` +
+        (d.copied ? " L-am copiat și în clipboard, în caz că nu apare." : "");
+      status.className = "form-status success";
+    }
+    form.classList.remove("is-sent");
+    void form.offsetWidth;
+    form.classList.add("is-sent");
+  });
 }
 
 /* ---------- Copiere email / telefon ---------- */

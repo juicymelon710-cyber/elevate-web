@@ -3,6 +3,7 @@
    - roata uneltelor din hero (se rotește singură, click = deschide unealta)
    - tab-uri accesibile + link-uri #unealta (compatibile cu cele vechi)
    - 6 unelte care se actualizează pe loc
+   - butonul fiecărei unelte deschide Telegram cu rezultatul deja scris
    Dezactivare efecte: ?fx=off în URL.
    ===================================================================== */
 
@@ -15,6 +16,20 @@ const fxOff = new URLSearchParams(location.search).get("fx") === "off";
 const staticFx = reduceMotion || fxOff;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const fmtNum = (n) => Math.round(n).toLocaleString("ro-RO");
+
+/* mesajul gata scris pentru Telegram (rândurile goale se sar) */
+const TELEGRAM_LINK = "https://t.me/layraaao?text=";
+const sendLink = (key) => doc.querySelector(`[data-tl-send="${key}"]`);
+function setTelegram(link, lines) {
+  if (!link) return;
+  const text = lines.filter(Boolean).join("\n").replace(/\u2011/g, "-");
+  link.href = TELEGRAM_LINK + encodeURIComponent(text);
+}
+/* textul opțiunii alese dintr-un <select> */
+const optionText = (form, name) => {
+  const sel = form.querySelector(`select[name="${name}"]`);
+  return sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].text.trim() : "";
+};
 
 const TOOLS = [
   { id: "estimator", name: "Estimator de preț", desc: "Află în câteva secunde cât ar costa site-ul tău." },
@@ -248,6 +263,7 @@ function initEstimator() {
   const monthlyEl = doc.querySelector("[data-tl-est-monthly]");
   const daysEl = doc.querySelector("[data-tl-est-days]");
   const linesEl = doc.querySelector("[data-tl-est-lines]");
+  const link = sendLink("estimator");
   let shown = [300, 700];
   let stop = 0;
 
@@ -298,6 +314,14 @@ function initEstimator() {
       linesEl.appendChild(li);
     });
 
+    setTelegram(link, [
+      "Salut! Am făcut o estimare cu Estimatorul de preț de pe site:",
+      ...r.lines.map((l) => `• ${l.label.replace(/^\+\s*/, "")} (${l.value})`),
+      `Total orientativ: ${fmtRange(r)}${r.monthly ? `, plus ${euro(r.monthly)} / lună mentenanță` : ""}`,
+      r.plan.days ? `Termen orientativ: ${r.plan.days}` : "",
+      "Aș vrea să începem acest proiect.",
+    ]);
+
     if (!first) announce(`${r.plan.name}: ${fmtRange(r)}${r.monthly ? `, plus ${euro(r.monthly)} pe lună` : ""}.`);
   }
 
@@ -327,6 +351,8 @@ function initROI() {
     msg: doc.querySelector("[data-tl-roi-msg]"),
   };
   const MSG_OK = out.msg ? out.msg.textContent : "";
+  const link = sendLink("roi");
+  const rate = (n) => n.toLocaleString("ro-RO", { maximumFractionDigits: 2 });
   let shown = [0, 0];
   let stop = 0;
 
@@ -364,6 +390,15 @@ function initROI() {
       ? "Alege pentru site-ul nou o rată de conversie mai mare decât cea de acum, ca să vezi creșterea."
       : MSG_OK;
 
+    setTelegram(link, [
+      "Salut! Am folosit Calculatorul ROI de pe site:",
+      `• Vizitatori pe lună: ${fmtNum(visitors)}`,
+      `• Valoarea medie a unui client: €${fmtNum(value)}`,
+      `• Rata de conversie: ${rate(rNow)}% acum, ${rate(rNew)}% cu site nou`,
+      warn ? "" : `Venit suplimentar estimat: €${fmtNum(year)} / an (€${fmtNum(month)} / lună)`,
+      "Aș vrea să-mi îmbunătățesc site-ul.",
+    ]);
+
     if (!first) announce(warn ? out.msg.textContent : `Venit suplimentar estimat: ${fmtNum(year)} euro pe an, ${fmtNum(month)} euro pe lună.`);
   }
 
@@ -398,6 +433,23 @@ function initPlanner() {
   const daysEl = doc.querySelector("[data-tl-plan-days]");
   const treeEl = doc.querySelector("[data-tl-plan-tree]");
   const featEl = doc.querySelector("[data-tl-plan-features]");
+  const link = sendLink("planner");
+  let last = null; // pachetul și paginile calculate ultima dată
+
+  function syncLink() {
+    if (!last) return;
+    const name = String(new FormData(form).get("nume") || "").trim();
+    setTelegram(link, [
+      "Salut! Am făcut un plan cu Planner-ul de site:",
+      name ? `• Afacere: ${name}` : "",
+      `• Tip: ${optionText(form, "tip")}`,
+      `• Obiectiv: ${optionText(form, "obiectiv")}`,
+      `• Buget: ${optionText(form, "buget")}`,
+      `Pachet recomandat: ${last.plan.name} (${last.plan.days})`,
+      `Pagini sugerate: ${last.pages.join(", ")}`,
+      "Aș vrea să începem acest proiect.",
+    ]);
+  }
 
   const PAGES = {
     restaurant: ["Acasă", "Meniu", "Galerie", "Rezervări", "Contact"],
@@ -466,13 +518,17 @@ function initPlanner() {
       featEl.appendChild(li);
     });
 
+    last = { plan, pages };
+    syncLink();
+
     if (!first) announce(`Plan actualizat: ${plan.name}, ${pages.length} pagini, ${uniq.length} funcționalități.`);
   }
 
-  // numele schimbă doar titlul; restul se reconstruiește la schimbarea opțiunilor
+  // numele schimbă doar titlul (și mesajul); restul se reconstruiește la schimbarea opțiunilor
   const nameInput = form.querySelector('[name="nume"]');
   nameInput.addEventListener("input", () => {
     titleEl.textContent = `Planul de site pentru ${nameInput.value.trim() || "afacerea ta"}`;
+    syncLink();
   });
   form.addEventListener("change", (e) => {
     if (e.target !== nameInput) update(false);
@@ -530,12 +586,23 @@ function initAudit() {
     announce(`Exemplu ilustrativ de scor: ${total} din 100.`);
   });
 
+  // „Cere un audit real”: doar adresa site-ului, fără scorul ilustrativ
+  const link = sendLink("audit");
+  const syncLink = () => {
+    const url = input.value.trim().slice(0, 200);
+    setTelegram(link, [
+      url ? `Salut! Aș vrea un audit real pentru site-ul meu: ${url}` : "Salut! Aș vrea un audit real pentru site-ul meu.",
+    ]);
+  };
+
   input.addEventListener("input", () => {
     if (input.value.trim() && !err.hidden) {
       err.hidden = true;
       input.removeAttribute("aria-invalid");
     }
+    syncLink();
   });
+  syncLink();
 }
 
 /* =====================================================================
@@ -564,6 +631,22 @@ function initRoadmap() {
   const pkgEl = doc.querySelector("[data-tl-road-package]");
   const benefitEl = doc.querySelector("[data-tl-road-benefit]");
   const phasesEl = doc.querySelector("[data-tl-road-phases]");
+  const link = sendLink("roadmap");
+  let lastPkg = "";
+
+  function syncLink() {
+    if (!lastPkg) return;
+    const name = String(new FormData(form).get("nume") || "").trim();
+    setTelegram(link, [
+      "Salut! Am făcut foaia de parcurs pe site:",
+      name ? `• Afacere: ${name}` : "",
+      `• Industrie: ${optionText(form, "industrie")}`,
+      `• Site acum: ${optionText(form, "site")}`,
+      `• Obiectiv: ${optionText(form, "obiectiv")}`,
+      `Pachet recomandat: ${lastPkg}`,
+      "Aș vrea să începem proiectul de creștere.",
+    ]);
+  }
 
   const START = { no: "Fără site", old: "Site învechit", yes: "Site existent" };
   const BENEFIT = {
@@ -621,12 +704,16 @@ function initRoadmap() {
       phasesEl.appendChild(li);
     });
 
+    lastPkg = pkg;
+    syncLink();
+
     if (!first) announce(`Foaie de parcurs actualizată: ${pkg}, trei etape.`);
   }
 
   const nameInput = form.querySelector('[name="nume"]');
   nameInput.addEventListener("input", () => {
     titleEl.textContent = `Foaia de parcurs pentru ${nameInput.value.trim() || "afacerea ta"}`;
+    syncLink();
   });
   form.addEventListener("change", (e) => {
     if (e.target !== nameInput) update(false);

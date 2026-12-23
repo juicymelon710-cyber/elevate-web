@@ -2,7 +2,7 @@
    Elevate Web — pagina Servicii
    - particule în Canvas 2D (fără Three.js) care formează iconița serviciului
    - selector de servicii accesibil (tab-uri) + link-uri #serviciu
-   - quiz „Găsește serviciul potrivit”
+   - quiz „Găsește serviciul potrivit” (rezultatul se trimite pe Telegram)
    - linia procesului care se desenează la scroll
    Dezactivare efecte: ?fx=off în URL.
    ===================================================================== */
@@ -14,6 +14,9 @@ const finePointer = mq("(hover: hover) and (pointer: fine)");
 const fxOff = new URLSearchParams(location.search).get("fx") === "off";
 const staticFx = reduceMotion || fxOff;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const TELEGRAM_LINK = "https://t.me/layraaao?text=";
+const TELEGRAM_ICON =
+  '<svg class="ew-send-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3.1-15.6c.2-1-.8-1.8-1.9-1.3z"/><path d="m7.5 14.1 10-7.1-7.6 8.6"/></svg>';
 
 const SERVICES = [
   { slug: "site-premium", name: "Design premium de site" },
@@ -518,6 +521,22 @@ function initQuiz() {
 
     const r = recommend(data);
     const name = SERVICES[r.main].name;
+
+    // mesajul gata scris pentru Telegram: răspunsurile + recomandarea
+    const answer = (key) => {
+      const input = form.querySelector(`input[name="${key}"]:checked`);
+      const label = input && input.closest("label");
+      return label ? label.textContent.replace(/\s+/g, " ").trim() : "";
+    };
+    const msg = [
+      "Salut! Am completat testul „Găsește serviciul potrivit” de pe site:",
+      `• Site: ${answer("site")}`,
+      `• Obiectiv: ${answer("scop")}`,
+      `• Logo și identitate: ${answer("brand")}`,
+      `Recomandarea primită: ${name}${r.branding ? " + Branding & identitate" : ""}`,
+      "Aș vrea o consultație.",
+    ].join("\n");
+
     result.classList.remove("is-ready");
     void result.offsetWidth; // repornește animația
     result.classList.add("is-ready");
@@ -527,7 +546,7 @@ function initQuiz() {
       <p>${r.reason}${r.branding ? " În plus, îți recomandăm <strong>Branding &amp; identitate</strong>, ca site-ul să aibă un stil unitar de la început." : ""}</p>
       <div class="sv-detail-actions">
         <button type="button" class="btn gold" data-sv-goto="${r.main}">Vezi detaliile serviciului</button>
-        <a href="/contact/" class="btn outline">Primește consultație</a>
+        <a href="${TELEGRAM_LINK}${encodeURIComponent(msg)}" class="btn outline" target="_blank" rel="noopener noreferrer" data-ew-send="telegram">${TELEGRAM_ICON}Primește consultație</a>
       </div>`;
   }
 

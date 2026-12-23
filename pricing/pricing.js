@@ -4,6 +4,7 @@
    - prețurile pachetelor numărate animat
    - calculatorul de preț + rezumatul fix de jos
    - butoanele „Adaugă în calculator” de la serviciile extra
+   - „Cere oferta exactă” deschide Telegram cu estimarea deja scrisă
    Dezactivare efecte: ?fx=off în URL.
    ===================================================================== */
 
@@ -16,6 +17,8 @@ const finePointer = mq("(hover: hover) and (pointer: fine)");
 const fxOff = new URLSearchParams(location.search).get("fx") === "off";
 const staticFx = reduceMotion || fxOff;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const TELEGRAM_LINK = "https://t.me/layraaao?text=";
+const plain = (t) => String(t).replace(/\u2011/g, "-"); // cratimă obișnuită în mesaj
 
 
 initFan();
@@ -197,6 +200,7 @@ function initCalculator() {
   const live = doc.querySelector("[data-pr-live]");
   const pathEl = doc.querySelector("[data-pr-path]");
   const copyBtn = doc.querySelector("[data-pr-copy]");
+  const sendLink = doc.querySelector("[data-pr-send]");
   const dock = doc.querySelector("[data-pr-dock]");
   const dockTotal = doc.querySelector("[data-pr-dock-total]");
   const calcSection = doc.getElementById("calculator");
@@ -317,6 +321,17 @@ function initCalculator() {
     summary =
       `Estimare Elevate Web: ${r.lines.map((l) => `${l.label} (${l.value})`).join("; ")}. ` +
       `Total orientativ: ${total}${r.monthly ? ` + ${euro(r.monthly)} / lună mentenanță` : ""}.`;
+
+    // mesajul gata scris pentru Telegram
+    if (sendLink) {
+      const msg = [
+        "Salut! Am făcut o estimare în calculatorul de pe site:",
+        ...r.lines.map((l) => `• ${l.label.replace(/^\+\s*/, "")} (${l.value})`),
+        `Total orientativ: ${total}${r.monthly ? `, plus ${euro(r.monthly)} / lună mentenanță` : ""}`,
+        "Aș vrea o ofertă exactă.",
+      ].join("\n");
+      sendLink.href = TELEGRAM_LINK + encodeURIComponent(plain(msg));
+    }
 
     if (dockTotal) dockTotal.textContent = total;
 

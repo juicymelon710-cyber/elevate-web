@@ -123,116 +123,202 @@ window.addEventListener("scroll", () => {
   }
 });
 
-const contactForm = document.querySelector(".contact-form");
+/* =====================================================================
+   Comenzi pe Telegram (fără server)
+   Butoanele de comandă sunt linkuri t.me/layraaao?text=... cu
+   data-ew-send="telegram": deschid chatul cu mesajul deja scris, iar
+   clientul doar apasă „Trimite”. Paginile (contact, prețuri, servicii,
+   unelte) actualizează textul din link după opțiunile alese.
+   Aici, la click: mesajul se copiază și în clipboard (în caz că Telegram
+   nu îl preia) și apare o notificare scurtă cu pasul următor.
+   data-ew-toast="off" = fără notificare (pagina afișează propriul mesaj).
+   ===================================================================== */
+(function () {
+  const WHATSAPP_NUMBER = "37378443428";
+  const TOAST_MS = 9000;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ICONS = {
+    telegram:
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.6.1 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.7l3.1-15.6c.2-1-.8-1.8-1.9-1.3z"/><path d="m7.5 14.1 10-7.1-7.6 8.6"/></svg>',
+    whatsapp:
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.4l1.2-1.5-2-1-1 .9c-1.2-.5-2.3-1.6-2.8-2.8l.9-1-1-2z"/></svg>',
+  };
 
-if (contactForm) {
-  const contactStatus = contactForm.querySelector(".form-status");
-  const submitButton = contactForm.querySelector('button[type="submit"]');
-  const contactApiUrl =
-    window.ELEVATE_CONTACT_API_URL ||
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-      ? "http://localhost:3000/api/contact"
-      : "https://elevate-web-production.up.railway.app/api/contact");
-
-  function showContactStatus(message, type) {
-    if (!contactStatus) return;
-    contactStatus.textContent = message;
-    contactStatus.className = `form-status ${type}`;
+  // textul mesajului stă chiar în link (parametrul text)
+  function messageOf(link) {
+    try {
+      return new URL(link.href).searchParams.get("text") || "";
+    } catch (e) {
+      return "";
+    }
   }
 
-  contactForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-
-    const data = {
-      name: contactForm.querySelector('input[placeholder="Numele Tău"]').value,
-      email: contactForm.querySelector('input[placeholder="Emailul Tău"]').value,
-      phone: contactForm.querySelector('input[placeholder="Număr de Telefon"]').value,
-      service: contactForm.querySelectorAll("select")[0].value,
-      budget: contactForm.querySelectorAll("select")[1].value,
-      message: contactForm.querySelector("textarea").value,
-    };
-
+  function legacyCopy(text) {
+    const active = document.activeElement;
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
     try {
-      showContactStatus("Se trimite cererea ta de proiect...", "loading");
-      if (submitButton) {
-        submitButton.disabled = true;
-        submitButton.textContent = "Se trimite...";
-      }
-
-      const response = await fetch(contactApiUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      const result = await response.json().catch(() => ({}));
-
-      if (response.ok) {
-        showContactStatus(
-          result.message || "Mesaj trimis cu succes. Te vom contacta în curând.",
-          "success"
-        );
-        contactForm.reset();
-      } else {
-        showContactStatus(
-          result.error || "Ceva nu a funcționat. Te rugăm să încerci din nou sau să ne scrii pe Telegram.",
-          "error"
-        );
-      }
-    } catch (error) {
-      showContactStatus(
-        "Eroare de conexiune la server. Te rugăm să încerci mai târziu sau să ne scrii direct pe Telegram.",
-        "error"
-      );
-      console.log(error);
-    } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.textContent = "Trimite Mesajul";
-      }
+      ok = document.execCommand("copy");
+    } catch (e) {
+      ok = false;
     }
+    ta.remove();
+    if (active && typeof active.focus === "function") active.focus({ preventScroll: true });
+    return ok;
+  }
+
+  function copyText(text) {
+    if (!text) return Promise.resolve(false);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(
+        () => true,
+        () => legacyCopy(text)
+      );
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  /* ---------- notificarea (un singur element, refolosit) ---------- */
+  let toast = null;
+  let live = null;
+  let lastLink = null;
+  let timer = 0;
+  let left = 0;
+  let startedAt = 0;
+  let hovering = false;
+
+  // regiunea anunțată de cititoarele de ecran trebuie să existe înainte de primul mesaj
+  function ensureLive() {
+    if (live) return;
+    live = document.createElement("p");
+    live.className = "ew-sr-only";
+    live.setAttribute("role", "status");
+    document.body.appendChild(live);
+  }
+
+  // notificarea vizibilă se construiește abia la primul click
+  function ensureToast() {
+    ensureLive();
+    if (toast) return;
+    toast = document.createElement("div");
+    toast.className = "ew-toast";
+    toast.hidden = true;
+    toast.innerHTML =
+      '<span class="ew-toast-ico" aria-hidden="true"></span>' +
+      '<div class="ew-toast-body">' +
+      '<strong class="ew-toast-title"></strong>' +
+      '<p class="ew-toast-text"></p>' +
+      `<a class="ew-toast-alt" href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener noreferrer" data-ew-send="whatsapp"></a>` +
+      "</div>" +
+      '<button type="button" class="ew-toast-x" aria-label="Închide notificarea"><span aria-hidden="true">&times;</span></button>';
+    document.body.appendChild(toast);
+
+    toast.querySelector(".ew-toast-x").addEventListener("click", hideToast);
+    toast.addEventListener("mouseenter", () => {
+      hovering = true;
+      pause();
+    });
+    toast.addEventListener("mouseleave", () => {
+      hovering = false;
+      resume();
+    });
+    toast.addEventListener("focusin", pause);
+    toast.addEventListener("focusout", (e) => {
+      if (!toast.contains(e.relatedTarget)) resume();
+    });
+    // cât timp clientul e în Telegram, notificarea așteaptă
+    document.addEventListener("visibilitychange", () => (document.hidden ? pause() : resume()));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !toast.hidden) hideToast();
+    });
+  }
+
+  function schedule(ms) {
+    clearTimeout(timer);
+    left = ms;
+    startedAt = Date.now();
+    timer = setTimeout(hideToast, ms);
+  }
+
+  function pause() {
+    if (!toast || toast.hidden || !timer) return;
+    clearTimeout(timer);
+    timer = 0;
+    left = Math.max(0, left - (Date.now() - startedAt));
+  }
+
+  function resume() {
+    if (!toast || toast.hidden || timer || hovering || document.hidden) return;
+    if (toast.contains(document.activeElement)) return;
+    schedule(Math.max(left, 4000));
+  }
+
+  function showToast(channel, copied, text) {
+    ensureToast();
+    const tg = channel === "telegram";
+    const title = tg ? "Se deschide Telegram" : "Se deschide WhatsApp";
+    const body =
+      "Mesajul e deja scris. Apasă „Trimite” în chat ca să ajungă la noi." +
+      (copied ? " L-am copiat și în clipboard, în caz că nu apare." : "");
+
+    toast.querySelector(".ew-toast-ico").innerHTML = ICONS[tg ? "telegram" : "whatsapp"];
+    toast.querySelector(".ew-toast-title").textContent = title;
+    toast.querySelector(".ew-toast-text").textContent = body;
+    const alt = toast.querySelector(".ew-toast-alt");
+    alt.hidden = !tg;
+    if (tg) {
+      alt.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+      alt.textContent = "Nu ai Telegram? Trimite pe WhatsApp";
+    }
+
+    toast.hidden = false;
+    void toast.offsetWidth; // pornește tranziția de intrare
+    toast.classList.add("is-on");
+
+    live.textContent = "";
+    setTimeout(() => (live.textContent = `${title}. ${body}`), 80);
+
+    clearTimeout(timer);
+    timer = 0;
+    left = TOAST_MS;
+    startedAt = Date.now();
+    if (!document.hidden) schedule(TOAST_MS);
+  }
+
+  function hideToast() {
+    if (!toast || toast.hidden) return;
+    clearTimeout(timer);
+    timer = 0;
+    const hadFocus = toast.contains(document.activeElement);
+    toast.classList.remove("is-on");
+    const done = () => {
+      if (!toast.classList.contains("is-on")) toast.hidden = true;
+    };
+    if (reduceMotion) done();
+    else setTimeout(done, 320);
+    if (hadFocus && lastLink && document.contains(lastLink)) lastLink.focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest("a[data-ew-send]") : null;
+    if (!link || e.defaultPrevented) return; // pagina a oprit trimiterea (ex.: formular incomplet)
+    const channel = link.dataset.ewSend === "whatsapp" ? "whatsapp" : "telegram";
+    const text = messageOf(link);
+    if (!toast || !toast.contains(link)) lastLink = link;
+    copyText(text).then((copied) => {
+      link.dispatchEvent(new CustomEvent("ew:sent", { bubbles: true, detail: { channel, copied, text } }));
+      if (link.dataset.ewToast !== "off") showToast(channel, copied, text);
+    });
   });
 
-  const WHATSAPP_NUMBER = "37378443428";
-  const TELEGRAM_USERNAME = "layraaao";
-
-  function buildFormMessage() {
-    const name = contactForm.querySelector('input[placeholder="Numele Tău"]').value.trim();
-    const email = contactForm.querySelector('input[placeholder="Emailul Tău"]').value.trim();
-    const phone = contactForm.querySelector('input[placeholder="Număr de Telefon"]').value.trim();
-    const service = contactForm.querySelectorAll("select")[0].value;
-    const budget = contactForm.querySelectorAll("select")[1].value;
-    const message = contactForm.querySelector("textarea").value.trim();
-
-    const lines = ["Salut! Vreau să încep un proiect."];
-    if (service) lines.push(`Serviciu: ${service}`);
-    if (budget) lines.push(`Buget: ${budget}`);
-    if (name) lines.push(`Nume: ${name}`);
-    if (email) lines.push(`Email: ${email}`);
-    if (phone) lines.push(`Telefon: ${phone}`);
-    if (message) lines.push(`Mesaj: ${message}`);
-
-    return lines.join("\n");
-  }
-
-  const whatsappBtn = document.getElementById("whatsappSend");
-  if (whatsappBtn) {
-    whatsappBtn.addEventListener("click", () => {
-      const text = encodeURIComponent(buildFormMessage());
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
-    });
-  }
-
-  const telegramBtn = document.getElementById("telegramSend");
-  if (telegramBtn) {
-    telegramBtn.addEventListener("click", () => {
-      const text = encodeURIComponent(buildFormMessage());
-      window.open(`https://t.me/${TELEGRAM_USERNAME}?text=${text}`, "_blank");
-    });
-  }
-}
+  if (document.querySelector("a[data-ew-send]")) ensureLive();
+})();
 
 let estMinDisplayed = 300;
 let estMaxDisplayed = 600;
